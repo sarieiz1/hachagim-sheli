@@ -1,0 +1,70 @@
+/* משחק סידור הסיפור */
+.game{padding-bottom:20px}
+.howto{margin:6px auto 0;text-align:center;font-weight:500;max-width:34em}
+.msg{
+  margin:14px auto 0;text-align:center;min-height:3.2em;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1.1rem;color:var(--teal);
+}
+.msg.ok{color:#1d6b2f}.msg.warn{color:var(--burgundy)}
+
+/* פס המקומות 1–6: נשאר צמוד למעלה בזמן הגלילה */
+.strip-wrap{position:sticky;top:0;z-index:20;padding:10px 0 12px;margin-top:6px;
+  background:linear-gradient(180deg,var(--parch) 78%,rgba(248,235,200,0));}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,1.6vw,12px);
+  background:linear-gradient(180deg,var(--night2),var(--night));padding:10px clamp(6px,2vw,14px);border-radius:20px;border:3px solid var(--gold);
+  box-shadow:0 0 0 3px var(--gold-dd),0 8px 16px rgba(40,20,0,.3)}
+.slot{
+  position:relative;aspect-ratio:3/3.1;border-radius:12px;border:2px dashed rgba(255,227,138,.65);padding:0;cursor:pointer;
+  background:rgba(255,255,255,.07);color:var(--gold-l);font-family:var(--display);font-size:clamp(1.2rem,5.4vw,2.2rem);
+  display:grid;place-items:center;overflow:hidden;transition:transform .2s;
+}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot .n{position:absolute;top:2px;inset-inline-start:2px;z-index:2;min-width:1.35em;height:1.35em;border-radius:50%;
+  background:var(--gold);color:var(--burgundy-d);font-size:clamp(.7rem,3vw,1.05rem);line-height:1.35em;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.slot.filled{border:2px solid var(--gold);background:#000}
+.slot.locked{cursor:default;box-shadow:0 0 0 3px var(--gold-l),0 0 14px 3px rgba(255,214,100,.9)}
+.slot.locked::after{content:"✓";position:absolute;bottom:2px;inset-inline-end:2px;z-index:2;width:1.5em;height:1.5em;border-radius:50%;background:#2c9a45;color:#fff;font:800 clamp(.7rem,3vw,1rem)/1.5em var(--body);text-align:center}
+.slot.wrong{animation:shake .5s;border-color:#ff7a90;box-shadow:0 0 0 3px #ff7a90}
+.slot.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* כרטיסי הסיפור */
+.tray{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+@media(min-width:720px){.tray{grid-template-columns:repeat(3,1fr);gap:20px}}
+.tcard{
+  font:inherit;color:inherit;text-align:center;padding:8px 8px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+  background:linear-gradient(180deg,#fffaf0,#fbefcd);border:3px solid var(--gold);border-radius:20px;
+  box-shadow:inset 0 0 0 2.5px var(--parch-l),var(--shadow);transition:transform .15s,box-shadow .15s;
+}
+.tcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tcard:active{transform:scale(.97)}
+.tcard img{display:block;width:100%;aspect-ratio:300/220;object-fit:cover;border-radius:13px;border:2px solid var(--gold-dd)}
+.tcard b{font-family:var(--display);font-weight:400;font-size:1.12rem;color:var(--burgundy)}
+.tcard span{font-size:.95rem;line-height:1.45}
+.tcard[hidden]{display:none}
+.tray-empty{grid-column:1/-1;text-align:center;color:var(--ink-soft)}
+
+/* סיום */
+.done{margin-top:22px;text-align:center}
+.done[hidden]{display:none}
+.done h2{font-size:clamp(1.6rem,6.4vw,2.4rem);color:var(--burgundy);text-shadow:0 2px 0 var(--gold-l),0 4px 0 var(--gold-dd)}
+.done .art{width:min(260px,70%);margin:6px auto -6px;display:block}
+.story-list{list-style:none;margin:20px 0 6px;padding:0;display:grid;gap:14px;grid-template-columns:1fr;text-align:start;counter-reset:s}
+@media(min-width:720px){.story-list{grid-template-columns:1fr 1fr}}
+.story-list li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:linear-gradient(180deg,#fffaf0,#fbefcd);
+  border:3px solid var(--gold);border-radius:18px;padding:8px 12px 8px 8px;box-shadow:inset 0 0 0 2.5px var(--parch-l),var(--shadow);position:relative}
+.story-list img{width:96px;aspect-ratio:300/220;object-fit:cover;border-radius:10px;border:2px solid var(--gold-dd)}
+.story-list li::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;inset-inline-start:-6px;width:30px;height:30px;border-radius:50%;
+  background:var(--gold);color:var(--burgundy-d);font:400 1.05rem/30px var(--display);text-align:center;box-shadow:0 0 0 2px var(--burgundy),0 2px 4px rgba(0,0,0,.35)}
+.story-list b{display:block;font-family:var(--display);font-weight:400;color:var(--burgundy)}
+.story-list span{font-size:.95rem;line-height:1.45}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.source{margin:26px auto 0;max-width:36em;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+
+/* קונפטי */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-30px;width:18px;height:18px;background:var(--gold);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.strip{max-width:640px;margin-inline:auto}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סדרו את סיפור החנוכה – החגים שלי</title>
+<meta name="description" content="משחק: שש תמונות מסיפור החנוכה, סדר אחד נכון. תצליחו לסדר אותן?">
+<meta name="theme-color" content="#06303a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="סדרו את סיפור החנוכה – החגים שלי">
+<meta property="og:image" content="https://sarieiz1.github.io/hachagim-sheli/assets/img/og.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/game.css">
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="site-head site-head--compact">
+  <a class="brand" href="../../" aria-label="החגים שלי – לעמוד הראשי"><img src="../../assets/img/logo-640.webp" width="640" height="220" alt="החגים שלי"></a>
+</header>
+
+<main id="main" class="wrap game">
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה תשפ״ז</a><span class="sep" aria-hidden="true">‹</span><a href="../">תגליות וסיפורים לחנוכה</a></nav>
+
+  <div class="page-title">
+    <h1>סדרו את סיפור החנוכה</h1>
+    <p class="howto">הקישו על התמונות לפי סדר האירועים, מהראשון ועד האחרון. הקשה על תמונה שכבר במקומה מחזירה אותה.</p>
+  </div>
+
+  <div class="strip-wrap"><div class="strip" id="strip" role="list" aria-label="סדר הסיפור"></div></div>
+  <div class="msg" id="msg" role="status" aria-live="polite">מה קרה קודם? בחרו את התמונה הראשונה.</div>
+
+  <div class="tray" id="tray" aria-label="כרטיסי הסיפור"></div>
+
+  <section class="done" id="done" hidden aria-labelledby="done-h">
+    <img class="art" src="../../assets/img/deco/chanukiah.svg" alt="" aria-hidden="true">
+    <h2 id="done-h">כל הכבוד! סידרתם את כל הסיפור</h2>
+    <ol class="story-list" id="story-list"></ol>
+    <div class="actions">
+      <button class="btn btn--gold" id="again" type="button">שחקו שוב</button>
+      <a class="btn" href="../">חזרה למדור</a>
+    </div>
+  </section>
+
+  <p class="source">הסיפור מבוסס על תפילת ״על הנסים״ ועל דברי הגמרא במסכת שבת (כא ע״ב).</p>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../../">חזרה לעמוד הראשי</a></p>
+  <p>חנוכה תשפ״ז · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+</footer>
+<script src="game.js"></script>
+</body>
+</html>

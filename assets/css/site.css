@@ -1,0 +1,163 @@
+/* החגים שלי — עיצוב משותף לכל האתר */
+@font-face{font-family:"Suez One";font-display:swap;src:url("../fonts/suez-one-hebrew-400-normal.woff2") format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Suez One";font-display:swap;src:url("../fonts/suez-one-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url("../fonts/heebo-hebrew-400-normal.woff2") format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url("../fonts/heebo-hebrew-500-normal.woff2") format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url("../fonts/heebo-hebrew-700-normal.woff2") format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:800;font-display:swap;src:url("../fonts/heebo-hebrew-800-normal.woff2") format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url("../fonts/heebo-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url("../fonts/heebo-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url("../fonts/heebo-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Heebo;font-weight:800;font-display:swap;src:url("../fonts/heebo-latin-800-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --night:#06303a; --night2:#0a4a54;
+  --teal:#0c5560; --teal-l:#1b8a85;
+  --burgundy:#8a1736; --burgundy-d:#5e0c22; --burgundy-l:#b32350;
+  --gold:#f2b730; --gold-l:#ffe38a; --gold-d:#b87a14; --gold-dd:#8a5a10;
+  --parch:#f8ebc8; --parch-l:#fdf6df; --parch-d:#ecd29b;
+  --ink:#3b2416; --ink-soft:#6a4a32;
+  --display:"Suez One","Frank Ruhl Libre","David Libre",Georgia,serif;
+  --body:Heebo,"Assistant","Arial Hebrew",Arial,system-ui,sans-serif;
+  --radius:22px;
+  --shadow:0 10px 24px rgba(74,44,12,.22),0 2px 4px rgba(74,44,12,.2);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--ink);
+  background-color:var(--parch);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%,rgba(255,250,228,.9),rgba(255,250,228,0) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(150% 100% at 50% 100%,rgba(214,170,90,.35),rgba(214,170,90,0) 70%);
+  background-attachment:scroll;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+img,svg{max-width:100%;height:auto}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
+.wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:99;font-weight:700}
+.skip:focus{top:8px}
+
+/* ---------- כותרת עליונה: לילה, כוכבים והלוגו ---------- */
+.site-head{
+  position:relative;text-align:center;color:#fff;
+  background:
+    radial-gradient(60% 90% at 50% 38%,rgba(255,214,110,.36),rgba(255,214,110,0) 70%),
+    url("../img/deco/stars.svg") center top/420px auto repeat,
+    linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);
+  padding:22px 16px 30px;
+  border-bottom:5px solid var(--gold);
+  box-shadow:0 6px 0 var(--gold-dd),0 10px 18px rgba(40,20,0,.28);
+  z-index:2;
+}
+.site-head::after{ /* שוליים מסולסלים */
+  content:"";position:absolute;inset-inline:0;bottom:-27px;height:20px;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 0,var(--night2) 0 11px,var(--gold) 11.5px 14px,transparent 14.5px) 0 0/30px 20px repeat-x;
+  filter:drop-shadow(0 3px 2px rgba(60,30,0,.25));
+}
+.brand{display:inline-block;line-height:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.brand img{width:min(500px,86vw);height:auto;display:block}
+.site-head--compact{padding:10px 16px 16px}
+.site-head--compact .brand img{width:min(250px,60vw)}
+
+/* ---------- פירורי לחם ---------- */
+.crumbs{margin:44px auto 0;font-size:.95rem;color:var(--ink-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumbs a{color:var(--burgundy);font-weight:700;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--gold-d)}
+
+/* ---------- רכיבים משותפים ---------- */
+.ribbon{
+  display:inline-block;position:relative;font-family:var(--display);color:#fff3c4;
+  background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy) 55%,var(--burgundy-d));
+  padding:.28em 1.5em .34em;border-radius:16px;
+  box-shadow:0 0 0 3px var(--gold),0 0 0 5px var(--gold-dd),0 8px 14px rgba(60,10,20,.35),inset 0 2px 0 rgba(255,255,255,.28);
+  text-shadow:0 2px 0 rgba(60,5,20,.55);
+}
+.ribbon--teal{background:linear-gradient(180deg,#1f9a93,var(--teal) 60%,#073f49)}
+.ribbon--teal{text-shadow:0 2px 0 rgba(0,40,50,.6)}
+.panel{
+  position:relative;background:linear-gradient(180deg,rgba(255,251,236,.92),rgba(252,240,205,.92));
+  border:3px solid var(--gold);border-radius:var(--radius);
+  box-shadow:inset 0 0 0 4px var(--parch-l),inset 0 0 0 5.5px rgba(184,122,20,.55),var(--shadow);
+  padding:26px 22px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;
+  font:700 1.05rem/1 var(--body);padding:.8em 1.6em;border-radius:999px;text-decoration:none;cursor:pointer;
+  color:#fff;background:linear-gradient(180deg,#25a79f,var(--teal) 70%);
+  border:0;box-shadow:0 0 0 3px var(--gold),0 6px 0 #083f49,0 10px 14px rgba(0,0,0,.25);
+  transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 3px var(--gold),0 2px 0 #083f49}
+.btn--gold{color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);box-shadow:0 0 0 3px var(--burgundy),0 6px 0 var(--gold-dd),0 10px 14px rgba(0,0,0,.25)}
+.btn--gold:active{box-shadow:0 0 0 3px var(--burgundy),0 2px 0 var(--gold-dd)}
+.divider{display:block;margin:10px auto;width:min(280px,70%);height:auto}
+
+/* ---------- עמוד הבית: גיבור ---------- */
+main{flex:1}
+.hero{padding:56px 0 18px}
+.hero-grid{display:grid;gap:10px;align-items:center;text-align:center}
+.hero-art{position:relative;justify-self:center;width:min(310px,78vw)}
+.hero-art::before{content:"";position:absolute;inset:-14% -10% 6%;background:radial-gradient(closest-side,rgba(255,214,100,.65),rgba(255,214,100,0));z-index:0}
+.hero-art img{position:relative;z-index:1;display:block;width:100%}
+.hero h1{
+  font-size:clamp(2.7rem,11vw,4.8rem);color:var(--burgundy);
+  text-shadow:0 2px 0 var(--gold-l),0 4px 0 #d9a022,0 6px 0 var(--gold-dd),0 12px 18px rgba(80,30,0,.3);
+  letter-spacing:.01em;margin-bottom:.35em;
+}
+.hero .ribbon{font-size:clamp(1.05rem,4.2vw,1.5rem);margin-bottom:18px}
+.hero p.lead{margin:12px auto 0;font-size:clamp(1.05rem,3.6vw,1.22rem);max-width:34em;font-weight:500}
+.hero .ornament{display:block;margin:6px auto 0;width:min(260px,60%)}
+@media(min-width:820px){
+  .hero{padding-top:64px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:36px;text-align:start}
+  .hero-text{order:1}
+  .hero-art{order:2;width:min(380px,100%)}
+  .hero .ribbon{margin-bottom:22px}
+  .hero p.lead{margin-inline:0}
+}
+
+/* ---------- מדורים ---------- */
+.sections{padding:34px 0 46px;text-align:center}
+.sections h2{margin-bottom:26px}
+.sections h2 .ribbon{font-size:clamp(1.3rem,5vw,1.9rem)}
+.cards{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));justify-content:center;max-width:960px;margin-inline:auto}
+.cards--solo{grid-template-columns:minmax(0,520px)}
+.card{
+  position:relative;display:block;text-decoration:none;color:inherit;text-align:center;
+  background:linear-gradient(180deg,#fffaf0,#fbefcd);border:3px solid var(--gold);border-radius:26px;padding:12px 12px 20px;
+  box-shadow:inset 0 0 0 3px var(--parch-l),inset 0 0 0 4.5px rgba(184,122,20,.5),var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3px var(--parch-l),inset 0 0 0 4.5px rgba(184,122,20,.5),0 18px 30px rgba(74,44,12,.3)}
+.card-art{display:block;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2;border:2px solid var(--gold-dd);box-shadow:0 3px 8px rgba(40,20,0,.3)}
+.card-art img{display:block;width:100%;height:100%;object-fit:cover}
+.card .ribbon{margin-top:-20px;z-index:1;font-size:clamp(1.2rem,4.6vw,1.55rem);max-width:calc(100% - 20px)}
+.card-sub{display:block;margin:14px 10px 14px;font-size:1.02rem;color:var(--ink-soft);font-weight:500}
+.badge{
+  position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-weight:800;font-size:.92rem;letter-spacing:.01em;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--burgundy-d);padding:.3em .9em;border-radius:999px;
+  box-shadow:0 0 0 2px var(--burgundy),0 3px 6px rgba(0,0,0,.35);
+}
+.card .btn{pointer-events:none}
+
+/* ---------- כותרת מדור / פעילות ---------- */
+.page-title{text-align:center;padding:26px 0 8px}
+.page-title h1{font-size:clamp(1.9rem,7.4vw,3rem);color:var(--burgundy);text-shadow:0 2px 0 var(--gold-l),0 4px 0 var(--gold-dd),0 8px 12px rgba(80,30,0,.25)}
+.page-title p{margin:12px auto 0;max-width:34em;font-weight:500;font-size:1.1rem}
+
+/* ---------- תחתית ---------- */
+.site-foot{margin-top:30px;background:linear-gradient(180deg,var(--night2),var(--night));color:#e9dfc2;text-align:center;padding:26px 16px 30px;border-top:5px solid var(--gold);box-shadow:0 -5px 0 var(--gold-dd)}
+.site-foot img{width:min(300px,70%);opacity:.95;display:block;margin:0 auto 6px}
+.site-foot p{margin:4px auto;max-width:36em;font-size:.95rem}
+.site-foot a{color:var(--gold-l)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
