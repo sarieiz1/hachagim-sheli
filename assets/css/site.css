@@ -103,24 +103,52 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
 
 /* ---------- עמוד הבית: גיבור ---------- */
 main{flex:1}
-.hero{padding:56px 0 18px}
-.hero-grid{display:grid;gap:10px;align-items:center;text-align:center}
-.hero-art{position:relative;justify-self:center;width:min(310px,78vw)}
-.hero-art::before{content:"";position:absolute;inset:-14% -10% 6%;background:radial-gradient(closest-side,rgba(255,214,100,.65),rgba(255,214,100,0));z-index:0}
-.hero-art img{position:relative;z-index:1;display:block;width:100%}
+.hero{padding:34px 0 6px;overflow-x:clip} /* clip: הילת החנוכייה לא יוצרת גלילה אופקית */
+@supports not (overflow-x:clip){.hero{overflow:hidden}}
+.hero-grid{display:grid;gap:4px;align-items:center;text-align:center}
+
+/* ---------- החנוכייה: הילה חמה, צל רך ולהבות מרצדות ---------- */
+.hero-art{position:relative;isolation:isolate;justify-self:center;width:min(250px,66vw);margin-top:10px;padding-bottom:4px;--n:1}
+.hero-art::before{ /* הילה חמה מאחורי החנוכייה; מתחזקת עם מספר הנרות הדלוקים */
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-30% -38% -6%;
+  background:
+    radial-gradient(closest-side at 50% 34%,rgba(255,214,110,.85),rgba(255,206,96,.34) 48%,rgba(255,206,96,0) 100%),
+    radial-gradient(closest-side at 50% 42%,rgba(255,236,170,.5),rgba(255,236,170,0) 100%);
+  opacity:calc(.3 + var(--n) * .075);transition:opacity 1.4s ease;
+}
+.menorah{display:block;width:100%;height:auto;overflow:visible}
+/* נר כבוי: בלי להבה ובלי זוהר. נר דלוק: ההדלקה (שקיפות+גודל) נעשית במעטפת, והריצוד בפנים */
+.menorah .lw{opacity:0;transition:opacity .9s ease var(--ig,0s)}
+.menorah .fw{transform:scale(.3);transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.3,1) var(--ig,0s)}
+.menorah .lit .lw{opacity:1}
+.menorah .lit .fw{transform:scale(1)}
+.menorah .flame,.menorah .glow{transform-box:fill-box}
+.menorah .flame{transform-origin:50% 100%}
+.menorah .glow{transform-origin:50% 50%}
+.menorah .lit .flame{animation:flick var(--d,3.2s) ease-in-out var(--dl,0s) infinite;will-change:transform}
+.menorah .lit .glow{animation:glow calc(var(--d,3.2s) * 1.15) ease-in-out var(--dl,0s) infinite}
+@keyframes flick{
+  0%,100%{transform:rotate(-1.2deg) scale(1,1)}
+  18%{transform:rotate(.9deg) scale(.97,1.04)}
+  37%{transform:rotate(-.4deg) scale(1.02,.98)}
+  58%{transform:rotate(1.1deg) scale(.96,1.05)}
+  79%{transform:rotate(-.9deg) scale(1.01,1)}
+}
+@keyframes glow{0%,100%{opacity:.78;transform:scale(.95)}45%{opacity:1;transform:scale(1.07)}}
+.hero-art.is-offscreen .flame,.hero-art.is-offscreen .glow{animation-play-state:paused!important}
 .hero h1{
   font-size:clamp(2.7rem,11vw,4.8rem);color:var(--burgundy);
   text-shadow:0 2px 0 var(--gold-l),0 4px 0 #d9a022,0 6px 0 var(--gold-dd),0 12px 18px rgba(80,30,0,.3);
   letter-spacing:.01em;margin-bottom:.35em;
 }
-.hero .ribbon{font-size:clamp(1.05rem,4.2vw,1.5rem);margin-bottom:18px}
-.hero p.lead{margin:12px auto 0;font-size:clamp(1.05rem,3.6vw,1.22rem);max-width:34em;font-weight:500}
+.hero .ribbon{font-size:clamp(1.05rem,4.2vw,1.5rem);margin-bottom:14px}
+.hero p.lead{margin:8px auto 0;font-size:clamp(1.05rem,3.6vw,1.22rem);max-width:34em;font-weight:500}
 .hero .ornament{display:block;margin:6px auto 0;width:min(260px,60%)}
 @media(min-width:820px){
-  .hero{padding-top:64px}
+  .hero{padding-top:52px}
   .hero-grid{grid-template-columns:1.15fr .85fr;gap:36px;text-align:start}
   .hero-text{order:1}
-  .hero-art{order:2;width:min(380px,100%)}
+  .hero-art{order:2;width:min(340px,100%);margin-top:0}
   .hero .ribbon{margin-bottom:22px}
   .hero p.lead{margin-inline:0}
 }
@@ -173,5 +201,5 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 .notice--small img{width:40px;height:40px}
 .notice--small strong{font-size:1.1rem}
 .notice--small p{font-size:.95rem;margin-top:2px}
-.notice + .hero{padding-top:30px}
+.notice + .hero{padding-top:22px}
 .notice + .crumbs{margin-top:16px}
