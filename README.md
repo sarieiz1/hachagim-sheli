@@ -6,6 +6,10 @@
 ## מבנה
 ```
 index.html                  עמוד הבית (חנוכה תשפ״ז)
+booklets/<חג-שנה>/          חוברת חג: booklet.pdf (הקובץ המקורי, ללא שינוי), cover*.webp, page-N.webp ועמוד העיון index.html
+tools/add-booklet.py        יוצר תיקיית חוברת חדשה מקובץ PDF
+tests/booklet.e2e.js        בדיקת דפדפן לכפתורי החוברת בנייד ובמחשב
+assets/css/booklet.css      עיצוב מדור החוברות ועמוד העיון
 stories/index.html          מדור "תגליות וסיפורים לחנוכה"
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
@@ -29,3 +33,9 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ## עריכת מילים והסברים בתפזורת
 המאגרים נמצאים בראש `stories/word-search/core.js`. כל מילה היא `W('מילה', 'הסבר קצר')`. מילה בלי הסבר מוצגת בלי הסבר.
 אחרי שינוי מריצים `node tests/wordsearch.test.js`.
+
+## הוספת חוברת חג
+1. מריצים: `python3 tools/add-booklet.py קובץ.pdf --slug sukkot-5788 --title "חוברת סוכות לכל המשפחה" --holiday "סוכות תשפ״ח" --credit "שרי אייזנבך" --desc "תיאור קצר"`
+   (דורש `pdftoppm` ו-Pillow). הסקריפט מעתיק את ה-PDF כמות שהוא, מפיק תמונות עמודים ושער, ובונה את עמוד העיון.
+2. הסקריפט מדפיס קטע `<article class="booklet">`. מדביקים אותו בתוך `<div class="booklets">` בעמוד הבית (חוברות נוספות מוצגות זו מתחת לזו).
+3. מריצים `node tests/booklet.e2e.js` (משנים בו את נתיב ה-PDF אם צריך). שם הקובץ להורדה צריך להיות באותיות לטיניות, כי שמות בעברית נשברים בהורדה.
