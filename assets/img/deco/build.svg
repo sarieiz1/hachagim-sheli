@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f7c63b"/><stop offset="1" stop-color="#b87a14"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5226"/><stop offset=".5" stop-color="#c58846"/><stop offset="1" stop-color="#7b4820"/></linearGradient></defs>
+<g transform="rotate(-40 32 32)"><rect x="28" y="14" width="8" height="46" rx="3" fill="url(#w)" stroke="#5a3416" stroke-width="1.5"/><rect x="12" y="8" width="40" height="15" rx="4" fill="url(#g)" stroke="#8a5810" stroke-width="2"/><rect x="15" y="10.5" width="34" height="3" rx="1.5" fill="#fff6c0" opacity=".7"/></g>
+<g transform="translate(40 40)"><circle r="11" fill="#1b8a85" stroke="#06303a" stroke-width="2"/><circle r="4" fill="#fdf6df" stroke="#06303a" stroke-width="1.5"/><g stroke="#06303a" stroke-width="2" stroke-linecap="round"><path d="M0,-11 V-15 M0,11 V15 M-11,0 H-15 M11,0 H15 M-8,-8 L-11,-11 M8,8 L11,11 M-8,8 L-11,11 M8,-8 L11,-11"/></g></g></svg>
