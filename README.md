@@ -10,7 +10,9 @@ stories/index.html          מדור "תגליות וסיפורים לחנוכה
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
 assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
-assets/css/site.css         העיצוב המשותף     assets/css/game.css, guardians.css  עיצוב המשחקים
+stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
+tests/wordsearch.test.js    בדיקות אוטומטיות ליצירת הלוחות: node tests/wordsearch.test.js
+assets/css/site.css         העיצוב המשותף     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
 assets/img/                 לוגו, איורים (SVG), תמונת שיתוף
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
@@ -23,3 +25,7 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ## הוספת מדור
 תיקייה חדשה בשורש (`riddles/`, `lab/` וכו') עם `index.html`, ובעמוד הבית כרטיס חדש בתוך `<div class="cards">`.
 מדורים שלא מוכנים אינם מופיעים באתר.
+
+## עריכת מילים והסברים בתפזורת
+המאגרים נמצאים בראש `stories/word-search/core.js`. כל מילה היא `W('מילה', 'הסבר קצר')`. מילה בלי הסבר מוצגת בלי הסבר.
+אחרי שינוי מריצים `node tests/wordsearch.test.js`.
