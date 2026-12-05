@@ -1,5 +1,5 @@
 /* בדיקות למנוע הצביעה (ללא דפדפן): node tests/coloring.test.js */
-const C = require('../craft/color/core.js');
+const C = require('../craft/coloring/color/core.js');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 
 // תמונה סינתטית: לבן עם קווים שחורים. rect(x0,y0,x1,y1) מצייר מסגרת בעובי t

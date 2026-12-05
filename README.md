@@ -18,8 +18,9 @@ stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמ�
 assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
 stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
 tests/wordsearch.test.js    בדיקות אוטומטיות ליצירת הלוחות: node tests/wordsearch.test.js
-craft/index.html            מדור "פינת היצירה": גלריית דפי הצביעה (gallery.js, common.js)
-craft/color/                מסך הצביעה: index.html, app.js (ממשק, זום, כלים), core.js (מנוע המילוי והזום, ניתן לבדיקה ב-Node)
+craft/index.html            מדור "פינת היצירה": עמוד פעילויות (כרגע כרטיס אחד: דפי צביעה). common.js משותף לפעילויות היצירה
+craft/coloring/            "דפי צביעה": הגלריה (index.html, gallery.js)
+craft/coloring/color/       מסך הצביעה: index.html, app.js (ממשק, זום, כלים), core.js (מנוע המילוי והזום, ניתן לבדיקה ב-Node)
 assets/coloring/            דפי הצביעה (PNG), תמונות מקדימות (thumbs/) וקובץ pages.json שמגדיר את הגלריה
 assets/css/craft.css        עיצוב הגלריה, מסך הצביעה וההדפסה
 tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
