@@ -695,3 +695,14 @@ body:not(.hg-home) .notice p,body:not(.hg-home) .notice--small p{font-size:.86re
   body:not(.hg-home) .hg-section-banner p{font-size:.98rem;line-height:1.45}
 }
 @media print{body:not(.hg-home) .site-head::after,body:not(.hg-home) .hg-section-banner::before,body:not(.hg-home) .hg-section-banner::after{display:none}}
+
+/* ===== חנוכיית זהב v3 (design/menorah-v3): השלמות לחנוכייה החדשה. כללי flick/glow/lit/offscreen נשארים כפי שהיו ===== */
+#menorah-art .mn-v3{display:block;width:100%;height:auto;overflow:visible}
+#menorah-art .mn3-reflection{opacity:clamp(.14,calc(var(--n,1) * .105),.95);transition:opacity .8s ease}
+@media(prefers-reduced-motion:reduce){#menorah-art .mn3-reflection{transition:none}}
+/* הנכס החדש גבוה יותר מהישן (1278×1459): רוחב מותאם כדי שגובה הפתיחה לא יגדל */
+.hg-home .hero-art{width:min(184px,52vw)}
+.hg-home .hero-scene{padding-bottom:22px}
+.hg-home .menorah.mn-v3{filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@media(min-width:760px){.hg-home .hero-art{width:clamp(240px,19.5vw,280px)}.hg-home .hero-scene{padding-bottom:40px}}
+@media(max-height:480px) and (orientation:landscape){.hg-home .hero-art{width:min(150px,30vh)}}
