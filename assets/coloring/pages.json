@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "pages": [
     {"id": "menorah-oil-jug-olives", "file": "01-menorah-oil-jug-olives.png", "thumb": "thumbs/01-menorah-oil-jug-olives.webp", "title_he": "חנוכייה חגיגית עם כד שמן וזיתים", "difficulty": "קל", "category": "hanukkah"},
     {"id": "dreidel-coins-decorations", "file": "02-dreidel-coins-decorations.png", "thumb": "thumbs/02-dreidel-coins-decorations.webp", "title_he": "סביבון חנוכה מוקף במטבעות ובקישוטים", "difficulty": "קל", "category": "hanukkah"},
