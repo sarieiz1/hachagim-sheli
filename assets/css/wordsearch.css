@@ -115,3 +115,24 @@ body.playing{overflow:hidden}
   .cell.anchor::before,.cell.hint::before,.chip.hinted,.pill.new,.pill.bad,.fl{animation:none!important}
   .mf{transition:none}.ws-fact{transition:none}
 }
+
+
+/* Option 3: calmer setup screens, unmistakable selected state. */
+.lvl-in{background:var(--parch-l);border:1px solid #d9d7cd;box-shadow:none}
+.lvl-in b{font-family:var(--body);font-weight:800;color:var(--night)}
+.lvl input:checked + .lvl-in{background:#e7f2ef;border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);transform:none}
+.lvl input:focus-visible + .lvl-in{outline-offset:4px}
+.g-box h2,.levels legend{color:var(--night)}
+.ov-panel h2{text-shadow:none;color:var(--night)}
+.ibtn{background:var(--teal);border:1px solid #ffffff65}
+.ibtn:focus-visible{outline-color:var(--gold-l)}
+
+.howto li{background:var(--parch-l);border:var(--ui-border);font-weight:400}
+.ws-stage{background:var(--parch)}
+.ws-hud{background:var(--night);border-bottom:1px solid #ffffff33}
+.pill-t{border:1px solid #ffffff65}
+.ws-board{background:white;border:2px solid #d3ddd8;box-shadow:var(--shadow)}
+.cell{color:var(--ink)}
+.cell.alt{background:#f2f5f2}
+.chip:not(.found):not(.hinted){border:1px solid #b9c9c3;background:white}
+.ws-fact,.learned,.stat{background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow)}

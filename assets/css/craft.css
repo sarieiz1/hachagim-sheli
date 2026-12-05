@@ -147,3 +147,36 @@ html:has(.cr-body){height:100%;overscroll-behavior:none}
   body.craft-printing #print-sheet{display:flex!important;justify-content:center;align-items:center;width:100%;height:278mm;overflow:hidden;break-inside:avoid}
   body.craft-printing #print-sheet img{display:block;max-width:100%;max-height:278mm;width:auto;height:auto;object-fit:contain;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+
+/* Option 3: gallery and coloring controls. Canvas geometry, gestures, print and full-screen states stay unchanged. */
+@media screen {
+.cr-how h2{color:var(--night)}
+.howto li{background:var(--parch-l);border:var(--ui-border);font-weight:400}
+.cr-gallery{padding:24px 0 32px}
+.cr-grid{gap:16px}
+.cr-card{background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow);border-radius:18px;padding:10px}
+.cr-art{border:1px solid #e9e4da;box-shadow:none;border-radius:12px}
+.cr-title{color:var(--night);font:800 1.1rem/1.3 var(--body)}
+.cr-acts{gap:8px}
+.cr-go{color:white;min-height:44px;font-size:.98rem}
+.btn.cr-sm{box-shadow:none;font-size:.86rem;min-height:44px;padding:.5em .45em}
+.cr-body .cr-top{background:var(--night);border-bottom:1px solid #ffffff33;box-shadow:none}
+.cr-body .cr-ib{background:var(--teal);border:1px solid #ffffff65}
+.cr-body .cr-back{background:var(--gold-l);color:var(--night);border-color:var(--gold)}
+.cr-body .cr-dock,.cr-body .cr-app.max .cr-palette-wrap{background:var(--parch-l);border-top:1px solid #d9d7cd;box-shadow:0 -4px 18px #17353c15}
+.cr-body .cr-tool,.cr-body .cr-colorbtn{background:white;border:1px solid #c9d3ce;color:var(--night)}
+.cr-body .cr-tool[aria-pressed=true]{background:#e4f1ed;border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);color:var(--teal)}
+.cr-body .cr-zb,.cr-body .cr-pct{background:var(--night);border:1px solid #ffffff65;box-shadow:none}
+.cr-body .cr-world{box-shadow:0 0 0 1px #c6c8c1,0 6px 24px #18353c22}
+.cr-body .cr-sizes{background:white;border:1px solid #d9d7cd;box-shadow:var(--shadow)}
+.cr-body .cr-sizes button{border:1px solid #b9c9c3}
+.cr-body .cr-sizes button[aria-checked=true]{background:#e4f1ed;box-shadow:0 0 0 2px var(--teal)}
+}
+@media screen and (min-width:360px) and (max-width:600px){
+.cr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cr-card{padding:8px}
+.cr-title{font-size:.95rem}
+.cr-level{font-size:.78rem;gap:4px;flex-wrap:wrap}
+.cr-acts{grid-template-columns:1fr}
+}

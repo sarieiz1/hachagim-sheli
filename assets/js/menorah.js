@@ -54,7 +54,7 @@
     var today = civilNoon(now);
     var jewish = now >= sunset(today) ? today + DAY : today; // אחרי השקיעה כבר מתחיל היום העברי הבא
     var h = hebrew(jewish), start = chanukahStart(h.year);
-    if (isNaN(start)) start = Date.UTC(2026, 11, 5, 12); // גיבוי לדפדפן ישן בלי לוח עברי: חנוכה תשפ״ז
+    if (isNaN(start)) start = Date.UTC(2026, 11, 5, 12); // גיבוי לדפדפן ישן בלי לוח עברי: חנוכה
     var day = Math.round((jewish - start) / DAY) + 1;
     if (day < 1) return { phase: 'before', night: 0, candles: 0 };
     if (day > 8) return { phase: 'after', night: 8, candles: 8 };

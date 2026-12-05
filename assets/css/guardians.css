@@ -111,3 +111,21 @@ body.playing{overflow:hidden}
   @keyframes fadeonly{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
   .dust i,.hole[data-phase="wrong"]::after,.sparks i{animation:none!important}
 }
+
+
+/* Option 3: calmer setup screens, unmistakable selected state. */
+.lvl-in{background:var(--parch-l);border:1px solid #d9d7cd;box-shadow:none}
+.lvl-in b{font-family:var(--body);font-weight:800;color:var(--night)}
+.lvl input:checked + .lvl-in{background:#e7f2ef;border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);transform:none}
+.lvl input:focus-visible + .lvl-in{outline-offset:4px}
+.g-box h2,.levels legend{color:var(--night)}
+.ov-panel h2{text-shadow:none;color:var(--night)}
+.ibtn{background:var(--teal);border:1px solid #ffffff65}
+.ibtn:focus-visible{outline-color:var(--gold-l)}
+
+.lg{background:var(--parch-l);border:var(--ui-border)}
+.lg b{font-family:var(--body);font-weight:800;color:var(--night)}
+.lg::after{box-shadow:none}
+.pill{border:1px solid #ffffff65}
+.big-score{text-shadow:none}
+.newbest{background:var(--gold-l);box-shadow:none}
