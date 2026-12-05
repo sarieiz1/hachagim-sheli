@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><style>
+.f{animation:f 1.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes f{0%{transform:scale(1,1) rotate(-2deg)}100%{transform:scale(.93,1.08) rotate(1.5deg)}}
+.g{animation:g 2.2s ease-in-out infinite alternate}@keyframes g{0%{opacity:.6}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.f,.g{animation:none}}
+</style><defs>
+<radialGradient id="h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd86b" stop-opacity=".85"/><stop offset="1" stop-color="#ffd86b" stop-opacity="0"/></radialGradient>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#f3dfb0"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2c78a"/></linearGradient>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#8a6a14"/><stop offset=".5" stop-color="#e8b923"/><stop offset="1" stop-color="#9a7414"/></linearGradient>
+<radialGradient id="fl" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".5" stop-color="#ffc83a"/><stop offset="1" stop-color="#f07a1a"/></radialGradient>
+</defs>
+<circle class="g" cx="32" cy="17" r="15" fill="url(#h)"/>
+<path d="M27 56h10l3 4H24z" fill="url(#b)"/>
+<rect x="26" y="26" width="12" height="31" rx="2" fill="url(#w)" stroke="#c9a24a" stroke-width="1"/>
+<path d="M26 28c2 3 3 1 6 4s4 0 6 2v-6H26z" fill="#fffdf6" opacity=".9"/>
+<path d="M32 26v-5" stroke="#4a3320" stroke-width="1.4" stroke-linecap="round"/>
+<path class="f" d="M32 4c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 2.5 3C31 9 31 6 32 4z" fill="url(#fl)"/>
+<ellipse cx="32" cy="17" rx="2" ry="3" fill="#fffbe6" opacity=".9"/>
+</svg>
