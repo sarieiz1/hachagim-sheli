@@ -30,8 +30,8 @@ function serve() {
     ok(await card.isVisible(), `${name}: booklet section visible on home`);
     ok(await p.locator('.booklet h3').innerText() === 'חוברת חנוכה לכל המשפחה', `${name}: title`);
     ok((await card.innerText()).includes('שרי אייזנבך'), `${name}: creator credit shown`);
-    const order = await p.evaluate(() => { const a = document.querySelector('.booklets-sec'), c = document.querySelector('.cards'); return !!(a.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING); });
-    ok(order, `${name}: booklet section is before the game cards`);
+    const order = await p.evaluate(() => { const a = document.querySelector('.booklets-sec'), c = document.querySelector('.cards'); return !!(c.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING); });
+    ok(order, `${name}: activity cards appear before the booklet in option 3`);
     ok(await p.locator('.cards .card').count() >= 1 && await p.locator('.cards .card').first().isVisible(), `${name}: existing section card still visible`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no horizontal scroll`);
     await p.locator('.booklets-sec').scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
