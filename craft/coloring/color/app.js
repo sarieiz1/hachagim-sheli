@@ -38,7 +38,7 @@
     Craft.loadPages().then(function (pages) {
       page = pages.filter(function (p) { return p.id === id; })[0];
       if (!page) return showError('הציור שחיפשתם לא נמצא. חזרו לגלריה ובחרו ציור אחר.');
-      $('name').textContent = page.title; document.title = page.title + ' – פינת היצירה – החגים שלי';
+      $('name').textContent = page.title; document.title = page.title + ' – דפי צביעה – החגים שלי';
       return loadImage(page.url).then(function (im) { return frame().then(function () { return prepare(im); }); });
     }).catch(function () { showError('לא הצלחנו לטעון את הציור. בדקו את החיבור ונסו שוב.'); });
   }

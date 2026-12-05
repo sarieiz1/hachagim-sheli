@@ -12,7 +12,7 @@ async function open(browser, url, opts = {}) {
   const p = await ctx.newPage(); p.errs = []; p.ctx = ctx;
   p.on('pageerror', e => p.errs.push('JS ' + e)); p.on('console', m => { if (m.type() === 'error') p.errs.push('console ' + m.text()); }); p.on('response', r => { if (r.status() >= 400) p.errs.push(r.status() + ' ' + r.url()); });
   await p.goto(B + url);
-  if (url.includes('color/')) await p.waitForSelector('html[data-ready]', { timeout: 20000 });
+  if (url.includes('/color/')) await p.waitForSelector('html[data-ready]', { timeout: 20000 });
   return p;
 }
 // צבע פיקסל בשכבת הצבע (בקואורדינטות הציור) וגם ערך אלפא של שכבת הקווים
@@ -47,7 +47,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
   const srv = await start(PORT); const br = await chromium.launch();
   try {
     /* ---------- גלריה ---------- */
-    let p = await open(br, 'craft/', { mobile: true, w: 360, h: 740 });
+    let p = await open(br, 'craft/coloring/', { mobile: true, w: 360, h: 740 });
     await p.waitForSelector('.cr-card');
     ok(await p.locator('.cr-card').count() === manifest.length, `gallery: ${manifest.length} cards loaded from pages.json`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'gallery: no horizontal scroll at 360px');
@@ -77,20 +77,20 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
 
     /* ---------- כל דף נפתח נכון ---------- */
     for (const pg of manifest) {
-      p = await open(br, 'color/?page=' + pg.id ? 'craft/color/?page=' + pg.id : '', { mobile: true });
+      p = await open(br, 'craft/coloring/color/?page=' + pg.id, { mobile: true });
       const t = await p.textContent('#name'), dim = await p.evaluate(() => [window.__coloring.W, window.__coloring.H, window.__coloring.map.count]);
       ok(t === pg.title_he && dim[0] > 1000 && dim[2] > 50, `page ${pg.id}: opens with right title, ${dim[0]}x${dim[1]}, ${dim[2]} regions`);
       ok(p.errs.length === 0, `page ${pg.id}: no errors ` + p.errs.join('|')); await p.ctx.close();
     }
-    p = await open(br, 'craft/color/?page=nope', { mobile: true, ctx: {} }).catch(() => null);
+    p = await open(br, 'craft/coloring/color/?page=nope', { mobile: true, ctx: {} }).catch(() => null);
   } catch (e) { console.log('FAIL (exception) ' + e.stack); fails++; }
   /* מקרים שלא נטענים: מצב שגיאה ידידותי */
   try {
-    const ctx = await br.newContext(); const q = await ctx.newPage(); await q.goto(B + 'craft/color/?page=nope'); await q.waitForSelector('#error:not([hidden])');
+    const ctx = await br.newContext(); const q = await ctx.newPage(); await q.goto(B + 'craft/coloring/color/?page=nope'); await q.waitForSelector('#error:not([hidden])');
     ok((await q.textContent('#error-msg')).includes('לא נמצא'), 'unknown page id: friendly message with link back'); await ctx.close();
 
     /* ---------- צביעה: דלי, החלפת צבע, קווים נשמרים, ביטול/ביצוע ---------- */
-    p = await open(br, 'craft/color/?page=family-around-menorah', { w: 1100, h: 800 });
+    p = await open(br, 'craft/coloring/color/?page=family-around-menorah', { w: 1100, h: 800 });
     const pt = await findPoint(p, 2500, 20000, 3); ok(!!pt, 'found a mid-size region to test');
     const h0 = await linesHash(p);
     await p.click('#palette button[data-c="#e53935"]');
@@ -172,7 +172,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
 
     /* ---------- מגע: פינץ', גרירה, הקשה, ללא צביעה בטעות ---------- */
     await p.ctx.close();
-    p = await open(br, 'craft/color/?page=hanukkah-heroes-judean-hills', { mobile: true });
+    p = await open(br, 'craft/coloring/color/?page=hanukkah-heroes-judean-hills', { mobile: true });
     const vbm = await p.locator('#view').boundingBox(); const cx = vbm.x + vbm.width / 2, cy = vbm.y + vbm.height / 2;
     const z0 = await zoomPct(p), s00 = await st(p);
     await pinch(p, cx, cy, 80, 240); const z1 = await zoomPct(p); ok(z1 > z0 * 2, `pinch-out zooms in (${z0}% -> ${z1}%)`);
@@ -205,7 +205,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
     await p.ctx.close();
 
     /* ---------- שמירה כתמונה והדפסת הציור הצבוע ---------- */
-    p = await open(br, 'craft/color/?page=bonus-menorah-simple', { w: 1100, h: 800 });
+    p = await open(br, 'craft/coloring/color/?page=bonus-menorah-simple', { w: 1100, h: 800 });
     const sp = await findPoint(p, 3000, 30000, 1); await p.click('#palette button[data-c="#ffd600"]'); await tap(p, sp.x, sp.y);
     const [d2] = await Promise.all([p.waitForEvent('download'), p.click('#btn-png')]); const f = S + '/cr_saved.png'; await d2.saveAs(f);
     const png = fs.readFileSync(f); ok(png.slice(0, 8).toString('hex') === '89504e470d0a1a0a', 'save as PNG produces a PNG file (' + d2.suggestedFilename() + ')');
@@ -224,18 +224,21 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
     await p.waitForTimeout(2200); // שמירה אוטומטית
     await p.reload(); await p.waitForSelector('html[data-ready]'); await p.waitForTimeout(300);
     ok(hex(await px(p, sp.x, sp.y)) === '#ffd600', 'drawing is restored after reload (saved locally in the browser)');
-    await p.goto(B + 'craft/'); await p.waitForSelector('.cr-card');
+    await p.goto(B + 'craft/coloring/'); await p.waitForSelector('.cr-card');
     ok(await p.locator('.cr-card[data-id="bonus-menorah-simple"] .badge').textContent() === 'הציור שלכם שמור', 'gallery marks the saved drawing');
     ok((await p.locator('.cr-card[data-id="bonus-menorah-simple"] a.cr-go').textContent()).includes('המשיכו'), 'gallery offers "continue colouring"');
     // איפוס מוחק את השמירה
     await p.click('.cr-card[data-id="bonus-menorah-simple"] a.cr-go'); await p.waitForSelector('html[data-ready]'); await p.click('#btn-menu'); await p.click('#m-reset'); await p.click('#reset-yes'); await p.waitForTimeout(2200);
-    await p.goto(B + 'craft/'); await p.waitForSelector('.cr-card'); ok(!(await p.locator('.cr-card[data-id="bonus-menorah-simple"] .badge').allTextContents()).includes('הציור שלכם שמור'), 'resetting also clears the local save');
+    await p.goto(B + 'craft/coloring/'); await p.waitForSelector('.cr-card'); ok(!(await p.locator('.cr-card[data-id="bonus-menorah-simple"] .badge').allTextContents()).includes('הציור שלכם שמור'), 'resetting also clears the local save');
     await p.ctx.close();
 
     /* ---------- דף עמוד הבית ---------- */
     p = await open(br, '', { w: 1000, h: 900 }); await p.waitForTimeout(300);
     ok(await p.locator('a.card[href="craft/"]').count() === 1 && await p.locator('a.card[href="stories/"]').count() === 1, 'home: both section cards present (stories kept, craft added)');
     await p.click('a.card[href="craft/"]'); await p.waitForURL('**/craft/'); ok(await p.locator('h1').textContent() === 'פינת היצירה', 'home card opens the craft section');
+    ok(await p.locator('a.card').count() === 1 && await p.locator('.cr-card').count() === 0, 'craft section shows only a "coloring pages" card, not the gallery itself');
+    await p.click('a.card[href="coloring/"]'); await p.waitForURL('**/craft/coloring/'); await p.waitForSelector('.cr-card'); ok(await p.locator('h1').textContent() === 'דפי צביעה' && await p.locator('.cr-card').count() === 10, 'clicking it opens the coloring-pages gallery');
+    await p.goto(B + 'craft/color/?page=olive-harvest'); await p.waitForURL('**/craft/coloring/color/?page=olive-harvest'); await p.waitForSelector('html[data-ready]'); ok(true, 'old /craft/color/ link redirects to the new location');
     await p.ctx.close();
   } catch (e) { console.log('FAIL (exception) ' + e.stack); fails++; }
   await br.close(); srv.close();
