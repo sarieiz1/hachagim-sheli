@@ -633,3 +633,65 @@ body{color:var(--ink)}
 .howto li{border:var(--ui-border);background:#fff;font-size:.92rem;line-height:1.45;padding:10px 12px}
 .board{box-shadow:inset 0 0 90px rgba(229,179,79,.16)}
 @media print{.hg-strip,.hg-connect,.notice{display:none!important}.hg-home .site-head{position:static}}
+
+/* ===== ליטוש עמודים פנימיים (design/interior-polish): רכיבים משותפים לכל עמוד פנימי ומדור עתידי. עמוד הבית לא מושפע ===== */
+:root{--card-bg:#fffaf0;--card-line:#e4c98f;--glow:rgba(229,179,79,.26)}
+
+/* 1. פתיחה: לוגו + באנר כיחידה אחת. הרקע החם והמעבר הרך נמשכים אל מתחת לראש העמוד */
+body:not(.hg-home) .site-head{
+  background:radial-gradient(60% 120% at 50% 42%,var(--glow),rgba(229,179,79,0) 72%),
+             url("../img/deco/stars.svg") center top/380px auto repeat,
+             linear-gradient(180deg,#05333a 0,var(--night) 100%);
+  background-blend-mode:normal}
+body:not(.hg-home) .site-head::after{display:block;content:"";position:absolute;inset-inline:0;top:100%;height:22px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(6,48,58,.5) 0,rgba(6,48,58,.2) 55%,rgba(6,48,58,0) 100%);filter:none;bottom:auto}
+/* בעמודי מדור עם באנר: מעבר ארוך ורך יותר אל האיור */
+body:not(.hg-home):has(.hg-section-banner) .site-head::after{height:56px;background:linear-gradient(180deg,rgba(6,48,58,.96) 0,rgba(6,48,58,.78) 22%,rgba(6,48,58,.42) 52%,rgba(6,48,58,.14) 80%,rgba(6,48,58,0) 100%)}
+/* הבאנר: האיור גלוי, הצללה ממוקדת מאחורי הטקסט בלבד ומעבר עדין לשמנת */
+body:not(.hg-home) .hg-section-banner{position:relative;isolation:isolate;overflow:hidden;align-items:center;
+  min-height:clamp(150px,24vw,230px);padding:30px 16px 50px;background-color:var(--night);background-size:cover;background-position:center}
+body:not(.hg-home) .hg-section-banner--games{background-image:var(--holiday-games)}
+body:not(.hg-home) .hg-section-banner--craft{background-image:var(--holiday-craft)}
+body:not(.hg-home) .hg-section-banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 72% 58% at 50% 46%,rgba(5,38,44,.78) 0,rgba(5,38,44,.64) 45%,rgba(5,38,44,.2) 78%,rgba(5,38,44,0) 100%)}
+body:not(.hg-home) .hg-section-banner::after{content:"";position:absolute;inset-inline:0;bottom:0;height:44px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,246,236,0) 0,rgba(250,246,236,.55) 55%,var(--parch) 100%)}
+body:not(.hg-home) .hg-section-banner h1{color:#fff;text-shadow:0 1px 10px rgba(3,28,33,.85)}
+body:not(.hg-home) .hg-section-banner p{color:#fff6e0;text-shadow:0 0 6px rgba(3,28,33,.9),0 1px 2px rgba(3,28,33,.9);margin-top:6px}
+/* הדגשה זהובה עדינה מתחת לכותרות העמוד */
+body:not(.hg-home) .hg-section-banner h1::after,body:not(.hg-home) .page-title h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin:10px auto 0}
+body:not(.hg-home) .hg-section-banner p{margin-top:10px}
+
+/* 3. מרווחים: פחות שטחים ריקים, עדיפות לפעילויות */
+body:not(.hg-home) .crumbs{margin-top:22px}
+.hg-listing .crumbs{margin-top:12px}
+body:not(.hg-home) .hg-section-banner p,body:not(.hg-home) .page-title p{text-wrap:balance}
+body:not(.hg-home) .page-title{padding:14px 0 4px}
+.hg-listing .sections{padding:12px 0 10px}
+body:not(.hg-home) .notice--end{margin:14px auto 0}
+
+/* 2. כרטיסי פעילויות: שמנת חמה, מסגרת זהובה דקה, תמונה גדולה, גובה אחיד ואייקון בכפתור */
+.hg-listing .cards{align-items:stretch}
+.hg-listing .card{background:var(--card-bg);border:1px solid var(--card-line);box-shadow:0 6px 16px rgba(35,67,71,.07),0 0 0 3px rgba(229,179,79,.07)}
+.hg-listing a.card:hover{border-color:var(--gold);box-shadow:0 10px 24px rgba(35,67,71,.13),0 0 0 3px rgba(229,179,79,.16)}
+.hg-listing .card-art{background:#efe3c6}
+.hg-listing .card .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hg-listing .card .btn::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z' transform='translate(24 0) scale(-1 1)'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=play] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=search] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=palette] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E")}
+
+/* 4. "האתר גדל והולך": הודעה קומפקטית ועדינה בעמודים הפנימיים */
+body:not(.hg-home) .notice,body:not(.hg-home) .notice--small{padding:7px 12px;gap:8px;border-radius:12px;background:#fffaf0;border:1px solid var(--card-line);max-width:640px}
+body:not(.hg-home) .notice img,body:not(.hg-home) .notice--small img{width:22px;height:22px}
+body:not(.hg-home) .notice strong{font-size:.9rem}
+body:not(.hg-home) .notice p,body:not(.hg-home) .notice--small p{font-size:.86rem;line-height:1.45}
+@media(max-width:900px){
+  body:not(.hg-home) .hg-section-banner::before{background:radial-gradient(ellipse 105% 70% at 50% 48%,rgba(5,38,44,.8) 0,rgba(5,38,44,.7) 52%,rgba(5,38,44,.22) 84%,rgba(5,38,44,0) 100%)}
+}
+@media(max-width:600px){
+  body:not(.hg-home) .hg-section-banner{min-height:150px;padding:26px 14px 46px}
+  body:not(.hg-home) .hg-section-banner h1{font-size:clamp(1.85rem,8vw,2.3rem)}
+  body:not(.hg-home) .hg-section-banner p{font-size:.98rem;line-height:1.45}
+}
+@media print{body:not(.hg-home) .site-head::after,body:not(.hg-home) .hg-section-banner::before,body:not(.hg-home) .hg-section-banner::after{display:none}}
