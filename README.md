@@ -25,11 +25,18 @@ assets/coloring/            דפי הצביעה (PNG), תמונות מקדימו
 assets/css/craft.css        עיצוב הגלריה, מסך הצביעה וההדפסה
 tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
 tests/coloring.e2e.js       בדיקות דפדפן מלאות (Playwright): node tests/coloring.e2e.js
-assets/js/site-footer.js    אזור "נשארים מחוברים / נשמח לשמוע מכם" המשותף (קישורי וואטסאפ, מייל ונוסח: עורכים רק שם). בכל עמוד תוכן: <div id="hg-connect"></div> לפני <footer class="site-foot"> ותג הסקריפט. לא נכלל במסכי משחק/צביעה במסך מלא ולא מודפס
+assets/js/site-config.js    הגדרות משותפות: מבנה תפריט הניווט (HG.menu), קישורי יצירת קשר ואייקונים. המקום היחיד לעדכון
+assets/js/site-nav.js       תפריט ניווט צדדי נשלף (המבורגר בראש העמוד). נבנה מ-HG.menu; מסמן את העמוד הנוכחי ופותח את הקבוצה שלו. לא נטען במסך הצביעה, מוסתר בזמן משחק ומודפס
+tests/nav.e2e.js            בדיקת דפדפן לתפריט: node tests/nav.e2e.js
+assets/js/site-footer.js    אזור "נשארים מחוברים / נשמח לשמוע מכם" המשותף (קישורי וואטסאפ, מייל ונוסח: עורכים רק שם). בכל עמוד תוכן: <div id="hg-connect"></div> לפני <footer class="site-foot"> ושלושה תגי defer בסדר: site-config.js, site-footer.js, site-nav.js. לא נכלל במסכי משחק/צביעה במסך מלא ולא מודפס
 assets/css/site.css         העיצוב המשותף (כולל עיצוב אזור ה-footer המשותף)     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
 assets/img/                 לוגו, איורים (SVG), תמונת שיתוף
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
+
+## תפריט הניווט והוספת חג או מדור
+התפריט נבנה מ-`HG.menu` בראש `assets/js/site-config.js`, בלי שנה בשמות. חג חדש: אובייקט חדש ב-`HG.menu` עם `children` משלו. מדור או תת-מדור: פריט ב-`children` עם `href` יחסי לשורש האתר ו-`icon` מתוך `HG.icons`.
+מוסיפים רק מה שיש לו תוכן פעיל. אין צורך לגעת בעמודים: תפריט, סימון העמוד הנוכחי ופתיחת הקבוצה מתעדכנים אוטומטית. עמוד תוכן חדש צריך את שלושת תגי הסקריפט (ראו למעלה).
 
 ## הוספת פעילות
 1. תיקייה חדשה תחת תיקיית המדור, למשל `stories/<שם-הפעילות>/index.html` (מעתיקים עמוד פעילות קיים).

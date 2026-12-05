@@ -234,6 +234,76 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 body.playing .hg-connect{display:none}
 @media print{.hg-connect{display:none!important}}
 
+/* ---------- תפריט ניווט צדדי נשלף (נבנה ב-assets/js/site-nav.js, מבנה ב-site-config.js) ---------- */
+.hg-burger{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:50px;height:50px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);
+  box-shadow:0 0 0 3px var(--burgundy),0 4px 0 var(--gold-dd),0 8px 12px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
+.hg-burger:hover{transform:translateY(-2px)}
+.hg-burger:active{transform:translateY(2px);box-shadow:0 0 0 3px var(--burgundy),0 1px 0 var(--gold-dd)}
+.hg-burger svg{width:26px;height:26px;display:block}
+.hg-burger--float{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:90}
+.hg-burger:focus-visible,.hg-d-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:620px){.site-head--nav:not(.site-head--compact){padding-top:70px}}
+html.hg-nav-open,html.hg-nav-open body{overflow:hidden}
+.hg-nav-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,26,34,.6);opacity:0;visibility:hidden;touch-action:none;
+  transition:opacity .28s ease,visibility 0s linear .28s}
+.hg-nav-overlay.is-open{opacity:1;visibility:visible;transition:opacity .28s ease}
+.hg-drawer{position:fixed;top:0;bottom:0;right:0;z-index:1001;width:min(360px,88vw);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--parch-l),var(--parch));border-left:4px solid var(--gold);box-shadow:-14px 0 32px rgba(0,0,0,.38);
+  transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.8,.3,1),visibility 0s linear .3s}
+.hg-drawer.is-open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.hg-d-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 14px 12px;color:#fff;
+  background:radial-gradient(70% 120% at 30% 40%,rgba(255,214,110,.3),rgba(255,214,110,0) 70%),url("../img/deco/stars.svg") center top/340px auto repeat,linear-gradient(180deg,var(--night),var(--night2));
+  border-bottom:4px solid var(--gold);box-shadow:0 4px 0 var(--gold-dd)}
+.hg-d-logo{display:block;line-height:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.hg-d-logo img{display:block;width:min(150px,42vw);height:auto}
+.hg-d-close{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--burgundy-d);
+  background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);box-shadow:0 0 0 3px var(--burgundy),0 3px 0 var(--gold-dd)}
+.hg-d-close svg{width:22px;height:22px;display:block}
+.hg-d-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 12px 10px}
+.hg-list,.hg-sub ul{list-style:none;margin:0;padding:0}
+.hg-d-body nav{flex:none}
+.hg-item{margin:0 0 4px}
+.hg-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 10px;border:0;border-radius:18px;background:transparent;cursor:pointer;
+  color:var(--ink);font:700 1.1rem/1.25 var(--body);text-align:start;text-decoration:none;transition:background .15s,transform .15s}
+.hg-row:hover{background:rgba(242,183,48,.25)}
+.hg-row:active{transform:scale(.985)}
+.hg-row:focus-visible,.hg-chev:focus-visible{outline:3px solid var(--burgundy);outline-offset:1px}
+.hg-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--gold-l);
+  background:linear-gradient(180deg,#1f9a93,var(--teal));box-shadow:0 0 0 2px var(--gold)}
+.hg-ic svg{width:23px;height:23px;display:block}
+.hg-ic--wa{color:#fff;background:linear-gradient(180deg,#2fd36b,#1da851)}
+.hg-ic--mail{color:#fff3c4;background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy-d))}
+.hg-lbl{flex:1;min-width:0}
+.hg-split{display:flex;align-items:center;gap:2px}
+.hg-split .hg-row{flex:1;min-width:0;width:auto}
+.hg-chev{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--burgundy);cursor:pointer;display:grid;place-items:center}
+.hg-row .hg-chev{width:30px;height:30px;border-radius:0}
+.hg-chev:hover{background:rgba(242,183,48,.25)}
+.hg-chev svg{width:22px;height:22px;display:block;transition:transform .25s}
+.hg-toggle[aria-expanded="true"] svg,.hg-toggle[aria-expanded="true"] .hg-chev svg{transform:rotate(180deg)}
+.hg-item.is-parent>.hg-row .hg-lbl,.hg-item.is-parent>.hg-split>.hg-row .hg-lbl{color:var(--burgundy)}
+.hg-row.is-current{color:#fff3c4;background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy) 60%,var(--burgundy-d));
+  box-shadow:0 0 0 2px var(--gold),0 4px 8px rgba(94,12,34,.3);text-shadow:0 1px 0 rgba(60,5,20,.5)}
+.hg-row.is-current .hg-ic{color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold))}
+.hg-row.is-current:hover{background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy) 60%,var(--burgundy-d))}
+.hg-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.hg-sub.is-open{grid-template-rows:1fr}
+.hg-sub>ul{min-height:0;overflow:hidden;visibility:hidden;margin-inline-start:24px;border-inline-start:2px solid rgba(184,122,20,.55);padding-inline-start:6px;transition:visibility 0s linear .28s}
+.hg-sub.is-open>ul{visibility:visible;transition:none}
+.hg-sub>ul>.hg-item:first-child{margin-top:4px}
+.hg-sub .hg-row{min-height:52px}
+.hg-sub .hg-ic{width:36px;height:36px;border-radius:12px}
+.hg-sub .hg-ic svg{width:21px;height:21px}
+.hg-sub .hg-row{font-size:1.05rem}
+.hg-d-foot{margin-top:auto;padding-top:12px}
+.hg-d-foot hr{border:0;border-top:2px dashed rgba(184,122,20,.6);margin:6px 4px 12px}
+.hg-d-foot .hg-row{font-size:1.02rem}
+.hg-d-foot .hg-list>li{margin-bottom:4px}
+@media(min-width:760px){.hg-burger{top:18px;inset-inline-start:22px;width:54px;height:54px}.hg-drawer{width:380px}}
+body.playing .hg-burger,html.hg-fs .hg-burger{display:none}
+@media print{.hg-burger,.hg-drawer,.hg-nav-overlay{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- הודעת "האתר בבנייה" ---------- */
