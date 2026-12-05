@@ -21,7 +21,7 @@ const CURRENT = { '': 'עמוד הבית', 'booklets/chanukah-5787/': 'חובר�
       const L = `${name} ${pg || 'home'}`;
       ok(await p.locator('.hg-burger').count() === 1 && await p.locator('.hg-burger').isVisible(), `${L}: burger visible`);
       const bb = await p.locator('.hg-burger').boundingBox();
-      ok(bb.x + bb.width > vw / 2 && bb.width >= 44 && bb.height >= 44, `${L}: burger at top right, touch-size (${Math.round(bb.width)}px)`);
+      ok(bb.x + bb.width / 2 > vw / 2 && bb.width >= (vw >= 760 ? 54 : 50) && bb.height >= (vw >= 760 ? 54 : 50), `${L}: burger at top right, touch-size (${Math.round(bb.width)}px)`);
       ok(!(await p.locator('#hg-drawer').isVisible()), `${L}: drawer closed and hidden`);
       ok(await p.evaluate(() => document.querySelector('#hg-drawer').inert === true), `${L}: drawer inert while closed`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${L}: no horizontal scroll when closed`);
