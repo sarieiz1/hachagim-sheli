@@ -14,24 +14,20 @@
 
   host.className = 'hg-connect';
   host.setAttribute('role', 'region');
-  host.setAttribute('aria-label', 'נשארים מחוברים ויצירת קשר');
+  host.setAttribute('aria-labelledby', 'hg-join-h');
   host.innerHTML =
     '<div class="hg-wrap">' +
-      '<div class="hg-cols">' +
-        '<section class="hg-card hg-card--join" aria-labelledby="hg-join-h">' +
-          '<h2 id="hg-join-h">נשארים מחוברים</h2>' +
-          '<p class="hg-sub">הפרשה שלי | החגים שלי</p>' +
+      '<div class="hg-strip">' +
+        '<div class="hg-strip-text">' +
+          '<h2 id="hg-join-h">נשארים מחוברים <span class="hg-sub">הפרשה שלי | החגים שלי</span></h2>' +
           '<p class="hg-text">עלונים עשירים בתוכן, סיפורים, חידות, משחקים ופעילויות לכל המשפחה, לכבוד שבתות וחגי ישראל.</p>' +
+          '<p class="hg-text hg-text--talk"><strong>נשמח לשמוע מכם!</strong> נהניתם מהאתר? יש לכם רעיונות, הצעות, הערות או בקשות לפעילויות נוספות? מוזמנים לשתף אותי.</p>' +
+        '</div>' +
+        '<div class="hg-actions">' +
           '<a class="hg-btn hg-btn--wa" href="' + GROUP_URL + '" target="_blank" rel="noopener noreferrer">' + WA_ICON + '<span>הצטרפו לקבוצת העלונים</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>' +
-        '</section>' +
-        '<section class="hg-card hg-card--talk" aria-labelledby="hg-talk-h">' +
-          '<h2 id="hg-talk-h">נשמח לשמוע מכם!</h2>' +
-          '<p class="hg-text">נהניתם מהאתר? יש לכם רעיונות, הצעות, הערות או בקשות לפעילויות נוספות? מוזמנים לשתף אותי.</p>' +
-          '<div class="hg-actions">' +
-            '<a class="hg-btn hg-btn--gold" href="' + WA_URL + '" target="_blank" rel="noopener noreferrer">' + WA_ICON + '<span>כתבו לי בוואטסאפ</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>' +
-            '<a class="hg-btn hg-btn--teal" href="' + MAIL_URL + '">' + MAIL_ICON + '<span>שלחו לי מייל</span></a>' +
-          '</div>' +
-        '</section>' +
+          '<a class="hg-btn hg-btn--gold" href="' + WA_URL + '" target="_blank" rel="noopener noreferrer">' + WA_ICON + '<span>כתבו לי בוואטסאפ</span><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>' +
+          '<a class="hg-btn hg-btn--teal" href="' + MAIL_URL + '">' + MAIL_ICON + '<span>שלחו לי מייל</span></a>' +
+        '</div>' +
       '</div>' +
       '<p class="hg-credit">נוצר באהבה על ידי שרי אייזנבך<span class="hg-credit-sub">הפרשה שלי • החגים שלי</span></p>' +
     '</div>';

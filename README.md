@@ -5,7 +5,7 @@
 
 ## מבנה
 ```
-index.html                  עמוד הבית (חנוכה תשפ״ז)
+index.html                  עמוד הבית (חנוכה)
 booklets/<חג-שנה>/          חוברת חג: booklet.pdf (הקובץ המקורי, ללא שינוי), cover*.webp, page-N.webp ועמוד העיון index.html
 tools/add-booklet.py        יוצר תיקיית חוברת חדשה מקובץ PDF
 tests/booklet.e2e.js        בדיקת דפדפן לכפתורי החוברת בנייד ובמחשב
