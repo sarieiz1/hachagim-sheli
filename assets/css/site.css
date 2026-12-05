@@ -188,6 +188,52 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 .site-foot p{margin:4px auto;max-width:36em;font-size:.95rem}
 .site-foot a{color:var(--gold-l)}
 
+/* ---------- אזור "נשארים מחוברים" המשותף (נבנה ב-assets/js/site-footer.js) ---------- */
+.hg-connect{margin-top:34px;padding:34px 0 26px;position:relative;
+  background:linear-gradient(180deg,rgba(236,210,155,0),rgba(236,210,155,.55) 22%,rgba(236,210,155,.55) 100%);
+  border-top:2px dashed rgba(184,122,20,.55)}
+.hg-wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.hg-cols{display:grid;gap:24px;grid-template-columns:1fr}
+.hg-card{position:relative;text-align:center;padding:26px 22px 28px;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center}
+.hg-card h2{font-size:clamp(1.6rem,6vw,2.1rem);margin-bottom:6px}
+.hg-text{margin:10px auto 18px;max-width:30em;font-weight:500;font-size:1.05rem;line-height:1.6}
+.hg-sub{margin:0;font-family:var(--display);font-size:1.15rem;color:var(--gold-d)}
+.hg-card--join{color:#f6eccb;border:3px solid var(--gold);
+  background:radial-gradient(90% 70% at 50% 0,rgba(255,214,110,.28),rgba(255,214,110,0) 70%),url("../img/deco/stars.svg") center top/340px auto repeat,linear-gradient(180deg,var(--night2),var(--night));
+  box-shadow:inset 0 0 0 4px var(--night),inset 0 0 0 5.5px rgba(242,183,48,.6),var(--shadow)}
+.hg-card--join h2{color:var(--gold-l);text-shadow:0 2px 0 rgba(0,30,40,.6)}
+.hg-card--join .hg-sub{color:var(--gold)}
+.hg-card--talk{color:var(--ink);border:3px solid var(--gold);
+  background:linear-gradient(180deg,rgba(255,251,236,.95),rgba(252,240,205,.95));
+  box-shadow:inset 0 0 0 4px var(--parch-l),inset 0 0 0 5.5px rgba(184,122,20,.55),var(--shadow)}
+.hg-card--talk h2{color:var(--burgundy);text-shadow:0 2px 0 var(--gold-l)}
+.hg-card .hg-text{flex:1 0 auto}
+.hg-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
+.hg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;max-width:100%;
+  font:700 1.05rem/1.2 var(--body);padding:.75em 1.5em;border-radius:999px;text-decoration:none;text-align:center;
+  transition:transform .15s,box-shadow .15s}
+.hg-btn:hover{transform:translateY(-2px)}
+.hg-btn:active{transform:translateY(3px)}
+.hg-ico{flex:none;width:1.6em;height:1.6em;display:block}
+.hg-btn--wa{color:#fff;background:linear-gradient(180deg,#2fd36b,#1da851 70%);box-shadow:0 0 0 3px var(--gold),0 6px 0 #0e6b34,0 10px 14px rgba(0,0,0,.28);text-shadow:0 1px 0 rgba(0,60,25,.45)}
+.hg-btn--wa:active{box-shadow:0 0 0 3px var(--gold),0 2px 0 #0e6b34}
+.hg-btn--gold{color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);box-shadow:0 0 0 3px var(--burgundy),0 6px 0 var(--gold-dd),0 10px 14px rgba(0,0,0,.22)}
+.hg-btn--gold:active{box-shadow:0 0 0 3px var(--burgundy),0 2px 0 var(--gold-dd)}
+.hg-btn--teal{color:#fff;background:linear-gradient(180deg,#25a79f,var(--teal) 70%);box-shadow:0 0 0 3px var(--gold),0 6px 0 #083f49,0 10px 14px rgba(0,0,0,.22)}
+.hg-btn--teal:active{box-shadow:0 0 0 3px var(--gold),0 2px 0 #083f49}
+.hg-card--join .hg-btn:focus-visible{outline-color:#fff}
+.hg-credit{margin:26px 0 0;text-align:center;font-size:.95rem;color:var(--ink-soft);font-weight:500}
+.hg-credit-sub{display:block;margin-top:2px;font-family:var(--display);font-size:.95rem;color:var(--burgundy);letter-spacing:.01em}
+@media(min-width:820px){
+  .hg-connect{padding:44px 0 30px}
+  .hg-cols{grid-template-columns:1fr 1fr;gap:30px}
+  .hg-card{padding:30px 28px 32px}
+}
+/* מסכי משחק/צביעה במסך מלא וההדפסה אינם מציגים את האזור */
+.hg-connect + .site-foot{margin-top:0}
+body.playing .hg-connect{display:none}
+@media print{.hg-connect{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- הודעת "האתר בבנייה" ---------- */
