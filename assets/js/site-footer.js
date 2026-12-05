@@ -29,6 +29,6 @@
           '<a class="hg-btn hg-btn--teal" href="' + MAIL_URL + '">' + MAIL_ICON + '<span>שלחו לי מייל</span></a>' +
         '</div>' +
       '</div>' +
-      '<p class="hg-credit">נוצר באהבה על ידי שרי אייזנבך<span class="hg-credit-sub">הפרשה שלי • החגים שלי</span></p>' +
+      '<p class="hg-credit">נוצר על ידי שרי אייזנבך<span class="hg-credit-sub">הפרשה שלי • החגים שלי</span></p>' +
     '</div>';
 })();
