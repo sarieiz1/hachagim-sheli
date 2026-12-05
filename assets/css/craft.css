@@ -64,9 +64,10 @@ html:has(.cr-body){height:100%;overscroll-behavior:none}
 .cr-view:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
 .cr-view[data-tool=hand]{cursor:grab}
 .cr-view[data-tool=brush],.cr-view[data-tool=erase]{cursor:crosshair}
-.cr-world{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 0 0 2px var(--gold-dd),0 10px 30px rgba(40,20,0,.4);touch-action:none}
+.cr-world{isolation:isolate;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;box-shadow:0 0 0 2px var(--gold-dd),0 10px 30px rgba(40,20,0,.4);touch-action:none}
 .cr-world.smooth{transition:transform .22s ease-out}
 .cr-world canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;pointer-events:none}
+.cr-world #lines{mix-blend-mode:multiply}
 .cr-cursor{display:none;position:absolute;border:2px solid #222;border-radius:50%;box-shadow:0 0 0 1.5px #fff;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
 .cr-ripple{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--c);opacity:.6;pointer-events:none;z-index:3;animation:crip .5s ease-out forwards}
 @keyframes crip{to{transform:scale(4.5);opacity:0}}
