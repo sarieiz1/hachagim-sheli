@@ -1,15 +1,15 @@
 {
-  "version": 1,
+  "version": 3,
   "pages": [
-    { "id": "menorah-oil-jug-olives", "file": "01-menorah-oil-jug-olives.png", "thumb": "thumbs/01-menorah-oil-jug-olives.webp", "title_he": "חנוכייה חגיגית עם כד שמן וזיתים", "difficulty": "קל", "category": "hanukkah" },
-    { "id": "dreidel-coins-decorations", "file": "02-dreidel-coins-decorations.png", "thumb": "thumbs/02-dreidel-coins-decorations.webp", "title_he": "סביבון חנוכה מוקף במטבעות ובקישוטים", "difficulty": "קל", "category": "hanukkah" },
-    { "id": "menorah-sweets-hanukkah", "file": "03-menorah-sweets-hanukkah.png", "thumb": "thumbs/03-menorah-sweets-hanukkah.webp", "title_he": "חג חנוכה חגיגי עם חנוכייה וממתקים", "difficulty": "קל-בינוני", "category": "hanukkah" },
-    { "id": "family-around-menorah", "file": "04-family-around-menorah.png", "thumb": "thumbs/04-family-around-menorah.webp", "title_he": "חג חנוכה משפחתי סביב החנוכייה", "difficulty": "בינוני", "category": "hanukkah" },
-    { "id": "olive-harvest", "file": "05-olive-harvest.png", "thumb": "thumbs/05-olive-harvest.webp", "title_he": "בציר זיתים שמח לחנוכה", "difficulty": "בינוני", "category": "hanukkah" },
-    { "id": "temple-and-menorah", "file": "06-temple-and-menorah.png", "thumb": "thumbs/06-temple-and-menorah.webp", "title_he": "המקדש המפואר והמנורה הקדושה", "difficulty": "בינוני-מתקדם", "category": "hanukkah" },
-    { "id": "hanukkah-heroes-judean-hills", "file": "07-hanukkah-heroes-judean-hills.png", "thumb": "thumbs/07-hanukkah-heroes-judean-hills.webp", "title_he": "גיבורי חנוכה בגבעות יהודה", "difficulty": "מתקדם", "category": "hanukkah" },
-    { "id": "jerusalem-hanukkah", "file": "08-jerusalem-hanukkah.png", "thumb": "thumbs/08-jerusalem-hanukkah.webp", "title_he": "חנוכה בירושלים העתיקה", "difficulty": "מתקדם", "category": "hanukkah" },
-    { "id": "bonus-dreidel-simple", "file": "bonus-family-simple.png", "thumb": "thumbs/bonus-family-simple.webp", "title_he": "סביבון שמח עם מטבעות", "difficulty": "קל", "category": "hanukkah", "bonus": true },
-    { "id": "bonus-menorah-simple", "file": "bonus-menorah-simple.png", "thumb": "thumbs/bonus-menorah-simple.webp", "title_he": "חנוכייה, כד שמן וזיתים על מפה מקושטת", "difficulty": "קל", "category": "hanukkah", "bonus": true }
+    {"id": "menorah-oil-jug-olives", "file": "01-menorah-oil-jug-olives.png", "thumb": "thumbs/01-menorah-oil-jug-olives.webp", "title_he": "חנוכייה חגיגית עם כד שמן וזיתים", "difficulty": "קל", "category": "hanukkah"},
+    {"id": "dreidel-coins-decorations", "file": "02-dreidel-coins-decorations.png", "thumb": "thumbs/02-dreidel-coins-decorations.webp", "title_he": "סביבון חנוכה מוקף במטבעות ובקישוטים", "difficulty": "קל", "category": "hanukkah"},
+    {"id": "menorah-sweets-hanukkah", "file": "03-menorah-sweets-hanukkah.png", "thumb": "thumbs/03-menorah-sweets-hanukkah.webp", "title_he": "חג חנוכה חגיגי עם חנוכייה וממתקים", "difficulty": "קל-בינוני", "category": "hanukkah"},
+    {"id": "family-around-menorah", "file": "04-family-around-menorah.png", "thumb": "thumbs/04-family-around-menorah.webp", "title_he": "חג חנוכה משפחתי סביב החנוכייה", "difficulty": "בינוני", "category": "hanukkah", "mask_file": "masks/04-family-around-menorah.png"},
+    {"id": "olive-harvest", "file": "05-olive-harvest.png", "thumb": "thumbs/05-olive-harvest.webp", "title_he": "בציר זיתים שמח לחנוכה", "difficulty": "בינוני", "category": "hanukkah", "mask_file": "masks/05-olive-harvest.png"},
+    {"id": "temple-and-menorah", "file": "06-temple-and-menorah.png", "thumb": "thumbs/06-temple-and-menorah.webp", "title_he": "המקדש המפואר והמנורה הקדושה", "difficulty": "בינוני-מתקדם", "category": "hanukkah"},
+    {"id": "hanukkah-heroes-judean-hills", "file": "07-hanukkah-heroes-judean-hills.png", "thumb": "thumbs/07-hanukkah-heroes-judean-hills.webp", "title_he": "גיבורי חנוכה בגבעות יהודה", "difficulty": "מתקדם", "category": "hanukkah", "mask_file": "masks/07-hanukkah-heroes-judean-hills.png"},
+    {"id": "jerusalem-hanukkah", "file": "08-jerusalem-hanukkah.png", "thumb": "thumbs/08-jerusalem-hanukkah.webp", "title_he": "חנוכה בירושלים העתיקה", "difficulty": "מתקדם", "category": "hanukkah", "mask_file": "masks/08-jerusalem-hanukkah.png"},
+    {"id": "bonus-dreidel-simple", "file": "bonus-family-simple.png", "thumb": "thumbs/bonus-family-simple.webp", "title_he": "סביבון שמח עם מטבעות", "difficulty": "קל", "category": "hanukkah", "bonus": true},
+    {"id": "bonus-menorah-simple", "file": "bonus-menorah-simple.png", "thumb": "thumbs/bonus-menorah-simple.webp", "title_he": "חנוכייה, כד שמן וזיתים על מפה מקושטת", "difficulty": "קל", "category": "hanukkah", "bonus": true}
   ]
 }

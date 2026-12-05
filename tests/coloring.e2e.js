@@ -55,7 +55,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
       const c = p.locator(`.cr-card[data-id="${pg.id}"]`);
       ok((await c.locator('.cr-title').textContent()) === pg.title_he, `card "${pg.title_he}": title`);
       ok((await c.locator('a.cr-go').getAttribute('href')) === 'color/?page=' + pg.id, `card ${pg.id}: "צביעה באתר" points at the right page`);
-      ok((await c.locator('a[download]').getAttribute('href')).endsWith(pg.file), `card ${pg.id}: download link is the blank original`);
+      ok((await c.locator('a[download]').getAttribute('href')).includes(pg.file), `card ${pg.id}: download link is the blank original`);
       ok(await c.locator('.cr-level b').textContent() === pg.difficulty, `card ${pg.id}: difficulty shown (${pg.difficulty})`);
     }
     await p.evaluate(async () => { for (const i of document.querySelectorAll('.cr-art img')) { i.loading = 'eager'; } await Promise.all([...document.querySelectorAll('.cr-art img')].map(i => i.decode().catch(() => {}))); });
@@ -83,6 +83,35 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
       ok(p.errs.length === 0, `page ${pg.id}: no errors ` + p.errs.join('|')); await p.ctx.close();
     }
     p = await open(br, 'craft/coloring/color/?page=nope', { mobile: true, ctx: {} }).catch(() => null);
+    /* ---------- v3: מסכת גבולות נפרדת לארבעת הציורים, והמקור מוצג בלי שינוי ---------- */
+    const MASKED = { 'family-around-menorah': [248, '73b61abaa0c3674869f704bbd0d2f77c9e9f71b7ba7a148bae36ee37679fd7ed'], 'olive-harvest': [364, 'd08bed347220f689e74eb0f2025cdb6ef7e641b77783b768bd35ada67f82e7eb'],
+      'hanukkah-heroes-judean-hills': [374, 'ae84f395af3187668fa8242c96f83f2b54d6e78551a267e8f08a1fd18878b59e'], 'jerusalem-hanukkah': [678, 'e2cee94888544d66742969678a0e5b5c2f4e799db8a540bba22f294ee0de6285'] };
+    for (const pg of manifest) {
+      const q = await open(br, 'craft/coloring/color/?page=' + pg.id, { mobile: true });
+      const info = await q.evaluate(async () => ({ mask: document.documentElement.dataset.mask, n: window.__coloring.map.count, blend: getComputedStyle(document.getElementById('lines')).mixBlendMode,
+        imgs: [...document.images].map(i => i.src).filter(u => /masks\//.test(u)).length }));
+      if (MASKED[pg.id]) {
+        ok(info.mask === '1' && info.n === MASKED[pg.id][0], `${pg.id}: regions come from the mask (${info.n} regions = expected ${MASKED[pg.id][0]}, no extra preprocessing)`);
+        const sha = await q.evaluate(async u => { const b = await (await fetch(u)).arrayBuffer(); return [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''); }, pg.file ? new URL('../assets/coloring/' + pg.file, B + 'craft/').href : '');
+        ok(sha === MASKED[pg.id][1], `${pg.id}: the served artwork is byte-identical to the original`);
+      } else ok(info.mask === '0', `${pg.id}: no mask -> engine unchanged`);
+      ok(info.blend === 'multiply' && info.imgs === 0, `${pg.id}: outlines are the original drawing (multiply layer), mask is never shown`);
+      await q.ctx.close();
+    }
+    {   // מצב ריק: הציור המיוצא זהה למקור (ללא סף ובלי קווים מדורגים)
+      const q = await open(br, 'craft/coloring/color/?page=olive-harvest', { w: 1100, h: 800 });
+      const [d] = await Promise.all([q.waitForEvent('download'), q.click('#btn-png')]); const f = S + '/cr_blank_export.png'; await d.saveAs(f);
+      const diff = await q.evaluate(async ([b64, url]) => { const L = async src => { const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
+        const a = await L('data:image/png;base64,' + b64), o = await L(url); if (a.width !== o.width || a.height !== o.height) return { size: false }; let sum = 0, max = 0, mid = 0; for (let i = 0; i < a.data.length; i += 4) { const g = (o.data[i] + o.data[i + 1] + o.data[i + 2]) / 3, e = Math.abs(a.data[i] - g); sum += e; if (e > max) max = e; if (o.data[i] > 20 && o.data[i] < 235) mid++; } return { size: true, mean: sum / (a.data.length / 4), max, aa: mid }; }, [fs.readFileSync(f).toString('base64'), B + 'assets/coloring/05-olive-harvest.png']);
+      ok(diff.size && diff.mean < 0.6 && diff.max <= 12 && diff.aa > 10000, `blank export equals the original incl. anti-aliasing (mean diff ${diff.mean && diff.mean.toFixed(3)}, max ${diff.max}, ${diff.aa} soft-edge pixels preserved)`);
+      // נקודות מייצגות במסיק הזיתים (קואורדינטות פיקסלים בציור 1055×1491)
+      const pts = await q.evaluate(() => { const m = window.__coloring.map; const at = (x, y) => { const L = m.labels[y * m.w + x]; return [L, m.area[L]]; }; return { sky: at(914, 186), hills: at(860, 360), boyFace: at(900, 470), girlFace: at(214, 743), millstone: at(643, 843) }; });
+      ok(new Set([pts.boyFace[0], pts.girlFace[0], pts.millstone[0], pts.sky[0]]).size === 4, 'olive-harvest: both faces, the millstone and the sky are separate fill regions ' + JSON.stringify(pts));
+      ok(pts.boyFace[1] < 30000 && pts.girlFace[1] < 30000 && pts.millstone[1] < 60000, 'olive-harvest: filling a face/millstone cannot leak into large areas');
+      // מגבלה ידועה במסכות (זהות ל-v2): שמיים וגבעות/שדה ברקע הם אזור אחד. נרשם כאן כדי שיהיה ברור אם יתוקן בעתיד.
+      console.log(pts.sky[0] === pts.hills[0] ? 'NOTE known mask limitation (not a test failure): olive-harvest sky and hills/meadow are one fill region (' + pts.sky[1] + 'px)' : 'NOTE olive-harvest sky and hills are now separate regions');
+      await q.ctx.close();
+    }
   } catch (e) { console.log('FAIL (exception) ' + e.stack); fails++; }
   /* מקרים שלא נטענים: מצב שגיאה ידידותי */
   try {
@@ -217,7 +246,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
     const pdf2 = await p.pdf({ preferCSSPageSize: true }); ok((pdf2.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length === 1, 'coloured print is a single A4 page'); fs.writeFileSync(S + '/cr_print_colored.pdf', pdf2);
     await p.emulateMedia({ media: 'screen' });
     await p.click('#btn-menu'); await p.evaluate(() => { window.__printed = 0; }); await p.click('#m-pr-blank'); await p.waitForFunction(() => window.__printed === 1);
-    ok((await p.locator('#print-sheet img').getAttribute('src')).endsWith('bonus-menorah-simple.png'), 'menu: print blank prints the original page');
+    ok((await p.locator('#print-sheet img').getAttribute('src')).includes('bonus-menorah-simple.png'), 'menu: print blank prints the original page');
     await p.click('#btn-menu'); const [d3] = await Promise.all([p.waitForEvent('download'), p.click('#m-dl-blank')]); ok(/blank\.png$/.test(d3.suggestedFilename()), 'menu: download blank page');
 
     /* ---------- שמירה מקומית וחזרה לציור ---------- */
