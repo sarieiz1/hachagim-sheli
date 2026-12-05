@@ -12,7 +12,7 @@ tests/booklet.e2e.js        בדיקת דפדפן לכפתורי החוברת ב
 assets/css/booklet.css      עיצוב מדור החוברות ועמוד העיון
 assets/js/menorah.js        חישוב הנרות הדלוקים לפי זמן ישראל והתאריך העברי (menorah-ui.js מחבר אותו לחנוכייה)
 tests/menorah.test.js, tests/menorah.e2e.js   בדיקות הלוגיקה והחנוכייה בדפדפן
-stories/index.html          מדור "תגליות וסיפורים לחנוכה"
+stories/index.html          מדור "משחקים לחנוכה"
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
 assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
