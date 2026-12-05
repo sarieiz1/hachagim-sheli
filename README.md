@@ -6,7 +6,7 @@
 ## מבנה
 ```
 index.html                  עמוד הבית (חנוכה תשפ״ז)
-stories/index.html          מדור "תגליות וסיפורים לחנוכה"
+stories/index.html          מדור "משחקים לחנוכה"
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
 assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
