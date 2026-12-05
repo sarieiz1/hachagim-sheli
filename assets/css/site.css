@@ -319,3 +319,122 @@ body.playing .hg-burger,html.hg-fs .hg-burger{display:none}
 .notice--small p{font-size:.95rem;margin-top:2px}
 .notice + .hero{padding-top:22px}
 .notice + .crumbs{margin-top:16px}
+
+
+/* Option 3: illustrated holiday worlds, clean and accessible UI.
+   Keep game mechanics, existing component hooks and print/full-screen rules intact. */
+:root {
+  --night:#06303d; --night2:#0b4855;
+  --teal:#075665; --teal-l:#227b81;
+  --burgundy:#8b2145; --burgundy-d:#68132d;
+  --gold:#e8b448; --gold-l:#ffe3a0; --gold-d:#a87927;
+  --parch:#fbf6ec; --parch-l:#fffdfa; --parch-d:#ede3d3;
+  --ink:#18353c; --ink-soft:#506167;
+  --radius:20px; --shadow:0 7px 24px rgba(20,40,42,.09);
+  --ui-border:1px solid #e8dfd0;
+  --holiday-hero:url("../img/redesign/home-hero.webp");
+  --holiday-games:url("../img/redesign/games.webp");
+  --holiday-craft:url("../img/redesign/craft.webp");
+}
+body {background:var(--parch);font-size:1rem}
+.wrap,.hg-wrap {width:min(1120px,100% - 32px)}
+.site-head,.site-head--compact,.site-head--nav:not(.site-head--compact) {
+  padding:12px 60px; border:0;box-shadow:none;
+  background:var(--night);
+}
+.site-head::after {display:none}
+.brand {filter:none}
+.site-head .brand img {width:min(220px,58vw)}
+.site-head--compact .brand img {width:min(180px,52vw)}
+.hg-burger,.hg-d-close {color:var(--night);background:var(--gold-l);border:1px solid var(--gold);box-shadow:0 3px 12px #0003}
+.hg-burger {width:44px;height:44px;top:12px}
+.site-head .hg-burger {inset-inline-start:auto;inset-inline-end:12px}
+.hg-burger:active,.hg-d-close:active {box-shadow:none;transform:scale(.96)}
+.ribbon {color:var(--night);background:none;border:0;border-radius:0;box-shadow:none;text-shadow:none;padding:0}
+.panel {background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow)}
+.btn {background:var(--teal);color:white;box-shadow:none;min-height:44px;padding:.7em 1.1em;line-height:1.25;font-size:.98rem}
+.btn--gold {background:var(--burgundy);color:white;box-shadow:none}
+.btn:active,.btn--gold:active {box-shadow:none;transform:scale(.98)}
+.hero h1,.page-title h1 {text-shadow:none;color:var(--night)}
+.hero h1 {font-size:clamp(2.4rem,8vw,4.2rem)}
+.hero .ribbon {color:inherit}
+.page-title h1 {font-size:clamp(1.9rem,6vw,3rem)}
+.page-title p {font-weight:400;color:var(--ink-soft)}
+.crumbs {margin-top:20px;font-size:.85rem}
+.notice,.notice--small {margin:20px auto 0;background:#fffaf0;border:1px solid #e6d5ae;box-shadow:none;border-radius:14px;padding:10px 14px;gap:10px}
+.notice strong {font:700 1rem/1.3 var(--body);color:var(--night)}
+.notice p {font-size:.9rem;font-weight:400}
+.notice img {width:32px;height:32px}
+.sections {padding:28px 0 34px}
+.sections h2 {margin-bottom:16px}
+.sections h2 .ribbon {font-size:clamp(1.35rem,5vw,2rem)}
+.cards {gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));max-width:1120px}
+.card {background:var(--parch-l);border:var(--ui-border);border-radius:var(--radius);padding:0 0 16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:stretch;text-align:start;min-width:0}
+a.card:hover {transform:translateY(-3px);box-shadow:0 10px 26px #16383e20}
+.card-art {border:0;border-radius:0;box-shadow:none}
+.card .ribbon {margin:14px 14px 0;max-width:none;font:800 clamp(1.06rem,3.9vw,1.35rem)/1.3 var(--body);color:var(--night)}
+.card-sub {margin:6px 14px 12px;font-size:.93rem;line-height:1.5;font-weight:400;flex:1}
+.card .btn {align-self:stretch;margin:0 14px;min-height:42px;font-size:.92rem}
+.card .badge,.badge {background:var(--gold-l);color:var(--night);box-shadow:none;border:0;font-size:.78rem}
+.site-foot {background:var(--night);border:0;box-shadow:none;margin-top:18px;padding:24px 16px}
+.site-foot img {width:min(180px,55vw)}
+.hg-connect {background:none;border:0;padding:24px 0;margin-top:10px}
+.hg-cols {gap:16px}
+.hg-card {border:var(--ui-border);box-shadow:var(--shadow);border-radius:var(--radius);padding:22px 18px}
+.hg-card--join {background:var(--night);border:0}
+.hg-card--talk {background:var(--parch-l)}
+.hg-card h2 {text-shadow:none;font-size:1.4rem}
+.hg-btn,.hg-btn:active {box-shadow:none;text-shadow:none;border:0;font-size:.95rem}
+.hg-btn--wa {background:#137a43}
+.hg-btn--teal {background:var(--teal)}
+.hg-btn--gold {background:var(--burgundy);color:white}
+.hg-drawer {background:var(--parch);border:0}
+.hg-d-head {background:var(--night);box-shadow:none;border:0}
+.hg-ic {background:#e8efec;color:var(--teal);box-shadow:none}
+.hg-ic--wa {background:#137a43;color:white}
+.hg-ic--mail {background:var(--burgundy);color:white}
+.hg-row.is-current,.hg-row.is-current:hover {background:var(--teal);box-shadow:none;text-shadow:none;color:white}
+.hg-d-body .hg-sub {font-family:var(--body)}
+/* Home: actual SVG menorah remains interactive; art sits behind, not in place of it. */
+.hg-home .hero {padding:0;background:var(--night);color:#fff;overflow:hidden}
+.hg-home .hero-grid {width:100%;max-width:1120px;display:grid;grid-template-columns:1fr;gap:0;text-align:center}
+.hg-home .hero-text {padding:26px 16px 12px;order:0}
+.hg-home .hero h1 {color:#fff5db;margin-bottom:8px}
+.hg-home .hero .ribbon {color:#ffe0a0;margin-bottom:10px;font:600 clamp(1rem,4vw,1.25rem)/1.4 var(--body)}
+.hg-home .hero p.lead {font-size:1rem;line-height:1.6;font-weight:400;max-width:39em;margin:0 auto}
+.hg-home .hero-scene {position:relative;display:grid;place-items:end center;min-height:clamp(195px,42vw,380px);
+ background-image:var(--holiday-hero),radial-gradient(ellipse at 50% 72%,#6e6536 0%,#0d4b5a 45%,#06303d 85%);background-size:cover;background-position:center bottom}
+.hg-home .hero-art {width:clamp(150px,37vw,310px);margin:0 0 1.2%;padding:0;justify-self:center}
+.hg-home .hero-art::before {inset:-30% -15% 0;opacity:calc(.2 + var(--n)*.05)}
+.hg-home .menorah {filter:drop-shadow(0 4px 7px #0006)}
+.hg-home .notice {margin:16px auto 0}
+.hg-home .sections {padding-top:24px}
+.hg-home .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+.hg-section-banner {margin:0;min-height:clamp(150px,32vw,275px);display:flex;align-items:end;justify-content:center;padding:24px 16px;
+ background-color:var(--night);background-size:cover;background-position:center;color:white;text-align:center}
+.hg-section-banner--games {background-image:linear-gradient(0deg,#062c39ee 0%,#062c3940 65%),var(--holiday-games)}
+.hg-section-banner--craft {background-image:linear-gradient(0deg,#062c39ee 0%,#062c3940 65%),var(--holiday-craft)}
+.hg-section-banner h1 {color:white;font-size:clamp(2rem,6vw,3.4rem);text-shadow:0 2px 8px #001b26}
+.hg-section-banner p {max-width:35em;margin:8px auto 0;color:#fff8e6}
+.hg-listing .sections {padding-top:20px}
+@media(max-width:600px){
+  .hg-listing .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hg-listing .card:only-child {grid-column:1/-1;max-width:420px;width:100%;justify-self:center}
+  .hg-home .cards {gap:12px}
+  .hg-home .card .ribbon,.hg-listing .card .ribbon {margin:10px 10px 0}
+  .hg-home .card .card-sub,.hg-listing .card .card-sub {margin:5px 10px 10px;font-size:.85rem}
+  .hg-home .card .btn,.hg-listing .card .btn {margin-inline:10px;padding-inline:7px;font-size:.86rem}
+}
+@media(min-width:760px){
+ .hg-home .hero-grid {grid-template-columns:1fr 1.35fr;min-height:320px}
+ .hg-home .hero-text {align-self:center;padding:36px 24px}
+ .hg-home .hero-scene {min-height:320px}
+ .hg-home .hero-art {width:min(42%,310px)}
+ .hg-listing .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hg-listing .card:only-child {grid-column:1/-1;max-width:420px;justify-self:center;width:100%}
+}
+@media print{
+ .hg-home .hero-scene,.hg-section-banner {background:none!important;color:#000!important}
+ .hg-section-banner h1,.hg-section-banner p {color:#000;text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.card,.btn,.hero-art{transition:none!important}}
