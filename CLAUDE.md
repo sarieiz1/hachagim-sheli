@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - מותר ואף רצוי להשתמש בספריות קוד פתוח איכותיות, יציבות ומתוחזקות, בעלות רישיון מתאים, כאשר הן משפרות את איכות המימוש, הביצועים, האמינות או חוויית המשתמש.
 - אין צורך לממש מחדש יכולות שכבר קיימות בספריות מתאימות.
 - יש להעדיף שילוב הספריות כחלק מהפרויקט (קבצים בתוך המאגר), ללא תלות בשירותי רשת חיצוניים בזמן הריצה. כך גם הגופנים (`assets/fonts/`) מוגשים מקומית.
-- אין להוסיף שירותים בתשלום, שרתים חיצוניים, שירותי API או מנגנוני איסוף מידע ללא אישור מראש. האתר מצהיר על עצמו כ"ללא שרת, ללא בסיס נתונים, ללא איסוף מידע" – שמירה מקומית בלבד (למשל ציורי הצביעה ב-IndexedDB במכשיר).
+- אין להוסיף שירותים בתשלום, שרתים חיצוניים, שירותי API או מנגנוני איסוף מידע ללא אישור מראש. האתר מצהיר על עצמו כ"ללא שרת, ללא בסיס נתונים, ללא איסוף מידע" – שמירה מקומית בלבד (למשל ציורי הצביעה ב-IndexedDB במכשיר). החריג היחיד הקיים: סקריפט ספירת הביקורים GoatCounter (`<script data-goatcounter=...>` בעמודי האתר). אין להוסיף מנגנון נוסף כזה, ואין להסיר או לשנות את הקיים בלי בקשה.
 - אין להוסיף תלויות מיותרות כאשר מימוש עצמאי פשוט מספק תוצאה טובה באותה מידה.
 
 כללי יישום להנחיות האלה:
@@ -21,6 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **איך משלבים:** אין npm/bundler. מעתיקים את הקובץ המוכן (מוקטן) אל `assets/vendor/<שם-ספרייה>/` יחד עם קובץ הרישיון, ורושמים ב-`assets/vendor/README.md` את הגרסה, הרישיון והמקור, כדי שאפשר יהיה לעדכן ידנית.
 - **רישיונות מקובלים:** MIT, Apache-2.0, BSD, ISC. לא מוסיפים ספריות ברישיון GPL/AGPL או ברישיון לא ברור.
 - **ללא CDN:** אסור לטעון ספריות, גופנים או משאבים אחרים מ-CDN או מכל שירות חיצוני בזמן הריצה (כולל Google Fonts ואנליטיקס).
+- **טעינה חיצונית קיימת:** סקריפט GoatCounter הנ"ל הוא מכוון ומאושר; הכלל "ללא CDN" חל על כל השאר, ובדיקות e2e חדשות צריכות לא להיות תלויות בו.
 - **קוד קיים:** מנוע הצביעה, התפזורת וחישוב החנוכייה כתובים ללא ספריות ויש להם בדיקות. לא מחליפים קוד עובד בספרייה אלא אם התבקש.
 
 ## פקודות
@@ -32,11 +33,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 node tests/wordsearch.test.js
 node tests/menorah.test.js
 node tests/coloring.test.js
+node tests/tictactoe.test.js
 
 # בדיקות דפדפן (Playwright; הארגומנט האופציונלי = תיקיית צילומי מסך, ברירת מחדל /tmp)
 node tests/coloring.e2e.js
 node tests/menorah.e2e.js
 node tests/booklet.e2e.js
+node tests/nav.e2e.js          # וכן tictactoe / guardians / story-order / menorah-v3 (*.e2e.js)
 BASE=http://localhost:8766/hachagim-sheli/stories/word-search/ node tests/wordsearch.e2e.js   # דורש שרת שרץ
 
 # הוספת חוברת חג חדשה (דורש pdftoppm + Pillow) – ראו README
@@ -50,8 +53,9 @@ python3 tools/add-booklet.py קובץ.pdf --slug ... --title ... --holiday ... -
 ## ארכיטקטורה
 
 - **מדורים** – כל מדור הוא תיקייה בשורש עם `index.html` וכרטיס בעמוד הבית: `stories/` (משחקים לחנוכה), `craft/` (פינת היצירה), `booklets/<חג-שנה>/` (חוברות). פעילות חדשה = תיקייה חדשה מתחת למדור + כרטיס בעמוד המדור; מדורים שלא מוכנים אינם מקושרים.
-- **הפרדה בין ליבה לממשק** – הלוגיקה הניתנת לבדיקה ב-Node יושבת בקובץ נפרד ללא תלות ב-DOM, והממשק בקובץ נפרד: `stories/word-search/core.js` + `game.js`, `craft/coloring/color/core.js` + `app.js`, `assets/js/menorah.js` + `menorah-ui.js`. קבצי ה-`core`/`menorah.js` נטענים גם בדפדפן וגם ב-`require` (קבצי ה-`*.test.js`), לכן אין להכניס אליהם גישה ל-`document`/`window` בלי הגנה.
+- **הפרדה בין ליבה לממשק** – הלוגיקה הניתנת לבדיקה ב-Node יושבת בקובץ נפרד ללא תלות ב-DOM, והממשק בקובץ נפרד: `stories/word-search/core.js` + `game.js`, `stories/tic-tac-toe/core.js` + `game.js`, `craft/coloring/color/core.js` + `app.js`, `assets/js/menorah.js` + `menorah-ui.js`. קבצי ה-`core`/`menorah.js` נטענים גם בדפדפן וגם ב-`require` (קבצי ה-`*.test.js`), לכן אין להכניס אליהם גישה ל-`document`/`window` בלי הגנה.
 - **פינת היצירה / דפי הצביעה** – הגלריה (`craft/coloring/`) נבנית מ-`assets/coloring/pages.json` (המניפסט היחיד; הוספת דף אינה דורשת שינוי קוד). `craft/common.js` משותף לגלריה ולמסך הצביעה (טעינת המניפסט, שמירה ב-IndexedDB, הורדה והדפסה). מנוע המילוי ב-`color/core.js` מנתח את התמונה לאזורים (כולל הקווים עצמם, כך שהצבע נכנס מתחת לקו) וסוגר פערים קטנים; `gapClose` ברשומת המניפסט מגדיל את סגירת הפערים לציור בעייתי. `craft/color/index.html` הוא רק הפניה לכתובת הישנה → `craft/coloring/color/`.
+- **ניווט ופוטר משותפים** – `assets/js/site-config.js` (`HG.menu`: מבנה התפריט, קישורי יצירת קשר, אייקונים) הוא המקום היחיד לעדכון תפריט; `site-nav.js` ו-`site-footer.js` בונים ממנו את התפריט הצדדי ואזור "נשארים מחוברים". כל עמוד תוכן חדש צריך `<div id="hg-connect"></div>` לפני `<footer class="site-foot">` ושלושה תגי `defer` בסדר: site-config.js, site-footer.js, site-nav.js (פרטים ב-README). לבדיקה: `node tests/nav.e2e.js`.
 - **החנוכייה בעמוד הבית** – מספר הנרות מחושב דינמית מהתאריך העברי (`Intl` עברי) והשקיעה בירושלים, ללא תאריכים קבועים; היום מתחלף בשקיעה. לבדיקה/תצוגה מקדימה: `/?date=2026-12-07` או `?date=2026-12-07T18:00` (שעון ישראל). בדיקות ה-e2e נשענות על פרמטר זה.
 - **חוברות** – `booklet.pdf` הוא המקור ואסור לשנותו; `tools/add-booklet.py` מפיק ממנו תמונות עמודים ושער ובונה את עמוד העיון, ומדפיס קטע `<article class="booklet">` שמודבקים ידנית בעמוד הבית. שם הקובץ להורדה (`download=`) חייב להיות בלטינית כי שמות בעברית נשברים.
 - **עיצוב** – `assets/css/site.css` משותף לכל האתר; לכל משחק/מדור קובץ CSS משלו (`game.css`, `guardians.css`, `wordsearch.css`, `craft.css`, `booklet.css`).
