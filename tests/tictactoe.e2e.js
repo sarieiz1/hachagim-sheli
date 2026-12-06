@@ -106,6 +106,8 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     ok(await p.locator('#opts-cpu').isVisible() && await p.locator('#opts-two').isHidden(), 'computer mode: picker and difficulty shown');
     ok((await p.locator('.opt--char img').count()) === 2 && (await p.locator('.opt--lvl b').allTextContents()).join() === 'קל,בינוני,קשה', 'character images and easy/medium/hard levels');
     ok(await p.locator('input[name=human][value=S]').isChecked() && await p.locator('input[name=level][value=medium]').isChecked(), 'defaults: Sufganiyah, medium');
+    ok((await p.locator('.opt--lvl').nth(2).locator('small').textContent()) === 'נסו להגיע לתיקו מול המחשב', 'hard level description: "נסו להגיע לתיקו מול המחשב"');
+    ok(await p.evaluate(() => document.documentElement.scrollHeight) < 1450, 'compact setup on mobile: computer-mode page height ' + await p.evaluate(() => document.documentElement.scrollHeight) + 'px (<1450)');
     await shot(p, '03-setup-computer-390', { fullPage: true });
     await p.ctx.close();
 
@@ -152,6 +154,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
     p = await open(br, 390, 844, true); await startGame(p);
     await geometry(p, 'mobile 390', 44);
+    ok((await p.locator('#board').boundingBox()).width >= 376, 'mobile: board enlarged into the outer margins (' + Math.round((await p.locator('#board').boundingBox()).width) + 'px of 390)');
     for (const [ln, other] of LINES.map(l => [l, [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => l.indexOf(i) < 0).slice(0, 2)])) {
       // S משחק את הצירוף, D משחק שני תאים אחרים (ללא ניצחון)
       await play(p, [ln[0], other[0], ln[1], other[1], ln[2]], 25);
@@ -258,6 +261,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     await p.keyboard.press('Enter'); ok((await snapState(p)).filled === 'S........', 'Enter places a piece');
     await p.keyboard.press('ArrowRight'); await p.keyboard.press('Space'); ok((await snapState(p)).filled === 'SD.......', 'Space places a piece (keyboard-only play)');
     await shot(p, '13-focus-1280');
+    await p.waitForFunction(() => document.getElementById('live').textContent.includes('התור של הסופגנייה'), null, { timeout: 2000 }).catch(() => {});
     ok((await p.locator('#live').textContent()).includes('התור של הסופגנייה'), 'live region announces the move and the turn');
     ok(await p.locator('.cell:focus-visible').count() === 1 && await p.evaluate(() => { const c = document.activeElement; return parseFloat(getComputedStyle(c).outlineWidth) >= 3; }), 'visible focus ring on the focused cell');
     const sw = await p.locator('#btn-sound'); ok(await sw.getAttribute('aria-pressed') === 'false' && (await sw.innerText()).includes('כבויים'), 'sound is off by default');
@@ -283,7 +287,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     for (const [w, h, mob, name, tap] of [[320, 640, true, '320', 44], [768, 1024, false, '768', 44], [1280, 800, false, '1280', 44]]) {
       p = await open(br, w, h, mob); await startGame(p); await play(p, [0, 4, 1, 3], 40);
       await geometry(p, `${name}px`, tap); await p.waitForTimeout(700);
-      await cell(p, 2).click(); await p.waitForTimeout(900); const sh = await snapState(p);
+      await cell(p, 2).click(); await p.waitForSelector('.cell.win', { timeout: 3000 }).catch(() => {}); await p.waitForTimeout(900); const sh = await snapState(p);
       ok(sh.win === 3, `${name}px: win highlighted`); await lineCheck(p, [0, 1, 2], `${name}px`);
       await shot(p, `14-win-${name}`, { fullPage: true });
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}px: no horizontal scroll after win`);

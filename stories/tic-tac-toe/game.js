@@ -175,6 +175,7 @@
     if (win) { if (ev.type === 'move' || !shownLine) drawLine(s.line, ev.type === 'move'); } else hideLine();
 
     // ניקוד
+    document.querySelector('.ttt-layout').classList.toggle('has-roles', s.mode === 'cpu');
     function num(id, v) { var el = $(id); if (el.textContent !== String(v)) { el.textContent = v; var card = el.parentNode; card.classList.remove('bump'); void card.offsetWidth; if (v > 0) card.classList.add('bump'); } }
     num('num-S', s.scores.S); num('num-D', s.scores.D); num('num-draw', s.scores.draw);
     ['S', 'D'].forEach(function (p) {
