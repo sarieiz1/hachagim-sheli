@@ -1,39 +1,8 @@
-/* "אוצרות החג" – עיצוב מרכז תתי-המדורים. נשען על המשתנים והרכיבים של site.css. */
-.tr-wrap{width:min(1040px,100% - 28px)}
-.tr-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 4px}
-.tr-hero h1{font-size:clamp(2.6rem,10.5vw,4.6rem);color:var(--burgundy);text-shadow:0 2px 0 var(--gold-l),0 4px 0 #d9a022,0 6px 0 var(--gold-dd),0 12px 18px rgba(80,30,0,.3);margin-bottom:.28em}
-.tr-hero .ribbon{font-size:clamp(1.02rem,4.2vw,1.45rem);max-width:100%;text-wrap:balance}
-/* האיור הראשי: מוצג בשלמותו ביחס 16:9, במסגרת זהב כמו שאר כרטיסי האתר */
-.tr-banner{margin:22px 0 0;width:min(820px,100%);border-radius:26px;border:3px solid var(--gold);padding:8px;background:linear-gradient(180deg,#fffaf0,#fbefcd);
-  box-shadow:inset 0 0 0 3px var(--parch-l),inset 0 0 0 4.5px rgba(184,122,20,.5),var(--shadow)}
-.tr-banner img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:2px solid var(--gold-dd);background:var(--parch-d)}
-.tr-intro{margin:18px auto 0;max-width:32em;font-size:clamp(1.05rem,3.6vw,1.22rem);font-weight:500}
-
-.tr-sections{padding:26px 0 8px}
-.tr-list{list-style:none;margin:0 auto;padding:0;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:960px}
-.tr-list[data-count="1"]{grid-template-columns:minmax(0,1fr);max-width:900px}
-.tr-card{
-  position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;text-align:center;
-  background:linear-gradient(180deg,#fffaf0,#fbefcd);border:3px solid var(--gold);border-radius:26px;padding:12px 12px 22px;
-  box-shadow:inset 0 0 0 3px var(--parch-l),inset 0 0 0 4.5px rgba(184,122,20,.5),var(--shadow);transition:transform .2s,box-shadow .2s;
-}
-.tr-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:inset 0 0 0 3px var(--parch-l),inset 0 0 0 4.5px rgba(184,122,20,.5),0 18px 30px rgba(74,44,12,.3)}
-.tr-card__art{display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid var(--gold-dd);box-shadow:0 3px 8px rgba(40,20,0,.3);background:var(--parch-d)}
-.tr-card__art img{display:block;width:100%;height:100%;object-fit:cover}
-.tr-card__body{display:flex;flex-direction:column;align-items:center;flex:1;padding-top:0}
-.tr-card__title{margin-top:-22px;z-index:1;font-size:clamp(1.5rem,6vw,2rem);max-width:calc(100% - 20px)}
-.tr-card__sub{display:block;margin:12px 10px 0;font-family:var(--display);font-size:clamp(1.2rem,4.6vw,1.5rem);color:var(--burgundy);line-height:1.25}
-.tr-card__desc{display:block;margin:8px 12px 0;font-weight:500;font-size:1.06rem;max-width:26em}
-.tr-card__meta{display:block;margin:8px 12px 0;font-size:.92rem;color:var(--ink-soft);font-weight:700}
-.tr-card .btn{margin-top:auto;pointer-events:none}
-.tr-card__body .btn{margin-top:18px}
-@media(min-width:760px){
-  /* תת-מדור יחיד: כרטיס רחב ומאוזן (איור מצד אחד, טקסט מהצד השני) כדי שהמסך ייראה שלם */
-  .tr-list[data-count="1"] .tr-card{flex-direction:row;align-items:center;gap:26px;padding:14px;padding-inline-end:26px;text-align:start}
-  .tr-list[data-count="1"] .tr-card__art{flex:0 0 52%}
-  .tr-list[data-count="1"] .tr-card__body{align-items:flex-start;padding:10px 0}
-  .tr-list[data-count="1"] .tr-card__title{margin-top:0}
-  .tr-list[data-count="1"] .tr-card__sub,.tr-list[data-count="1"] .tr-card__desc,.tr-list[data-count="1"] .tr-card__meta{margin-inline:0}
-}
-.tr-error{text-align:center}
-.tr-note{margin:26px auto 0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+/* "אוצרות החג" – מדור רגיל של האתר: הבאנר, שביל הלחם והכרטיסים הם הרכיבים המשותפים של site.css (.hg-section-banner, .crumbs, .cards/.card).
+   כאן רק מה שמיוחד לתוכן: תמונת הבאנר (נקבעת בעמוד עצמו ומתעדכנת מ-hub.json) ושתי שורות טקסט קטנות. */
+body:not(.hg-home) .hg-section-banner--treasures{background-position:center 38%}
+.tr-intro{margin:0 auto 18px;max-width:36em;text-align:center;color:var(--ink-soft);text-wrap:balance}
+.tr-intro:empty{display:none}
+.tr-meta{font-weight:700;color:var(--teal)}
+.tr-note{margin:18px auto 0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+.tr-error{text-align:center;grid-column:1/-1}

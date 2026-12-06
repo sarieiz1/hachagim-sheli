@@ -16,6 +16,9 @@
 <link rel="preload" href="../../assets/fonts/suez-one-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/treasures.css">
+<style>/* תמונת הבאנר של החג: נתיב יחסי לעמוד (לציור ראשוני לפני טעינת hub.json); hub.json הוא המקור לתמונה */
+body:not(.hg-home) .hg-section-banner--treasures{background-image:url("assets/hero-1200.webp")}
+@media(max-width:700px){body:not(.hg-home) .hg-section-banner--treasures{background-image:url("assets/hero-640.webp")}}</style>
 <script data-goatcounter="https://sarieiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="hg-listing">
@@ -25,34 +28,29 @@
 </header>
 
 <!-- מרכז "אוצרות החג": כללי לכל חג. התוכן (כותרת, תתי-מדורים) נטען מ-hub.json. להוספת תת-מדור: תיקייה חדשה + רשומה ב-hub.json (ראו README) -->
-<main id="main" class="wrap tr-wrap" data-treasures data-src="hub.json" aria-busy="true">
-  <aside class="notice notice--small" role="note">
-    <img src="../../assets/img/deco/candle.svg" width="64" height="64" alt="" aria-hidden="true">
-    <div><strong>האתר גדל והולך!</strong><p>תכנים חדשים נוספים עם הזמן. כדאי לחזור לבקר!</p></div>
-  </aside>
-  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה תשפ״ז</a><span class="sep" aria-hidden="true">‹</span><span aria-current="page">אוצרות החג</span></nav>
+<main id="main" data-treasures data-src="hub.json" aria-busy="true">
+  <div class="hg-section-banner hg-section-banner--treasures"><div><h1 data-tr="title">אוצרות החג</h1><p data-tr="subtitle">עולם של ידע, גילויים וסיפורים מרתקים</p></div></div>
+  <div class="wrap">
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה</a><span class="sep" aria-hidden="true">‹</span><span aria-current="page">אוצרות החג</span></nav>
 
-  <div class="tr-hero">
-    <h1 data-tr="title">אוצרות החג</h1>
-    <p class="ribbon ribbon--teal" data-tr="subtitle">עולם של ידע, גילויים וסיפורים מרתקים</p>
-    <figure class="tr-banner">
-      <img id="tr-hero-img" src="assets/hero-1200.webp" srcset="assets/hero-640.webp 640w, assets/hero-1200.webp 1200w" sizes="(max-width:880px) calc(100vw - 40px), 820px" width="1200" height="675" alt="חנוכייה זהובה עם נרות דולקים, ספרים, מגילה, פך שמן, סביבונים ועדשת מגדלת, על רקע ירושלים בערב" fetchpriority="high" decoding="async">
-    </figure>
+  <section class="sections" aria-label="תתי-המדורים">
     <p class="tr-intro" data-tr="intro"></p>
-  </div>
-
-  <section class="tr-sections" aria-label="תתי-המדורים">
-    <ul id="tr-list" class="tr-list"></ul>
+    <div id="tr-list" class="cards"></div>
   </section>
   <noscript><p class="panel" style="text-align:center">המדור הזה פועל עם JavaScript. <a href="hayadata/">אפשר להיכנס ישירות אל "הידעת?"</a>.</p></noscript>
 
   <p class="tr-note">האיורים באתר נוצרו בבינה מלאכותית והם להמחשה בלבד.</p>
+  <aside class="notice notice--small notice--end" role="note">
+    <img src="../../assets/img/deco/candle.svg" width="64" height="64" alt="" aria-hidden="true">
+    <div><strong>האתר גדל והולך!</strong><p>תכנים חדשים נוספים עם הזמן. כדאי לחזור לבקר!</p></div>
+  </aside>
+  </div>
 </main>
 
 <div id="hg-connect"></div>
 <footer class="site-foot">
   <p><a href="../../">חזרה לעמוד הראשי</a></p>
-  <p>חנוכה תשפ״ז · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+  <p>חנוכה · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
 </footer>
 <script src="../../assets/js/site-config.js" defer></script>
 <script src="../../assets/js/site-footer.js" defer></script>

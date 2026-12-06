@@ -59,6 +59,8 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 
 **הוספת חג:** מעתיקים את `treasures/hanukkah/` לתיקייה חדשה, מחליפים את `hub.json`, את `assets/hero-*.webp` ואת `hayadata/data/` (קובץ `facts.he.json` + נכסים בנתיבים יחסיים אליו), ומעדכנים את הטקסטים הקבועים בעמודים. הרכיבים הכלליים (`hayadata*.js`, `hayadata.css`, `treasures.*`) אינם משתנים.
 
+**עיצוב:** שני העמודים בנויים מהרכיבים המשותפים של `site.css`, בלי שפה עיצובית נפרדת. "אוצרות החג" הוא עמוד מדור רגיל (`hg-listing` + `.hg-section-banner--treasures` + `.crumbs` + `.cards/.card`, כמו "משחקים" ו"פינת היצירה"); תמונת הבאנר מוגדרת ב-`<style>` של העמוד ומתעדכנת מ-`hero` ב-`hub.json`. "הידעת?" הוא עמוד פעילות רגיל (`.page-title`, `.panel`, `.btn`), והכרטיסים, הצ'יפים והחלון משתמשים באותם צבעים, מסגרות, רדיוסים וצללים (`--card-bg`, `--card-line`, `--radius`, `--shadow`). `tests/hayadata.e2e.js` משווה את הערכים המחושבים לאלה של מדור קיים.
+
 **מבנה `facts.he.json`:** `holidayId`, `categories[]`, `items[]` (שאלה, תשובה קצרה, `details[]` עם `sourceIds`, `sources[]`, `illustration`, `relatedIds`). הנתונים הם מקור האמת, והם מאומתים בעת הטעינה (`HayaDataCore.validateFacts`). שדות בקרת האיכות (`reviewStatus`, `publishReady` ועוד) אינם מוצגים למשתמשים.
 **מקורות:** למשתמשים מוצג מראה מקום כטקסט בלבד, בלי קישורים חיצוניים. קובץ הנתונים הציבורי אינו כולל כתובות URL (`sources[]` כולל `id` ו-`label` בלבד). עותק התוכן המקורי עם הכתובות נשמר מחוץ לאתר, לצורכי אימות ותחזוקה.
 **שמירת גילויים:** `localStorage`, במפתח `hachagim-sheli:hayadata:<holidayId>:v1` (מזהים בלבד, נפרד לכל חג).

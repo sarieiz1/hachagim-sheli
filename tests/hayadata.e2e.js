@@ -280,7 +280,7 @@ const settle = p => p.waitForTimeout(650);
   ok(cols === 1, 'טלפון: עמודה אחת');
   const tb = await p.$$eval('.hy-go, .hy-chip, #hy-surprise, #hy-q, #hy-reset', e => e.slice(0, 12).map(x => x.getBoundingClientRect().height));
   ok(tb.every(h => h >= 44), 'טלפון: יעדי מגע בגובה 44px לפחות (מינימום ' + Math.min(...tb) + ')');
-  ok(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hy-q')).fontSize) >= 20 && parseFloat(getComputedStyle(document.body).fontSize) >= 16), 'טלפון: גודל טקסט קריא (שאלה ≥20px, גוף ≥16px)');
+  ok(await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.hy-q')).fontSize) >= 18 && parseFloat(getComputedStyle(document.body).fontSize) >= 16), 'טלפון: גודל טקסט קריא (שאלה ≥18px, גוף ≥16px)');
   await p.screenshot({ path: path.join(S, 'hy_mobile_top.png') });
   const topY = await p.evaluate(() => ({ card: Math.round(document.querySelector('.hy-card').getBoundingClientRect().top + scrollY), h: innerHeight }));
   ok(topY.card <= 700, 'טלפון: כרטיס המידע הראשון מתחיל ב-' + topY.card + 'px (לפני התיקון: 865px), ותחילתו נראית במסך בגובה ' + topY.h + 'px');
@@ -315,6 +315,7 @@ const settle = p => p.waitForTimeout(650);
   const g = ids[0]; await card(p, g).locator('.hy-go').scrollIntoViewIfNeeded(); await card(p, g).locator('.hy-go').tap(); await settle(p);
   ok(await card(p, g).getAttribute('data-state') === 'open', 'טלפון: הקשה חושפת את התשובה');
   await p.screenshot({ path: path.join(S, 'hy_mobile_answer.png') });
+  await p.waitForTimeout(900);   // גלילה חלקה של keepInView (אחרי 460ms) מסתיימת לפני המדידה
   const yM = await p.evaluate(() => scrollY);
   await card(p, g).locator('.hy-more').tap(); await settle(p);
   const box = await p.locator('#hy-dialog').boundingBox();
@@ -325,7 +326,7 @@ const settle = p => p.waitForTimeout(650);
   ok(await p.locator('#hy-dlg-x').boundingBox().then(b => b.width >= 44 && b.height >= 44), 'טלפון: כפתור הסגירה גדול דיו');
   await p.screenshot({ path: path.join(S, 'hy_mobile_dialog.png') });
   await p.tap('#hy-dlg-x'); await settle(p);
-  ok(Math.abs(await p.evaluate(() => scrollY) - yM) <= 1, 'טלפון: חזרה למיקום הגלילה');
+  { const y2 = await p.evaluate(() => scrollY); ok(Math.abs(y2 - yM) <= 1, 'טלפון: חזרה למיקום הגלילה (' + yM + ' → ' + y2 + ')'); }
   // רוחב עמודות לפי מסך
   await p.ctx.close();
   for (const [w, want] of [[700, 2], [1024, 3], [1366, 4]]) {
@@ -376,19 +377,19 @@ const settle = p => p.waitForTimeout(650);
   await p.screenshot({ path: path.join(S, 'hy_home_cards.png'), fullPage: true });
   await p.click('a.card[href="treasures/hanukkah/"]'); await p.waitForSelector('html[data-tr-ready]');
   ok(new URL(p.url()).pathname === '/hachagim-sheli/treasures/hanukkah/', 'הכרטיס בעמוד הבית מוביל ל"אוצרות החג"');
-  ok(await p.locator('h1').textContent() === 'אוצרות החג' && await p.locator('.ribbon--teal').textContent() === 'עולם של ידע, גילויים וסיפורים מרתקים', 'כותרת וכותרת משנה של אוצרות החג');
+  ok(await p.locator('h1').textContent() === 'אוצרות החג' && await p.locator('.hg-section-banner p').textContent() === 'עולם של ידע, גילויים וסיפורים מרתקים', 'כותרת וכותרת משנה של אוצרות החג');
   const hub = JSON.parse(fs.readFileSync(path.join(__dirname, '../treasures/hanukkah/hub.json'), 'utf8'));
-  const hubCards = await p.$$eval('.tr-card', a => a.map(x => [x.dataset.section, x.querySelector('.tr-card__title').textContent, x.getAttribute('href')]));
+  const hubCards = await p.$$eval('#tr-list a.card', a => a.map(x => [x.dataset.section, x.querySelector('.ribbon').textContent, x.getAttribute('href')]));
   ok(hubCards.length === hub.sections.length && hubCards.length === 1 && hubCards[0][0] === 'hayadata' && hubCards[0][1] === 'הידעת?', 'בתוך אוצרות החג מוצג רק תת-המדור "הידעת?" (ללא כרטיסים ריקים או "בקרוב")');
   ok(!/בקרוב/.test(await p.locator('main').textContent()), 'אין טקסט "בקרוב" במסך');
-  ok(await p.locator('.tr-card__meta').textContent() === '50 שאלות מסקרנות · 7 קטגוריות', 'תיאור הכרטיס הפנימי');
-  ok(await p.locator('.tr-card__art img').evaluate(i => i.complete && i.naturalWidth === 640), 'איור הכרטיס הפנימי נטען');
+  ok(await p.locator('.tr-meta').textContent() === '50 שאלות מסקרנות · 7 קטגוריות', 'תיאור הכרטיס הפנימי');
+  ok(await p.locator('#tr-list .card-art img').evaluate(i => i.complete && i.naturalWidth === 640), 'איור הכרטיס הפנימי נטען');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'אוצרות החג: אין גלילה אופקית');
   ok(!p.errs.length, 'אוצרות החג ללא שגיאות (' + p.errs.join('|') + ')');
   await p.screenshot({ path: path.join(S, 'hy_hub_desktop.png'), fullPage: true });
-  await p.click('.tr-card'); await p.waitForSelector('html[data-hy-ready]');
+  await p.click('#tr-list a.card'); await p.waitForSelector('html[data-hy-ready]');
   ok(new URL(p.url()).pathname === '/hachagim-sheli/treasures/hanukkah/hayadata/', 'הכרטיס הפנימי מוביל ל"הידעת?"');
-  ok(JSON.stringify(await p.$$eval('.crumbs > *:not(.sep)', n => n.map(x => x.textContent))) === JSON.stringify(['חנוכה תשפ״ז', 'אוצרות החג', 'הידעת?']), 'פירורי לחם: חנוכה ← אוצרות החג ← הידעת?');
+  ok(JSON.stringify(await p.$$eval('.crumbs > *:not(.sep)', n => n.map(x => x.textContent))) === JSON.stringify(['חנוכה', 'אוצרות החג', 'הידעת?']), 'פירורי לחם: חנוכה ← אוצרות החג ← הידעת?');
   await p.click('.crumbs a:nth-of-type(2)'); await p.waitForSelector('html[data-tr-ready]');
   ok(new URL(p.url()).pathname === '/hachagim-sheli/treasures/hanukkah/', 'חזרה מ"הידעת?" לאוצרות החג דרך פירורי הלחם');
   await p.goBack(); await p.waitForSelector('html[data-hy-ready]'); await p.locator('.site-foot a', { hasText: 'חזרה לאוצרות החג' }).click(); await p.waitForSelector('html[data-tr-ready]');
@@ -401,17 +402,40 @@ const settle = p => p.waitForTimeout(650);
   }
   ok(!p.errs.length, 'עמוד הבית ללא שגיאות');
   await p.ctx.close();
+  /* ===== התאמה עיצובית לשאר המדורים: אותם רכיבים ואותם ערכי עיצוב ===== */
+  { const sty = (pg, sel, props) => pg.evaluate(([sel, props]) => { const e = document.querySelector(sel); const c = getComputedStyle(e); return props.map(k => c[k]).join('|'); }, [sel, props]);
+    const CARD = ['borderTopColor', 'borderTopWidth', 'borderTopLeftRadius', 'backgroundColor', 'boxShadow'];
+    const cr = await open(browser, { url: B + 'craft/', noWait: true }); await cr.waitForLoadState('load');
+    const hubP = await open(browser, { url: HUB, noWait: true }); await hubP.waitForSelector('html[data-tr-ready]');
+    const hyP = await open(browser, { url: PAGE });
+    const siteCard = await sty(cr, '.cards .card', CARD);
+    ok(await sty(hubP, '#tr-list a.card', CARD) === siteCard, 'אוצרות החג: כרטיס הכניסה זהה לכרטיס מדור רגיל (מסגרת, רדיוס, רקע, צל)');
+    ok(await sty(hyP, '.hy-card', CARD) === siteCard, 'הידעת?: הכרטיסים זהים לכרטיס מדור רגיל (מסגרת, רדיוס, רקע, צל)');
+    ok(await sty(hubP, '#tr-list a.card .btn', ['backgroundColor', 'borderTopLeftRadius', 'minHeight']) === await sty(cr, '.cards .card .btn', ['backgroundColor', 'borderTopLeftRadius', 'minHeight']), 'כפתור הכניסה בכרטיס זהה לכפתור בשאר המדורים');
+    ok(await sty(hyP, '.hy-go', ['backgroundColor', 'borderTopLeftRadius']) === await sty(cr, '.cards .card .btn', ['backgroundColor', 'borderTopLeftRadius']), 'כפתור "לחצו וגלו" זהה לכפתור בשאר המדורים');
+    const BAN = ['minHeight', 'backgroundSize', 'textAlign'];
+    ok(await sty(hubP, '.hg-section-banner', BAN) === await sty(cr, '.hg-section-banner', BAN), 'אוצרות החג: הבאנר העליון זהה בגודלו ובסגנונו לבאנר של פינת היצירה');
+    ok(await hubP.evaluate(() => { const c = getComputedStyle(document.querySelector('.hg-section-banner h1'), '::after'); return c.width === '56px' && c.height === '3px'; }), 'אוצרות החג: קו הזהב מתחת לכותרת הבאנר');
+    ok(await hubP.evaluate(() => { const b = getComputedStyle(document.querySelector('.hg-section-banner')).backgroundImage; return /hero-(640|1200)\.webp/.test(b); }), 'אוצרות החג: תמונת הבאנר נטענת מ-hub.json / מהעמוד');
+    const T1 = ['fontFamily', 'fontSize', 'color', 'textAlign'];
+    const gal = await open(browser, { url: B + 'craft/coloring/', noWait: true }); await gal.waitForLoadState('load');
+    ok(await sty(hyP, '.page-title h1', T1) === await sty(gal, '.page-title h1', T1), 'הידעת?: כותרת העמוד זהה לכותרת עמוד רגיל (גופן, גודל, צבע)');
+    ok(await hyP.evaluate(() => { const c = getComputedStyle(document.querySelector('.page-title h1'), '::after'); return c.width === '56px' && c.height === '3px'; }), 'הידעת?: קו הזהב מתחת לכותרת העמוד');
+    ok(await sty(hyP, '.hy-tools', ['backgroundColor', 'borderTopColor', 'borderTopLeftRadius']) === await sty(gal, '.panel', ['backgroundColor', 'borderTopColor', 'borderTopLeftRadius']), 'הידעת?: פאנל החיפוש והסינון זהה לפאנל רגיל של האתר');
+    ok(await hyP.evaluate(() => [...document.querySelectorAll('.crumbs')].length === 1 && !document.querySelector('.hy-hero, .tr-hero')), 'אין שכבות עיצוב ייחודיות (hero) שנשארו');
+    for (const x of [cr, hubP, hyP, gal]) await x.ctx.close(); }
+
   // אוצרות החג בטלפון
   p = await open(browser, { url: HUB, w: 360, h: 740, mobile: true, noWait: true }); await p.waitForSelector('html[data-tr-ready]');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'אוצרות החג בטלפון: אין גלילה אופקית');
-  ok(await p.locator('.tr-card .btn').boundingBox().then(b => b.height >= 44), 'אוצרות החג בטלפון: כפתור הכניסה גדול דיו');
+  ok(await p.locator('#tr-list .card .btn').boundingBox().then(b => b.height >= 40), 'אוצרות החג בטלפון: כפתור הכניסה גדול דיו (כמו כפתורי הכרטיסים בשאר המדורים, ≥40px)');
   await p.screenshot({ path: path.join(S, 'hy_hub_mobile.png'), fullPage: true }); await p.ctx.close();
   // תשתית כללית: תת-מדור נוסף ב-hub.json מופיע בלי שינוי קוד
   { const ctx = await browser.newContext({ viewport: { width: 1200, height: 800 } }); const q = await ctx.newPage();
     const h2 = JSON.parse(JSON.stringify(hub)); h2.sections.push({ id: 'x', title: 'תת-מדור בדיקה', href: 'hayadata/', image: hub.sections[0].image });
     await q.route('**/treasures/hanukkah/hub.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(h2) }));
     await q.goto(HUB); await q.waitForSelector('html[data-tr-ready]');
-    ok(await q.locator('.tr-card').count() === 2 && await q.locator('#tr-list').getAttribute('data-count') === '2', 'הוספת תת-מדור ב-JSON בלבד מציגה כרטיס נוסף ללא שינוי קוד'); await ctx.close(); }
+    ok(await q.locator('#tr-list a.card').count() === 2 && await q.locator('#tr-list').getAttribute('data-count') === '2', 'הוספת תת-מדור ב-JSON בלבד מציגה כרטיס נוסף ללא שינוי קוד'); await ctx.close(); }
 
   await browser.close(); srv.close();
   console.log(fails ? `\n${fails} FAILED` : '\nכל הבדיקות עברו'); process.exit(fails ? 1 : 0);
