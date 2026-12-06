@@ -6,7 +6,8 @@ let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); c ? passes++ : fails++; };
 
 const GAME = 'stories/guardians-of-light/';
-const V4 = ['soldier', 'commander', 'shield-soldier', 'oil-bonus', 'hasmonean', 'elephant', 'rock'].map(n => n + '.webp').concat('background.webp');
+const V4 = ['soldier', 'commander', 'shield-soldier', 'oil-bonus', 'hasmonean', 'elephant', 'rock'].map(n => n + '.webp');   // ששת הספרייטים והסלע (v4/)
+const V5 = ['background-landscape.webp', 'background-portrait.webp'];                                                       // רקע הלוח (v5/)
 // משקלי הסוגים לכל רמה, כפי שהוגדרו במנוע (סדר המפתחות חשוב: כך נבחר הסוג לפי Math.random). משמשים רק לאילוץ הופעה בבדיקה.
 const WEIGHTS = {
   1: { soldier: 70, oil: 14, hasmonean: 16 },
@@ -78,10 +79,15 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
     await goto(p, BASE);
     await p.waitForTimeout(600);
     const seen = f => p.reqs.some(u => u.endsWith('/assets/games/guardians/v4/' + f));
-    ok(V4.every(seen), 'preload: all 6 characters, rock and background requested from assets/games/guardians/v4/ on page load');
+    ok(V4.every(seen), 'preload: all 6 characters and the rock requested from assets/games/guardians/v4/ on page load');
+    ok(V5.every(f => p.reqs.some(u => u.endsWith('/assets/games/guardians/v5/' + f))), 'preload: both v5 backgrounds (landscape + portrait) requested on page load');
+    ok(!p.reqs.some(u => u.endsWith('/v4/background.webp')), 'the old v4 background is no longer requested');
     ok(!p.reqs.some(u => /\/assets\/games\/guardians\/[a-z-]+\.svg/.test(u)), 'no request for the old game SVG assets');
     ok(p.reqs.every(u => u.startsWith(BASE) || u.startsWith('data:') || u.startsWith('blob:')), 'no external (network) requests');
     for (const f of V4) { const r = await p.request.get(BASE + 'assets/games/guardians/v4/' + f); ok(r.status() === 200 && /image\/webp/.test(r.headers()['content-type'] || ''), 'asset 200 image/webp: v4/' + f); }
+    for (const f of V5) { const r = await p.request.get(BASE + 'assets/games/guardians/v5/' + f); ok(r.status() === 200 && /image\/webp/.test(r.headers()['content-type'] || ''), 'asset 200 image/webp: v5/' + f); }
+    const dims = await p.evaluate(async ws => Promise.all(ws.map(f => new Promise(r => { const i = new Image(); i.onload = () => r([i.naturalWidth, i.naturalHeight]); i.onerror = () => r(null); i.src = '../../assets/games/guardians/v5/' + f; }))), V5);
+    ok(JSON.stringify(dims) === '[[1440,900],[640,1280]]', 'v5 backgrounds decode at 1440x900 (landscape) and 640x1280 (portrait)');
     const legend = await p.$$eval('.legend img', a => a.map(i => ({ src: i.getAttribute('src'), w: i.naturalWidth, alt: i.alt })));
     ok(legend.length === 6 && legend.every(l => /assets\/games\/guardians\/v4\/[a-z-]+\.webp$/.test(l.src) && l.w === 320), 'legend: six v4 sprites (no rock crop), all decoded');
     ok(legend.map(l => l.src.split('/').pop().replace('.webp', '')).join() === 'soldier,commander,shield-soldier,oil-bonus,hasmonean,elephant', 'legend order unchanged: soldier, commander, shield, oil, hasmonean, elephant');
@@ -90,7 +96,6 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
     const marks = await p.$$eval('.lg', a => a.map(l => [l.classList.contains('no'), getComputedStyle(l, '::after').content]));
     ok(marks.filter(m => !m[0]).every(m => /✓/.test(m[1])) && marks.filter(m => m[0]).every(m => /✕/.test(m[1])), 'legend: ✓ on 4 "click" cards and ✕ on 2 "do not click" cards (not colour only)');
     ok(/לוחצים!/.test(await p.locator('.legend h3.yes').innerText()) && /לא לוחצים!/.test(await p.locator('.legend h3.no').innerText()), 'legend headings kept');
-    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.board')).backgroundImage.includes('/v4/background.webp')), 'board background uses v4/background.webp');
     ok(await p.locator('header .brand img[src$="logo-640.webp"]').count() === 1 && await p.locator('.hg-burger').count() === 1, 'original logo and hamburger button intact');
     ok(await p.locator('meta[property="og:image"]').getAttribute('content') === 'https://sarieiz1.github.io/hachagim-sheli/assets/games/guardians/game-card.jpg', 'OG image unchanged');
     ok(await p.locator('.levels .lvl').count() === 3 && (await p.locator('.levels').innerText()).includes('חשמונאי צעיר') && (await p.locator('.levels').innerText()).includes('גיבור המכבים'), 'level names and descriptions kept');
@@ -133,6 +138,7 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
         order: [...first.children].map(c => c.tagName.toLowerCase() + '.' + c.className.split(' ')[0]).join(' '),
         rockOverChar: z(first.querySelector('.rock')) > z(first.querySelector('.char')),
         domAfter: !!(first.querySelector('.char').compareDocumentPosition(first.querySelector('.rock')) & Node.DOCUMENT_POSITION_FOLLOWING),
+        rockOff: (() => { const hr = first.getBoundingClientRect(), rr = first.querySelector('.rock').getBoundingClientRect(), cr = first.querySelector('.char').getBoundingClientRect(); return [Math.abs(rr.left + rr.width / 2 - hr.left - hr.width / 2), Math.abs(cr.left + cr.width / 2 - hr.left - hr.width / 2), rr.width / hr.width]; })(),
         rockSrc: first.querySelector('.rock').getAttribute('src'), pe: [getComputedStyle(first.querySelector('.rock')).pointerEvents, getComputedStyle(first.querySelector('.char')).pointerEvents],
         rects: hs.map(h => { const r = h.getBoundingClientRect(); return [r.width, r.height]; }), tag: first.tagName, type: first.type, phase: first.dataset.phase,
         cols: getComputedStyle(document.getElementById('board')).gridTemplateColumns.split(' ').length };
@@ -143,6 +149,7 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
     ok(info.rockSrc.endsWith('/v4/rock.webp') && info.pe.every(x => x === 'none'), `level ${level}: rock uses v4/rock.webp; rock and character do not capture input`);
     ok(info.tag === 'BUTTON' && info.type === 'button' && info.phase === 'empty', `level ${level}: rocks remain <button data-phase>`);
     ok(info.rects.every(r => Math.abs(r[1] / r[0] - 1.3) < 0.02 && r[0] <= 300.5), `level ${level}: hit areas keep the 1:1.3 ratio and max width 300px`);
+    ok(info.rockOff[0] < 1 && info.rockOff[1] < 1 && Math.abs(info.rockOff[2] - 1) < 0.01, `level ${level}: rock and character are horizontally centered in the rock box (v4 had the rock shifted 4% left); rock is 100% wide`);
     ok(info.cols === (level === 1 ? 2 : 3), `level ${level}: ${level === 1 ? '2x2' : level === 2 ? '3x2' : '3x3'} layout`);
     ok(p.errs.length === 0, `level ${level}: 0 console errors / 404s` + (p.errs.length ? ' ' + p.errs : ''));
     await p.context().close();
@@ -369,6 +376,123 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
     await p.context().close();
   }
 
+  // ---------- v5: תצוגת שיא 0 (לא "undefined") ושיאים בין רמות ----------
+  {
+    const endText = p => p.locator('#end-best').innerText();
+    const play = async (p, level, taps) => { await begin(p, level); for (let k = 0; k < taps; k++) { const i = await force(p, level, 'soldier'); await tapHole(p, i); await p.clock.runFor(700); } await p.clock.runFor(47000); };
+    // 1. ניקוד 0 וללא שיא שמור
+    let p = await open(b); await goto(p, BASE); await play(p, 1, 0);
+    let t = await endText(p), r = await read(p);
+    ok(r.end && !/undefined|NaN|null/.test(t) && /: 0$/.test(t.trim()), `end screen at score 0 with no saved record shows 0, not "undefined" (${JSON.stringify(t)})`);
+    ok(!r.endNew && r.endScore === '0', 'score 0 with no record: no "new record" badge');
+    ok(JSON.stringify(JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE) || '{}').best || {}) === '{}', 'score 0 with no record: nothing is written to best (storage structure unchanged)');
+    await p.context().close();
+    // 2. ניקוד 0 עם שיא קודם
+    p = await open(b, { storage: JSON.stringify({ best: { 1: 40 }, muted: false }) }); await goto(p, BASE); await play(p, 1, 0);
+    t = await endText(p); r = await read(p);
+    ok(/: 40$/.test(t.trim()) && !r.endNew, `score 0 with a previous record of 40: shows 40 and no new-record badge (${JSON.stringify(t)})`);
+    ok(JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE)).best[1] === 40, 'previous record is not overwritten');
+    await p.context().close();
+    // 3. שיא חדש, ואז רמה אחרת עם 0: השיאים נשמרים לפי רמה
+    p = await open(b); await goto(p, BASE); await play(p, 1, 2);
+    t = await endText(p); r = await read(p);
+    ok(r.endScore === '20' && r.endNew && /: 20$/.test(t.trim()), `new record: score 20 shows "שיא חדש" and 20 (${JSON.stringify(t)})`);
+    await p.click('#e-menu'); await play(p, 2, 0);
+    t = await endText(p); r = await read(p);
+    ok(!/undefined/.test(t) && /: 0$/.test(t.trim()) && !r.endNew, 'level 2 at score 0 shows 0 (records are per level), no badge');
+    const st = JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE));
+    ok(st.best[1] === 20 && st.best[2] === undefined && Object.keys(st).sort().join() === 'best,muted', 'level 1 record kept (20), level 2 untouched, storage structure unchanged');
+    await p.context().close();
+  }
+
+  // ---------- v5: אחוז הדמות הגלוי בשיא העלייה (מדידה על ערוץ השקיפות של הספרייט והסלע) ----------
+  {
+    const p = await open(b, { vw: 390, vh: 844 }); await goto(p, BASE);
+    const stats = {};
+    for (const type of ['soldier', 'commander', 'shield', 'oil', 'hasmonean', 'elephant']) {
+      await begin(p, 3);
+      const i = await force(p, 3, type); await p.waitForTimeout(450);
+      stats[type] = await p.evaluate(async i => {
+        const h = document.querySelectorAll('.hole')[i], hr = h.getBoundingClientRect(), c = h.querySelector('.char'), r = h.querySelector('.rock'), S = 3;
+        const W = Math.ceil(hr.width * S), H = Math.ceil(hr.height * S);
+        const alpha = (img, rect, mask) => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.drawImage(img, (rect.left - hr.left) * S, (rect.top - hr.top) * S, rect.width * S, rect.height * S); return x.getImageData(0, 0, W, H).data; };
+        const cr = c.getBoundingClientRect(), rr = r.getBoundingClientRect(), ca = alpha(c, cr), ra = alpha(r, rr);
+        let tot = 0, vis = 0, headTot = 0, headVis = 0; const headY = (cr.top - hr.top + cr.height * 0.55) * S;
+        for (let y = 0; y < H; y++) { const f = Math.max(0, Math.min(1, (0.96 - (y / S - (cr.top - hr.top)) / cr.height) / 0.08));   // המסכה הרכה בתחתית שכבת הדמות
+          for (let x = 0; x < W; x++) { const k = (y * W + x) * 4 + 3; if (ca[k] > 40) { const v = ra[k] <= 128 ? f : 0; tot++; vis += v; if (y < headY) { headTot++; headVis += v; } } } }
+        return { vis: vis / tot, head: headVis / headTot, topIn: cr.top - hr.top };
+      }, i);
+      await p.click('#btn-menu');
+    }
+    const vs = Object.entries(stats).map(([k, v]) => `${k} ${(v.vis * 100).toFixed(0)}%`).join(', ');
+    const min = Math.min(...Object.values(stats).map(v => v.vis)), mean = Object.values(stats).reduce((a, v) => a + v.vis, 0) / 6;
+    console.log('INFO visible share of each character at peak: ' + vs + ` (min ${(min * 100).toFixed(1)}%, mean ${(mean * 100).toFixed(1)}%)`);
+    ok(min >= 0.72, `peak: at least 72% of every character is visible (v4 as actually rendered: soldier 68%, mean 76%; measured min ${(min * 100).toFixed(1)}%, mean ${(mean * 100).toFixed(1)}%)`);
+    ok(Object.values(stats).every(v => v.head >= 0.97), 'peak: head/crest/shield/jar region (top 55% of the sprite) is >= 97% visible for all six types');
+    ok(Object.values(stats).every(v => v.topIn >= -0.5), 'peak: the character stays inside its rock box (nothing clipped at the top)');
+    await p.context().close();
+  }
+
+  // ---------- v5: אין רצועה מתחת לבסיס הסלע בזמן עלייה וירידה (פריימים בודדים של אנימציית ה-CSS) ----------
+  {
+    const p = await open(b, { vw: 390, vh: 844 }); await goto(p, BASE);
+    const diff = (a, c) => p.evaluate(async ([a, c]) => { const px = async b64 => { const bm = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()); const cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; const x = cv.getContext('2d'); x.drawImage(bm, 0, 0); return x.getImageData(0, 0, bm.width, bm.height).data; };
+      const A = await px(a), B = await px(c); let n = 0; for (let k = 0; k < A.length; k += 4) if (Math.abs(A[k] - B[k]) + Math.abs(A[k + 1] - B[k + 1]) + Math.abs(A[k + 2] - B[k + 2]) > 40) n++; return [n, A.length / 4]; }, [a, c]);
+    for (const type of ['soldier', 'commander', 'shield', 'oil', 'hasmonean', 'elephant']) {
+      await begin(p, 3);
+      const i = await force(p, 3, type), hole = p.locator('.hole').nth(i), bx = await hole.boundingBox();
+      const strip = { x: bx.x, y: bx.y + bx.height - 4, width: bx.width, height: 4 };       // 4px מתחת לקו האדמה (בסיס הסלע)
+      const setT = t => p.evaluate(([i, t]) => document.querySelectorAll('.hole')[i].querySelector('.char').getAnimations().forEach(a => { a.pause(); a.currentTime = t; }), [i, t]);
+      await setT(0); const base = (await p.screenshot({ clip: strip })).toString('base64');
+      let worst = 0, total = 1;
+      for (const t of [40, 80, 120, 160, 200]) { await setT(t); const [n, tt] = await diff(base, (await p.screenshot({ clip: strip })).toString('base64')); worst = Math.max(worst, n); total = tt; }
+      await p.evaluate(i => document.querySelectorAll('.hole')[i].querySelector('.char').getAnimations().forEach(a => a.finish()), i);
+      for (let k = 0; k < 400 && await phase(p, i) === 'up'; k++) await p.clock.runFor(10);
+      for (let t = 0; t <= 230; t += 10) { await setT(t); const [n, tt] = await diff(base, (await p.screenshot({ clip: strip })).toString('base64')); worst = Math.max(worst, n); total = tt; }
+      ok(worst <= total * 0.01, `${type}: nothing of the character shows below the rock base during rise and sink (max ${worst} of ${total} strip pixels differ; v4 had up to 30%)`);
+      await p.click('#btn-menu');
+    }
+    await p.context().close();
+  }
+
+  // ---------- v5: צל מגע מאחורי הסלע ובתוך הקופסה ----------
+  {
+    const p = await open(b); await goto(p, BASE); await begin(p, 3);
+    const m = await p.evaluate(() => { const h = document.querySelector('.hole'), cs = getComputedStyle(h, '::before'), hr = h.getBoundingClientRect();
+      return { z: cs.zIndex, pe: cs.pointerEvents, pos: cs.position, hgt: parseFloat(cs.height) / hr.height, bottom: cs.bottom, left: cs.left, right: cs.right, cz: getComputedStyle(h.querySelector('.char')).zIndex, rz: getComputedStyle(h.querySelector('.rock')).zIndex, bg: cs.backgroundImage.startsWith('radial-gradient') }; });
+    ok(m.pos === 'absolute' && m.pe === 'none' && +m.z === 0 && +m.z < +m.cz && +m.cz < +m.rz, 'contact shadow: behind the character and the rock (z 0 < 1 < 2), no pointer events');
+    ok(m.bg && m.hgt <= 0.09 && m.bottom === '0px' && m.left === '0px' && m.right === '0px', `contact shadow: a soft radial ellipse inside the rock box (height ${(m.hgt * 100).toFixed(1)}% of the box, bottom edge flush)`);
+    await p.context().close();
+  }
+
+  // ---------- v5: מעבר כיוון מסך ורקע לפי יחס הלוח ----------
+  {
+    const p = await open(b, { vw: 390, vh: 844 }); await goto(p, BASE); await begin(p, 3);
+    const bg = () => p.evaluate(() => { const bd = document.getElementById('board'), r = bd.getBoundingClientRect(), img = getComputedStyle(bd, '::before').backgroundImage; return { img: /portrait/.test(img) ? 'portrait' : /landscape/.test(img) ? 'landscape' : img, ratio: r.width / r.height, pos: getComputedStyle(bd, '::before').backgroundPosition, size: getComputedStyle(bd, '::before').backgroundSize }; });
+    let g = await bg(); ok(g.img === 'portrait' && g.ratio < 0.9, `portrait board (${g.ratio.toFixed(2)}) uses background-portrait.webp`);
+    ok(/^50% 0%|center top/.test(g.pos) && g.size === 'cover', 'background is positioned center top and covers (not stretched)');
+    await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(150);
+    g = await bg(); ok(g.img === 'landscape' && g.ratio >= 0.9, `after rotating to landscape (${g.ratio.toFixed(2)}) the board switches to background-landscape.webp`);
+    const inside = await p.evaluate(() => { const bd = document.getElementById('board').getBoundingClientRect(); return [...document.querySelectorAll('.hole')].every(h => { const r = h.getBoundingClientRect(); return r.left >= bd.left - 0.5 && r.right <= bd.right + 0.5 && r.top >= bd.top - 0.5 && r.bottom <= bd.bottom + 0.5; }) && document.documentElement.scrollWidth <= innerWidth; });
+    ok(inside, 'after rotation: all rocks inside the board, no horizontal scroll');
+    await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(150);
+    g = await bg(); ok(g.img === 'portrait', 'rotating back restores the portrait background');
+    ok(p.errs.length === 0, 'orientation change: 0 console errors / 404s' + (p.errs.length ? ' ' + p.errs : ''));
+    await p.context().close();
+  }
+
+  // ---------- v5: השהיה אוטומטית כשהדף מוסתר ----------
+  {
+    const p = await open(b); await goto(p, BASE); await begin(p, 2);
+    await p.clock.runFor(1500); const t0 = (await read(p)).time;
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+    let r = await read(p); ok(r.pause, 'visibilitychange (page hidden) pauses the game');
+    await p.clock.runFor(5000); r = await read(p); ok(r.time === t0, 'timer does not advance while the page is hidden');
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); });
+    await p.click('#p-resume'); await p.clock.runFor(2000); ok((await read(p)).time < t0 && !(await read(p)).pause, 'game resumes from the pause screen after the page is visible again');
+    await p.context().close();
+  }
+
   // ---------- תצוגות: 320/360/390/820/1440 ואופקי ----------
   const VIEWS = [[320, 640, true, '320'], [360, 740, true, '360'], [390, 844, true, '390'], [820, 1180, true, '820'], [1440, 900, false, '1440'], [844, 390, true, 'landscape 844x390'], [667, 375, true, 'landscape 667x375']];
   for (const [vw, vh, mobile, label] of VIEWS) {
@@ -390,6 +514,13 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
         const minHole = Math.min(...holes.map(r => r.width));
         return { sw: document.documentElement.scrollWidth, iw: innerWidth, inside, overlap, hudIn, hudH: hr.height, hudOver: hud.scrollWidth > hud.clientWidth + 1, minBtn: Math.min(...btns), reach, minHole, pauseTop: document.getElementById('btn-pause').getBoundingClientRect().top, vh: innerHeight };
       });
+      const bgm = await p.evaluate(() => { const bd = document.getElementById('board'), r = bd.getBoundingClientRect(), img = getComputedStyle(bd, '::before').backgroundImage; return [r.width / r.height, /background-portrait/.test(img) ? 'portrait' : /background-landscape/.test(img) ? 'landscape' : img]; });
+      ok(bgm[1] === (bgm[0] < 0.9 ? 'portrait' : 'landscape'), `${label} L${level}: board ratio ${bgm[0].toFixed(2)} -> ${bgm[1]} background (v5)`);
+      const ground = await p.evaluate(() => { const bd = document.getElementById('board').getBoundingClientRect(), portrait = /background-portrait/.test(getComputedStyle(document.getElementById('board'), '::before').backgroundImage);
+        const [iw, ih, horizon] = portrait ? [640, 1280, 210] : [1440, 900, 206];                      // שורת האופק (תחילת האדמה) בתמונה, נמדדה על הנכס
+        const sc = Math.max(bd.width / iw, bd.height / ih), wide = bd.width / bd.height >= 1.9, horizonY = horizon * sc - (wide ? (ih * sc - bd.height) * 0.35 : 0);   // cover; center top (או center 35% בלוח רחב מאוד)
+        return Math.min(...[...document.querySelectorAll('.hole')].map(h => { const r = h.getBoundingClientRect(); return (r.bottom - r.height * 0.032) - bd.top - horizonY; })); });
+      ok(ground >= 0, `${label} L${level}: every rock base is on the ground, below the horizon (margin ${Math.round(ground)}px)`);
       ok(g.sw <= g.iw, `${label} L${level}: no horizontal scroll in game`);
       ok(g.inside && !g.overlap && g.reach, `${label} L${level}: all ${HOLES[level]} rocks inside the board, not overlapping, reachable (smallest ${Math.round(g.minHole)}px wide)`);
       ok(g.hudIn && !g.hudOver, `${label} L${level}: HUD does not overflow (HUD height ${Math.round(g.hudH)}px)`);

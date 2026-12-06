@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var ASSETS = '../../assets/games/guardians/v4/';
+  var ASSETS = '../../assets/games/guardians/v4/';      // ששת הספרייטים והסלע
+  var BG = '../../assets/games/guardians/v5/';          // רקע הלוח: גרסת רוחב ופורטרט (נבחרת ב-CSS לפי יחס הלוח)
   var GAME_SECONDS = 45, MAX_SECONDS = 60, OIL_BONUS = 5, COUNTDOWN_MS = 3000;
   var STORE_KEY = 'hachagim.guardians.v1';
 
@@ -87,7 +88,8 @@
   // ---------- בניית הלוח ----------
   var preloaded = [];
   Object.keys(TYPES).forEach(function (k) { var i = new Image(); i.src = ASSETS + TYPES[k].img; preloaded.push(i); });
-  ['rock.webp', 'background.webp'].forEach(function (n) { var i = new Image(); i.src = ASSETS + n; preloaded.push(i); });
+  var i0 = new Image(); i0.src = ASSETS + 'rock.webp'; preloaded.push(i0);
+  ['background-landscape.webp', 'background-portrait.webp'].forEach(function (n) { var i = new Image(); i.src = BG + n; preloaded.push(i); });   // שניהם, כדי ששינוי כיוון מסך לא יגרום להבהוב
 
   function buildBoard() {
     board.querySelectorAll('.hole').forEach(function (n) { n.remove(); });
@@ -323,7 +325,7 @@
     if (isNew) { best[level] = score; save(); showBests(); }
     $('end-reason').textContent = reason === 'hearts' ? 'נגמרו הלבבות, אבל עשיתם נהדר!' : 'נגמר הזמן!';
     $('end-score').textContent = score;
-    $('end-best').textContent = 'השיא ברמה "' + cfg.name + '": ' + best[level] ;
+    $('end-best').textContent = 'השיא ברמה "' + cfg.name + '": ' + (best[level] || 0);
     $('end-new').hidden = !(isNew && score > 0);
     ovEnd.classList.add('show'); SND.end();
     $('e-again').focus({ preventScroll: true });
