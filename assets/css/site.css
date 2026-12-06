@@ -707,8 +707,8 @@ body:not(.hg-home) .notice p,body:not(.hg-home) .notice--small p{font-size:.86re
 @media(min-width:760px){.hg-home .hero-art{width:clamp(240px,19.5vw,280px)}.hg-home .hero-scene{padding-bottom:40px}}
 @media(max-height:480px) and (orientation:landscape){.hg-home .hero-art{width:min(150px,30vh)}}
 
-/* ---------- משחק "סופגנייה נגד סביבון": כרטיס עם תמונת שער 4:3 (הכותרת מופיעה בתמונה, לא חותכים) ---------- */
-.card--cover .card-art{aspect-ratio:4/3}
+/* ---------- משחק "סופגנייה נגד סביבון": אותו גובה תמונה כמו שאר הכרטיסים; חותכים מלמטה בלבד כדי שכותרת השער תישאר שלמה ---------- */
+.card-art img.art-cover{object-position:50% 12%}
 /* ארבעה כרטיסים במדור: 2×2 בנייד ובטאבלט, שורה אחת בשולחן עבודה (בלי כרטיס בודד בשורה האחרונה) */
 @media(min-width:600px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(4,minmax(0,1fr))}}

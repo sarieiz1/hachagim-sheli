@@ -74,11 +74,11 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     const card = p.locator('a.card[href="tic-tac-toe/"]');
     ok(await card.count() === 1, 'stories section: tic-tac-toe card present');
     ok((await card.locator('img').getAttribute('src')).endsWith('assets/games/tictactoe/cover.webp'), 'card uses cover.webp');
-    ok((await card.locator('img').getAttribute('alt')) === 'סופגנייה נגד סביבון – שלושה בשורה', 'card title is exposed through the image alt (not repeated visibly)');
+    ok((await card.locator('.ribbon').textContent()) === 'סופגנייה נגד סביבון', 'card has the same visible title as the other cards');
     ok((await card.innerText()).includes('משחק איקס־עיגול בגרסת חנוכה, בשניים או מול המחשב.'), 'card description text');
-    ok(await card.locator('.ribbon').count() === 0, 'no extra ribbon repeating the title baked into the cover');
-    const cr = await card.locator('.card-art img').evaluate(i => { const b = i.getBoundingClientRect(); return b.width / b.height; });
-    ok(Math.abs(cr - 4 / 3) < 0.03, `cover is shown at 4:3 without stretching (${cr.toFixed(3)})`);
+    const artH = await p.locator('a.card .card-art').evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)));
+    ok(artH.length === 4 && new Set(artH).size === 1, 'cover image area has the same height as the other games\' cards ' + JSON.stringify(artH));
+    ok(await card.locator('.card-art img').evaluate(i => getComputedStyle(i).objectFit === 'cover' && parseFloat(getComputedStyle(i).objectPosition.split(' ')[1]) < 30), 'cover is cropped from the bottom only, keeping the baked-in title');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'stories section: no horizontal scroll at 390px');
     await card.scrollIntoViewIfNeeded(); await shot(p, '01-section-card-390');
     // הכרטיסים הקיימים מחליפים איור זמני באיור מעודכן (redesign-art.js), ולכן בקשת האיור הזמני עלולה להתבטל; זו אינה שגיאה

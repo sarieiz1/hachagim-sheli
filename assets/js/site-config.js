@@ -26,7 +26,8 @@
         { label: 'משחקים וחידות', icon: 'games', href: 'stories/', children: [
           { label: 'סדרו את סיפור החנוכה', icon: 'order', href: 'stories/story-order/' },
           { label: 'מגיני האור', icon: 'shield', href: 'stories/guardians-of-light/' },
-          { label: 'תפזורת האוצרות', icon: 'search', href: 'stories/word-search/' }
+          { label: 'תפזורת האוצרות', icon: 'search', href: 'stories/word-search/' },
+          { label: 'סופגנייה נגד סביבון', icon: 'grid', href: 'stories/tic-tac-toe/' }
         ] },
         { label: 'פינת היצירה', icon: 'craft', href: 'craft/', children: [
           { label: 'דפי צביעה', icon: 'brush', href: 'craft/coloring/' }
@@ -46,6 +47,7 @@
       craft: stroke('<path d="M12 3.5c-5 0-8.5 3.5-8.5 8 0 4.7 3.7 8.5 8.3 8.5 1.8 0 2.5-1 2.5-2 0-1.5-1.2-1.8-1.2-3 0-1.2 1-1.8 2.2-1.8H17c2.2 0 3.5-1.2 3.5-3.2C20.5 6.3 17 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="7.8" r="1" fill="currentColor"/>'),
       order: stroke('<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M4.5 6.5v.01M4.5 12v.01M4.5 17.5v.01" stroke-width="3"/>'),
       shield: stroke('<path d="M12 3.5l7 2.5v5.5c0 4.2-2.8 7.4-7 9-4.2-1.6-7-4.8-7-9V6z"/>'),
+      grid: stroke('<path d="M9 4v16M15 4v16M4 9h16M4 15h16"/>'),
       search: stroke('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'),
       brush: stroke('<path d="M19.5 3.5l1 1a1.4 1.4 0 0 1 0 2l-8.2 8.2-3-3 8.2-8.2a1.4 1.4 0 0 1 2 0z"/><path d="M9.3 11.7c-2.6 0-4 1.6-4 3.4 0 1.6-.8 2.8-2.3 3.5 3.8 1.3 8.6.5 9.4-3.2"/>')
     }
