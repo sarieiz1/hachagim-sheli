@@ -116,6 +116,7 @@ body.playing{overflow:hidden}
 .big-score{font:400 3.2rem/1 var(--display);color:var(--burgundy);margin:6px 0 0;text-shadow:0 2px 0 var(--gold-l)}
 .best-line{font-weight:700;color:var(--teal)}
 .newbest{display:inline-block;margin-top:6px;padding:.2em .9em;border-radius:999px;background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--burgundy-d);font-weight:800;box-shadow:0 0 0 2px var(--burgundy)}
+.newbest[hidden]{display:none}
 .ov-actions{display:flex;flex-direction:column;gap:12px;margin-top:18px;align-items:stretch}
 .sparks{position:relative;height:34px;margin-top:-6px}
 .sparks i{position:absolute;top:6px;width:18px;height:18px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.8s ease-in-out infinite}

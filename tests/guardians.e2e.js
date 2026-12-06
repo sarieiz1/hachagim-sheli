@@ -385,21 +385,26 @@ const tapHole = (p, i) => p.locator('.hole').nth(i).click();
     let t = await endText(p), r = await read(p);
     ok(r.end && !/undefined|NaN|null/.test(t) && /: 0$/.test(t.trim()), `end screen at score 0 with no saved record shows 0, not "undefined" (${JSON.stringify(t)})`);
     ok(!r.endNew && r.endScore === '0', 'score 0 with no record: no "new record" badge');
+    ok(!(await p.locator('#end-new').isVisible()), 'score 0 with no record: "שיא חדש!" badge is not actually visible (isVisible, not just [hidden])');
+    ok(await p.locator('#end-new').evaluate(e => getComputedStyle(e).display === 'none'), 'score 0 with no record: badge computed display is none');
     ok(JSON.stringify(JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE) || '{}').best || {}) === '{}', 'score 0 with no record: nothing is written to best (storage structure unchanged)');
     await p.context().close();
     // 2. ניקוד 0 עם שיא קודם
     p = await open(b, { storage: JSON.stringify({ best: { 1: 40 }, muted: false }) }); await goto(p, BASE); await play(p, 1, 0);
     t = await endText(p); r = await read(p);
     ok(/: 40$/.test(t.trim()) && !r.endNew, `score 0 with a previous record of 40: shows 40 and no new-record badge (${JSON.stringify(t)})`);
+    ok(!(await p.locator('#end-new').isVisible()), 'score 0 with a previous record: badge is not visible (isVisible)');
     ok(JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE)).best[1] === 40, 'previous record is not overwritten');
     await p.context().close();
     // 3. שיא חדש, ואז רמה אחרת עם 0: השיאים נשמרים לפי רמה
     p = await open(b); await goto(p, BASE); await play(p, 1, 2);
     t = await endText(p); r = await read(p);
     ok(r.endScore === '20' && r.endNew && /: 20$/.test(t.trim()), `new record: score 20 shows "שיא חדש" and 20 (${JSON.stringify(t)})`);
+    ok(await p.locator('#end-new').isVisible(), 'real new record: "שיא חדש!" badge is visible (isVisible)');
     await p.click('#e-menu'); await play(p, 2, 0);
     t = await endText(p); r = await read(p);
     ok(!/undefined/.test(t) && /: 0$/.test(t.trim()) && !r.endNew, 'level 2 at score 0 shows 0 (records are per level), no badge');
+    ok(!(await p.locator('#end-new').isVisible()), 'level 2 at score 0: badge is not visible (isVisible)');
     const st = JSON.parse(await p.evaluate(k => localStorage.getItem(k), STORE));
     ok(st.best[1] === 20 && st.best[2] === undefined && Object.keys(st).sort().join() === 'best,muted', 'level 1 record kept (20), level 2 untouched, storage structure unchanged');
     await p.context().close();
