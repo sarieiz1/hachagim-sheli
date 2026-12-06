@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סופגנייה נגד סביבון – שלושה בשורה – החגים שלי</title>
+<meta name="description" content="משחק איקס־עיגול בגרסת חנוכה, בשניים או מול המחשב. מי יסדר ראשון שלוש סופגניות או שלושה סביבונים בשורה?">
+<meta name="theme-color" content="#06303a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="סופגנייה נגד סביבון – שלושה בשורה – החגים שלי">
+<meta property="og:description" content="משחק איקס־עיגול בגרסת חנוכה, בשניים או מול המחשב.">
+<meta property="og:image" content="https://sarieiz1.github.io/hachagim-sheli/assets/img/og.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/tictactoe.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="site-head site-head--compact">
+  <a class="brand" href="../../" aria-label="החגים שלי – לעמוד הראשי"><img src="../../assets/img/logo-640.webp" width="640" height="220" alt="החגים שלי"></a>
+</header>
+
+<main id="main" class="wrap ttt">
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה</a><span class="sep" aria-hidden="true">‹</span><a href="../">משחקים לחנוכה</a></nav>
+
+  <div class="page-title">
+    <h1>סופגנייה נגד סביבון</h1>
+    <p class="ribbon ribbon--teal" style="margin-top:12px">שלושה בשורה</p>
+  </div>
+
+  <div class="ttt-tools">
+    <button class="ttt-sound" id="btn-sound" type="button" aria-pressed="false">
+      <svg aria-hidden="true" width="22" height="22"><use href="#i-mute" id="sound-use"/></svg>
+      <span id="sound-label">צלילים: כבויים</span>
+    </button>
+  </div>
+
+  <!-- מסך פתיחה -->
+  <section id="setup" class="ttt-setup" aria-labelledby="how-h">
+    <div class="panel ttt-how">
+      <h2 id="how-h">איך משחקים?</h2>
+      <p>בחרו משבצת פנויה. הראשון שמסדר שלוש סופגניות או שלושה סביבונים בשורה, בטור או באלכסון – מנצח!</p>
+    </div>
+
+    <form class="panel ttt-settings" id="setup-form" autocomplete="off">
+      <fieldset class="ttt-fs ttt-modes">
+        <legend>בחרו מצב משחק</legend>
+        <label class="opt"><input type="radio" name="mode" value="two" checked><span class="opt-in"><b>שני שחקנים</b><small>על אותו מכשיר, כל אחד בתורו</small></span></label>
+        <label class="opt"><input type="radio" name="mode" value="cpu"><span class="opt-in"><b>מול המחשב</b><small>בוחרים דמות ורמת קושי</small></span></label>
+      </fieldset>
+
+      <div id="opts-two" class="ttt-versus">
+        <figure><img src="../../assets/games/tictactoe/sufganiyah.webp" width="512" height="512" alt=""><figcaption>הסופגנייה</figcaption></figure>
+        <span class="vs" aria-hidden="true">נגד</span>
+        <figure><img src="../../assets/games/tictactoe/dreidel.webp" width="512" height="512" alt=""><figcaption>הסביבון</figcaption></figure>
+        <p class="ttt-hint">כל שחקן מקבל דמות אחת. הסופגנייה מתחילה, ובכל סיבוב מתחלפים.</p>
+      </div>
+
+      <div id="opts-cpu" hidden>
+        <fieldset class="ttt-fs ttt-pick">
+          <legend>בחרו דמות</legend>
+          <label class="opt opt--char"><input type="radio" name="human" value="S" checked><span class="opt-in"><img src="../../assets/games/tictactoe/sufganiyah.webp" width="512" height="512" alt=""><b>אני הסופגנייה</b></span></label>
+          <label class="opt opt--char"><input type="radio" name="human" value="D"><span class="opt-in"><img src="../../assets/games/tictactoe/dreidel.webp" width="512" height="512" alt=""><b>אני הסביבון</b></span></label>
+        </fieldset>
+        <fieldset class="ttt-fs ttt-diff">
+          <legend>רמת קושי</legend>
+          <label class="opt opt--lvl"><input type="radio" name="level" value="easy"><span class="opt-in"><b>קל</b><small>המחשב משחק באקראי</small></span></label>
+          <label class="opt opt--lvl"><input type="radio" name="level" value="medium" checked><span class="opt-in"><b>בינוני</b><small>מנצח כשאפשר וחוסם אתכם</small></span></label>
+          <label class="opt opt--lvl"><input type="radio" name="level" value="hard"><span class="opt-in"><b>קשה</b><small>נסו להגיע לתיקו מול המחשב</small></span></label>
+        </fieldset>
+        <p class="ttt-hint" id="cpu-hint">הסופגנייה מתחילה בסיבוב הראשון, ובכל סיבוב מתחלפים.</p>
+      </div>
+
+      <p class="g-start"><button class="btn btn--gold" id="start" type="submit">בואו נשחק</button></p>
+    </form>
+  </section>
+
+  <!-- מסך המשחק -->
+  <section id="game" class="ttt-game" hidden aria-label="המשחק">
+    <div class="ttt-layout">
+      <div class="ttt-score ttt-score--S" id="score-S" data-p="S">
+        <img src="../../assets/games/tictactoe/sufganiyah.webp" width="512" height="512" alt="">
+        <span class="nm">סופגנייה</span><span class="role" id="role-S" hidden></span>
+        <b class="num" id="num-S" aria-label="ניקוד סופגנייה">0</b>
+      </div>
+      <div class="ttt-score ttt-score--draw" id="score-draw"><span class="nm">תיקו</span><b class="num" id="num-draw" aria-label="תיקו">0</b></div>
+      <div class="ttt-score ttt-score--D" id="score-D" data-p="D">
+        <img src="../../assets/games/tictactoe/dreidel.webp" width="512" height="512" alt="">
+        <span class="nm">סביבון</span><span class="role" id="role-D" hidden></span>
+        <b class="num" id="num-D" aria-label="ניקוד סביבון">0</b>
+      </div>
+
+      <div class="ttt-turn" id="turn" aria-hidden="true"><img id="turn-img" src="../../assets/games/tictactoe/sufganiyah.webp" width="512" height="512" alt=""><span id="turn-text">התור של הסופגנייה</span></div>
+
+      <div class="ttt-board" id="board" data-turn="S">
+        <img class="frame" src="../../assets/games/tictactoe/board-frame.webp" width="1000" height="1000" alt="" aria-hidden="true" decoding="async">
+        <div class="grid" id="grid" role="group" aria-label="לוח המשחק, שלוש שורות ושלוש עמודות"></div>
+        <svg class="winline" id="winline" aria-hidden="true" focusable="false"><line class="u" x1="0" y1="0" x2="0" y2="0"/><line class="t" x1="0" y1="0" x2="0" y2="0"/></svg>
+        <div class="fx" id="fx" aria-hidden="true"></div>
+      </div>
+
+      <div class="ttt-result" id="result" hidden>
+        <img id="result-img" width="768" height="768" alt="">
+        <div class="txt"><h2 id="result-h"></h2><p id="result-p"></p></div>
+      </div>
+
+      <div class="ttt-actions" id="actions">
+        <button class="btn btn--gold" id="btn-next" type="button">סיבוב נוסף</button>
+        <button class="btn" id="btn-reset" type="button">איפוס ניקוד</button>
+        <button class="btn" id="btn-mode" type="button">שינוי מצב משחק</button>
+      </div>
+      <div class="ttt-confirm panel" id="confirm" role="alertdialog" aria-labelledby="confirm-t" hidden>
+        <p id="confirm-t"></p>
+        <div class="row"><button class="btn btn--gold" id="confirm-yes" type="button">כן, להמשיך</button><button class="btn" id="confirm-no" type="button">חזרה למשחק</button></div>
+      </div>
+    </div>
+    <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../">חזרה למדור המשחקים</a> · <a href="../../">לעמוד הראשי</a></p>
+  <p>חנוכה · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+</footer>
+<script src="../../assets/js/site-config.js" defer></script>
+<script src="../../assets/js/site-footer.js" defer></script>
+<script src="../../assets/js/site-nav.js" defer></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

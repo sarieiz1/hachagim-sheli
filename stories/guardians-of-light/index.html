@@ -38,33 +38,16 @@
 </header>
 
 <main id="main" class="wrap g-menu">
-  <aside class="notice notice--small" role="note">
-    <img src="../../assets/img/deco/candle.svg" width="64" height="64" alt="" aria-hidden="true">
-    <div><strong>האתר גדל והולך!</strong><p>תכנים חדשים נוספים עם הזמן. כדאי לחזור לבקר!</p></div>
-  </aside>
-  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה תשפ״ז</a><span class="sep" aria-hidden="true">‹</span><a href="../">משחקים לחנוכה</a></nav>
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה</a><span class="sep" aria-hidden="true">‹</span><a href="../">משחקים לחנוכה</a></nav>
 
   <div class="page-title">
     <h1>מגיני האור</h1>
     <p class="ribbon ribbon--teal" style="margin-top:12px">אתגר החשמונאים</p>
   </div>
   <p class="g-intro">חיילי אנטיוכוס מציצים מאחורי הסלעים. לחצו עליהם לפני שייעלמו, אבל שימו לב: לא לוחצים על החשמונאי!</p>
+  <p class="g-jump"><a href="#who-h">מקרא הדמויות: על מי לוחצים ועל מי לא ↓</a></p>
 
-  <section class="g-box panel" aria-labelledby="who-h">
-    <h2 id="who-h">על מי לוחצים?</h2>
-    <div class="legend">
-      <h3 class="yes">לוחצים!</h3>
-      <figure class="lg"><img src="../../assets/games/guardians/soldier.svg" width="88" height="88" alt=""><figcaption><b>חייל</b><span>10 נקודות</span></figcaption></figure>
-      <figure class="lg"><img src="../../assets/games/guardians/commander.svg" width="88" height="88" alt=""><figcaption><b>מפקד</b><span>30 נקודות</span></figcaption></figure>
-      <figure class="lg"><img src="../../assets/games/guardians/shield-soldier.svg" width="88" height="88" alt=""><figcaption><b>חייל עם מגן</b><span>שתי לחיצות, 20 נקודות</span></figcaption></figure>
-      <figure class="lg"><img src="../../assets/games/guardians/oil-bonus.svg" width="88" height="88" alt=""><figcaption><b>פך שמן</b><span>5 שניות בונוס</span></figcaption></figure>
-      <h3 class="no">לא לוחצים!</h3>
-      <figure class="lg no"><img src="../../assets/games/guardians/hasmonean.svg" width="88" height="88" alt=""><figcaption><b>חשמונאי</b><span>זה מהחברים שלנו! לוחצים ומאבדים לב</span></figcaption></figure>
-      <figure class="lg no"><img src="../../assets/games/guardians/elephant.svg" width="88" height="88" alt=""><figcaption><b>פיל</b><span>רק עובר. בלי נקודות</span></figcaption></figure>
-    </div>
-  </section>
-
-  <section class="g-box" aria-label="בחירת רמה">
+  <section class="g-box g-setup" id="setup" aria-label="בחירת רמה והתחלה">
     <fieldset class="levels">
       <legend>בחרו רמה</legend>
       <label class="lvl"><input type="radio" name="level" value="1" checked><span class="lvl-in"><b>חשמונאי צעיר</b><small>4 סלעים, חיילים גדולים. טעות מורידה 5 נקודות</small><em>שיא: <span data-best="1">0</span></em></span></label>
@@ -74,12 +57,34 @@
     <p class="g-start"><button class="btn btn--gold" id="start" type="button">התחילו לשחק</button></p>
     <p class="g-note">45 שניות על השעון. במחשב אפשר גם ללחוץ על המספרים 1–9 במקלדת, ועל Esc להשהיה. המשחק דמיוני ונועד להנאה.</p>
   </section>
+  <section class="g-box panel" aria-labelledby="who-h">
+    <h2 id="who-h">על מי לוחצים?</h2>
+    <div class="legend">
+      <h3 class="yes">לוחצים!</h3>
+      <figure class="lg"><img src="../../assets/games/guardians/v4/soldier.webp" width="88" height="88" alt=""><figcaption><b>חייל</b><span>10 נקודות</span></figcaption></figure>
+      <figure class="lg"><img src="../../assets/games/guardians/v4/commander.webp" width="88" height="88" alt=""><figcaption><b>מפקד</b><span>30 נקודות</span></figcaption></figure>
+      <figure class="lg"><img src="../../assets/games/guardians/v4/shield-soldier.webp" width="88" height="88" alt=""><figcaption><b>חייל עם מגן</b><span>שתי לחיצות, 20 נקודות</span></figcaption></figure>
+      <figure class="lg"><img src="../../assets/games/guardians/v4/oil-bonus.webp" width="88" height="88" alt=""><figcaption><b>פך שמן</b><span>5 שניות בונוס</span></figcaption></figure>
+      <h3 class="no">לא לוחצים!</h3>
+      <figure class="lg no"><img src="../../assets/games/guardians/v4/hasmonean.webp" width="88" height="88" alt=""><figcaption><b>חשמונאי</b><span>זה מהחברים שלנו! לוחצים ומאבדים לב</span></figcaption></figure>
+      <figure class="lg no"><img src="../../assets/games/guardians/v4/elephant.webp" width="88" height="88" alt=""><figcaption><b>פיל</b><span>רק עובר. בלי נקודות</span></figcaption></figure>
+    </div>
+  </section>
+
+  <aside class="notice notice--small notice--end" role="note">
+    <img src="../../assets/img/deco/candle.svg" width="64" height="64" alt="" aria-hidden="true">
+    <div><strong>האתר גדל והולך!</strong><p>תכנים חדשים נוספים עם הזמן. כדאי לחזור לבקר!</p></div>
+  </aside>
 </main>
 
+<div id="hg-connect"></div>
 <footer class="site-foot">
   <p><a href="../">חזרה למדור</a> · <a href="../../">לעמוד הראשי</a></p>
-  <p>חנוכה תשפ״ז · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+  <p>חנוכה · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
 </footer>
+<script src="../../assets/js/site-config.js" defer></script>
+<script src="../../assets/js/site-footer.js" defer></script>
+<script src="../../assets/js/site-nav.js" defer></script>
 
 <!-- מסך המשחק -->
 <div class="stage" id="stage" aria-label="מגיני האור – מסך המשחק">

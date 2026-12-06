@@ -15,12 +15,14 @@
     }).then(function (j) {
       var list = Array.isArray(j) ? j : j.pages;
       if (!Array.isArray(list)) throw new Error('manifest format');
+      var ver = Array.isArray(j) ? '' : String(j.version || '');   // גרסת הנכסים: מחליפה את המטמון של הדפדפן כשמעדכנים תמונות
+      function abs(f) { var u = new URL(f, MANIFEST_URL); if (ver) u.searchParams.set('v', ver); return u.href; }
       return list.filter(function (p) { return p && p.id && p.file; }).map(function (p) {
         return {
           id: String(p.id), title: p.title_he || p.title || p.id, difficulty: p.difficulty || '', bonus: !!p.bonus,
           category: p.category || '', gapClose: p.gapClose,
-          file: p.file, url: new URL(p.file, MANIFEST_URL).href,
-          thumb: new URL(p.thumb || p.file, MANIFEST_URL).href
+          file: p.file, url: abs(p.file), thumb: abs(p.thumb || p.file),
+          mask: p.mask_file ? abs(p.mask_file) : null          // מסכת גבולות (שחור = מחסום, לבן = שטח למילוי), לא מוצגת לילד
         };
       });
     });
