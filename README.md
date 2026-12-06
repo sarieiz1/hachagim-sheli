@@ -37,6 +37,9 @@ assets/js/site-config.js    הגדרות משותפות: מבנה תפריט ה�
 assets/js/site-nav.js       תפריט ניווט צדדי נשלף (המבורגר בראש העמוד). נבנה מ-HG.menu; מסמן את העמוד הנוכחי ופותח את הקבוצה שלו. לא נטען במסך הצביעה, מוסתר בזמן משחק ומודפס
 tests/nav.e2e.js            בדיקת דפדפן לתפריט: node tests/nav.e2e.js
 assets/js/site-footer.js    אזור "נשארים מחוברים / נשמח לשמוע מכם" המשותף (קישורי וואטסאפ, מייל ונוסח: עורכים רק שם). בכל עמוד תוכן: <div id="hg-connect"></div> לפני <footer class="site-foot"> ושלושה תגי defer בסדר: site-config.js, site-footer.js, site-nav.js. לא נכלל במסכי משחק/צביעה במסך מלא ולא מודפס
+                             כולל גם את אזור "שתפו את האתר" (כפתור + חלונית חלופית: וואטסאפ / מייל / העתקת קישור). נתוני השיתוף (כותרת, נוסח, כתובת) ב-HG.share ב-assets/js/site-config.js
+assets/img/share-hanukkah.jpg   תמונת התצוגה המקדימה לשיתוף (JPEG, 1200×630). מוגדרת ב-<head> של index.html (og:/twitter:); בעונה חדשה מחליפים את הקובץ ואת הערכים ב-index.html וב-HG.share
+tests/share.e2e.js           בדיקת דפדפן לשיתוף (מטא-דאטה, כפתור, Web Share/Clipboard במוקים, חלונית): node tests/share.e2e.js [תיקיית צילומי מסך]
 assets/css/site.css         העיצוב המשותף (כולל עיצוב אזור ה-footer המשותף)     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
 assets/img/                 לוגו, איורים (SVG), תמונת שיתוף
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
