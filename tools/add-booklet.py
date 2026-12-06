@@ -29,7 +29,7 @@ def main():
     ap.add_argument("pdf")
     ap.add_argument("--slug", required=True, help="שם התיקייה, אותיות לטיניות קטנות ומקפים, למשל sukkot-5788")
     ap.add_argument("--title", required=True, help="הכותרת המוצגת, למשל: חוברת חנוכה לכל המשפחה")
-    ap.add_argument("--holiday", required=True, help="החג והשנה, למשל: חנוכה תשפ״ז")
+    ap.add_argument("--holiday", required=True, help="החג והשנה, למשל: חנוכה")
     ap.add_argument("--credit", required=True, help="שם היוצרת, מופיע בכרטיס ובעמוד העיון")
     ap.add_argument("--desc", default="", help="תיאור קצר לכרטיס (ברירת מחדל: מספר העמודים בלבד)")
     ap.add_argument("--filename", default="", help="שם הקובץ שיורד למשתמש, ללא סיומת, באותיות לטיניות בלבד (שמות בעברית נשברים בהורדה)")
@@ -87,6 +87,7 @@ def main():
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
 <link rel="stylesheet" href="../../assets/css/booklet.css">
+<script data-goatcounter="https://sarieiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>

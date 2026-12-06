@@ -50,15 +50,27 @@
     var tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
     var tctx = tmp.getContext('2d', { willReadFrequently: true });
     tctx.fillStyle = '#fff'; tctx.fillRect(0, 0, W, H); tctx.drawImage(im, 0, 0);
-    var px = tctx.getImageData(0, 0, W, H).data;
-    var lum = C.luminance(px, W * H);
-    map = C.analyze(lum, W, H, { gapClose: page.gapClose });
-    var la = new ImageData(C.lineArt(lum, W * H), W, H);
-    lines.getContext('2d').putImageData(la, 0, 0);
-    return restoreSaved().then(function () {
+    // שכבת הקווים היא המקור עצמו, בלי שינוי (עם החלקת קצוות). היא מוצגת בכפל (multiply) מעל הצבע.
+    lines.getContext('2d').drawImage(im, 0, 0);
+    var artLum = C.luminance(tctx.getImageData(0, 0, W, H).data, W * H);
+    return loadMask().then(function (mask) {
+      // מפת האזורים: ממסכת הגבולות אם יש (בלי עיבוי ובלי סף נוסף), אחרת מהציור עצמו
+      map = mask ? C.analyze(mask, W, H, { lineLum: 128, gapClose: 0 }) : C.analyze(artLum, W, H, { gapClose: page.gapClose });
+      document.documentElement.setAttribute('data-mask', mask ? '1' : '0');
+    }).then(restoreSaved).then(function () {
       ready = true; $('loading').hidden = true; layout(true);
       document.documentElement.setAttribute('data-ready', '1');
     });
+  }
+  /* טוען את המסכה (אם הוגדרה) במידות הטבעיות. אם לא נטענה או שהמידות לא זהות לציור, חוזרים לחישוב מהציור. */
+  function loadMask() {
+    if (!page.mask) return Promise.resolve(null);
+    return loadImage(page.mask).then(function (mi) {
+      if (mi.naturalWidth !== W || mi.naturalHeight !== H) return null;
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(mi, 0, 0);
+      return C.luminance(x.getImageData(0, 0, W, H).data, W * H);
+    }).catch(function () { return null; });
   }
 
   /* ============ תצוגה: זום וגרירה ============ */
@@ -238,7 +250,7 @@
   function composite(w, h) {
     var c = document.createElement('canvas'); c.width = w || W; c.height = h || H; var x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high';
-    x.drawImage(paint, 0, 0, c.width, c.height); x.drawImage(lines, 0, 0, c.width, c.height); return c;
+    x.drawImage(paint, 0, 0, c.width, c.height); x.globalCompositeOperation = 'multiply'; x.drawImage(lines, 0, 0, c.width, c.height); return c;
   }
   function hasPaint() { var d = pctx.getImageData(0, 0, W, H).data; for (var i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }
   function markDirty() { dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 1500); }

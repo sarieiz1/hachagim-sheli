@@ -26,6 +26,9 @@ const settle = p => p.waitForTimeout(650);
 (async () => {
   const srv = await start(PORT);
   const browser = await chromium.launch();
+  // GoatCounter (ספירת ביקורים אנונימית, מאושרת) היא תלות חיצונית; הבדיקות אינן תלויות בה, ולכן חוסמים אותה בכל הקשר
+  const _newContext = browser.newContext.bind(browser);
+  browser.newContext = async (o) => { const c = await _newContext(o); await c.route(/gc\.zgo\.at|goatcounter/, r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' })); return c; };
 
   /* ===== 1. הצגת 50 הפריטים, איורים, ללא דליפת תשובות ===== */
   let p = await open(browser);
@@ -53,10 +56,11 @@ const settle = p => p.waitForTimeout(650);
   ok(!leak.length, 'בדף במצב שאלה אין תשובות, הרחבות או מראי מקום' + (leak.length ? ': ' + leak : ''));
   ok(await p.$$eval('.hy-card__art > img', im => im.every(i => i.alt === '')), 'alt של האיור בכרטיס הסגור ניטרלי (ריק), בלי חשיפת תוכן');
   ok(await p.$$eval('.hy-card', cs => cs.every(c => c.querySelector('.hy-go').textContent === 'לחצו וגלו!' && c.querySelector('.hy-cat img'))), 'בכל כרטיס סגור: איור, שאלה, סמל קטגוריה וכפתור "לחצו וגלו!"');
-  ok(await p.evaluate(() => !document.querySelector('a[href^="http"]')), 'אין בדף קישורים לחיצים לאתרים חיצוניים');
+  // הקישורים החיצוניים היחידים הם של אזור "נשארים מחוברים" המשותף (יצירת קשר/שיתוף); בתוכן המדור עצמו אין אף אחד
+  ok(await p.evaluate(() => !document.querySelector('main a[href^="http"], #hy-dialog a[href]')), 'אין בתוכן המדור קישורים לחיצים לאתרים חיצוניים');
   const pubJson = await p.evaluate(async () => (await fetch('data/facts.he.json')).text());
   ok(!/https?:|www\./i.test(pubJson) && !/"url"/.test(pubJson), 'קובץ הנתונים שמוגש לציבור אינו כולל כתובות URL של מקורות');
-  ok(await p.evaluate(() => !document.querySelector('a[href]:not([href^="../"]):not([href^="#"])')), 'כל הקישורים בדף פנימיים בלבד (ניווט באתר)');
+  ok(await p.evaluate(() => !document.querySelector('main a[href]:not([href^="../"]):not([href^="#"]), .site-foot a[href]:not([href^="../"])')), 'כל הקישורים בתוכן ובפוטר הדף פנימיים בלבד (ניווט באתר)');
   ok(await counter(p) === 'גילית 0 מתוך 50', 'מונה גילויים: 0 מתוך 50');
   // סדר ראשוני מאוזן
   const firstCats = await p.$$eval('.hy-card', cs => cs.slice(0, 7).map(c => c.dataset.cat));
