@@ -14,6 +14,7 @@ const shot = (p, name, opt) => SHOTS ? p.screenshot(Object.assign({ path: path.j
 
 async function open(br, w, h, mobile, extra) {
   const ctx = await br.newContext(Object.assign({ viewport: { width: w, height: h }, isMobile: !!mobile, hasTouch: !!mobile, deviceScaleFactor: mobile ? 2 : 1 }, extra || {}));
+  await ctx.route('**://gc.zgo.at/**', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // מונה הביקורים החיצוני של האתר: לא נבדק כאן (וגם אינו זמין בסביבת הבדיקה)
   const p = await ctx.newPage(); p.errs = [];
   p.on('pageerror', e => p.errs.push('JS ' + e)); p.on('console', m => { if (m.type() === 'error') p.errs.push('console ' + m.text()); });
   p.on('response', r => { if (r.status() >= 400) p.errs.push(r.status() + ' ' + r.url()); });
@@ -299,7 +300,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
 
     /* ---------- נפילת תמונות: אפשר לשחק עם תווית טקסט ---------- */
     p = await open(br, 390, 844, true);
-    await p.route('**/assets/games/tictactoe/sufganiyah.webp', r => r.abort()); await p.route('**/assets/games/tictactoe/sufganiyah-win.webp', r => r.abort());
+    await p.route('**/assets/games/tictactoe/sufganiyah.webp', r => r.abort()); await p.route('**/assets/games/tictactoe/sufganiyah-win.webp', r => r.abort()); await p.reload(); await p.waitForLoadState('networkidle'); // טוענים מחדש כדי שהתמונות לא יגיעו ממטמון הדפדפן
     p.errs.length = 0; await startGame(p); await cell(p, 0).click(); await p.waitForTimeout(300);
     ok((await cell(p, 0).locator('.pt').textContent()) === 'סופגנייה' && (await cell(p, 0).getAttribute('aria-label')).includes('סופגנייה'), 'broken piece image: text label keeps the game playable');
     await play(p, [3, 1, 4, 2], 20); await p.waitForTimeout(500);
