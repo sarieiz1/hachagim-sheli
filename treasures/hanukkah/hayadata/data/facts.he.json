@@ -1,0 +1,2188 @@
+{
+  "schemaVersion": 1,
+  "holidayId": "hanukkah",
+  "title": "הידעת?",
+  "subtitle": "מגלים את חנוכה מחדש",
+  "halachaNotice": "כל אחד ינהג על פי רבותיו. המידע במדור נועד ללימוד ואינו תחליף לשאלה הלכתית.",
+  "categories": [
+    {
+      "id": "sages",
+      "label": "אוצרות חז״ל",
+      "icon": "assets/sages.svg"
+    },
+    {
+      "id": "temple",
+      "label": "בית המקדש ושמן הזית",
+      "icon": "assets/temple.svg"
+    },
+    {
+      "id": "calendar",
+      "label": "סודות לוח השנה",
+      "icon": "assets/calendar.svg"
+    },
+    {
+      "id": "halacha",
+      "label": "הלכות מפתיעות",
+      "icon": "assets/halacha.svg"
+    },
+    {
+      "id": "prayer",
+      "label": "תפילות ופיוטים",
+      "icon": "assets/prayer.svg"
+    },
+    {
+      "id": "custom",
+      "label": "מנהגים ומסורות",
+      "icon": "assets/custom.svg"
+    },
+    {
+      "id": "history",
+      "label": "תגליות והיסטוריה",
+      "icon": "assets/history.svg"
+    }
+  ],
+  "items": [
+    {
+      "id": "hanukkah-01",
+      "number": 1,
+      "categoryId": "sages",
+      "question": "מה הקשר בין גמל לחנוכה?",
+      "shortAnswer": "המשנה דנה במקרה שבו מטען הפשתן של גמל התלקח מנר של חנווני, ובמחלוקת מיוחדת כאשר החנווני הניח נר חנוכה מחוץ לחנות.",
+      "shortAnswerSourceIds": [
+        "bk",
+        "dam"
+      ],
+      "details": [
+        {
+          "text": "גמל שנשא פשתן עבר ליד חנות. מטען הפשתן נכנס לחנות, התלקח מהנר והצית את הבניין. לפי המשנה, בעל הגמל חייב לשלם על הנזק. אם החנווני הניח את הנר בחוץ, החנווני חייב, אך רבי יהודה פוטר אותו אם היה זה נר חנוכה.",
+          "sourceIds": [
+            "bk"
+          ]
+        },
+        {
+          "text": "הרמב״ם פוסק שהחנווני חייב גם בנר חנוכה, כי היה עליו להיזהר שלא יזיק.",
+          "sourceIds": [
+            "dam"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "bk",
+          "label": "משנה בבא קמא ו, ו",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "dam",
+          "label": "רמב״ם, נזקי ממון יד, יג",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-01.webp",
+        "brief": "גמל עמוס חבילות ברחוב אבן, בלי נר",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "גמל נושא צרורות בד; איור סמלי בלבד",
+        "alt": "גמל נושא צרורות בד"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-14"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-02",
+      "number": 2,
+      "categoryId": "sages",
+      "question": "מה עשו שני הזקנים בעיר צידון?",
+      "shortAnswer": "אחד נהג כבית שמאי: התחיל בשמונה נרות והפחית נר בכל יום. השני נהג כבית הלל: התחיל בנר אחד והוסיף נר בכל יום.",
+      "shortAnswerSourceIds": [
+        "s21",
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "הגמרא מספרת, מפי רבה בר בר חנה בשם רבי יוחנן, על שני זקנים בצידון. הראשון הסביר את מנהגו לפי פרי החג – הפרים שהוקרבו בחג הסוכות, שמספרם הלך ופחת מיום ליום. השני הסביר את מנהגו לפי הכלל שמעלים בקודש ואין מורידים. להלכה מוסיפים נר בכל לילה כדעת בית הלל.",
+          "sourceIds": [
+            "s21",
+            "sa671",
+            "num29"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s21",
+          "label": "שבת כא ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "num29",
+          "label": "במדבר כט, יג–לד",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 4
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-02.webp",
+        "brief": "שני בתים בעיר עתיקה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-17"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-03",
+      "number": 3,
+      "categoryId": "temple",
+      "question": "מה הקשר בין ביכורים לחנוכה?",
+      "shortAnswer": "חנוכה היה נקודת הסיום של תקופת הבאת הביכורים המתוארת במשנה.",
+      "shortAnswerSourceIds": [
+        "bik",
+        "bik3"
+      ],
+      "details": [
+        {
+          "text": "ביכורים מובאים משבעת המינים. מחג השבועות ועד סוכות מביאים ביכורים וקוראים את פסוקי מקרא הביכורים. מסוכות ועד חנוכה מביאים, ולדעת התנא הראשון במשנה אין קוראים. רבי יהודה בן בתירא חולק וסובר שקוראים.",
+          "sourceIds": [
+            "bik",
+            "bik3"
+          ]
+        },
+        {
+          "text": "רבי עובדיה מברטנורא מסביר שזמן השמחה באיסוף התבואה והפירות מסתיים בסוכות, ולכן לאחר מכן אין קוראים, אך אפשר להמשיך להביא ביכורים כל עוד הפירות מצויים בארץ – עד חנוכה. מחנוכה ואילך אין מביאים אותם כלל.",
+          "sourceIds": [
+            "bik"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "bik",
+          "label": "משנה ביכורים א, ו ופירוש רבי עובדיה מברטנורא",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "bik3",
+          "label": "משנה ביכורים א, ג",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-03.webp",
+        "brief": "סל פירות ארץ ישראל",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-07"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-04",
+      "number": 4,
+      "categoryId": "sages",
+      "question": "מדוע הלך רבי יהושע להסתפר בחנוכה?",
+      "shortAnswer": "כדי לבטא התנגדות לתענית שנגזרה בעיר לוד בחנוכה.",
+      "shortAnswerSourceIds": [
+        "rh",
+        "ta"
+      ],
+      "details": [
+        {
+          "text": "כאשר גזרו תענית בחנוכה בלוד, רבי אליעזר הלך להתרחץ ורבי יהושע הסתפר. הם הורו למתענים לצום ביום אחר על כך שהתענו בחנוכה. המשנה קובעת שאין גוזרים תענית על הציבור בחנוכה; יש שם דיון נפרד אם התחילו קודם לכן.",
+          "sourceIds": [
+            "rh",
+            "ta"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "rh",
+          "label": "ראש השנה יח ע״ב",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "ta",
+          "label": "משנה תענית ב, י",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-04.webp",
+        "brief": "מסרק ומספריים עתיקים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-01",
+        "hanukkah-02"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-05",
+      "number": 5,
+      "categoryId": "temple",
+      "question": "מה גנזו החשמונאים באחת מלשכות המקדש?",
+      "shortAnswer": "את אבני המזבח שחוללו בידי מלכי יוון.",
+      "shortAnswerSourceIds": [
+        "mid"
+      ],
+      "details": [
+        {
+          "text": "המשנה מתארת ארבע לשכות בבית המוקד. בלשכה הצפון־מזרחית גנזו בני חשמונאי את אבני המזבח שחיללו מלכי יוון.",
+          "sourceIds": [
+            "mid"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "mid",
+          "label": "משנה מידות א, ו",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-05.webp",
+        "brief": "דלת אבן סגורה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-06"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-06",
+      "number": 6,
+      "categoryId": "temple",
+      "question": "האם מנורת החשמונאים הייתה עשויה מזהב מיד בתחילה?",
+      "shortAnswer": "לדעת חכמים, בתחילה השתמשו בשפודי ברזל מצופים בבדיל, אחר כך בכסף ולבסוף בזהב.",
+      "shortAnswerSourceIds": [
+        "men28"
+      ],
+      "details": [
+        {
+          "text": "בדיון על החומרים הכשרים למנורה מביא רבי יוסי ברבי יהודה ראיה ממנורת החשמונאים למנורה של עץ. חכמים משיבים שהמנורה הייתה עשויה משפודי ברזל שחופו בבדיל; כשנתעשרו עשאוה כסף ואחר כך זהב.",
+          "sourceIds": [
+            "men28"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "men28",
+          "label": "מנחות כח ע״ב",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-06.webp",
+        "brief": "סדנת צורף עתיקה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-05",
+        "hanukkah-36",
+        "hanukkah-50"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-07",
+      "number": 7,
+      "categoryId": "calendar",
+      "question": "מדוע יצאו שליחים מיוחדים בחודש כסלו?",
+      "shortAnswer": "כדי להודיע לקהילות על קביעת החודש, שממנה יודעים מתי חל חנוכה.",
+      "shortAnswerSourceIds": [
+        "rhm"
+      ],
+      "details": [
+        {
+          "text": "כאשר קבעו את החודש על פי ראיית הירח, יצאו שליחים בחודשים מסוימים. המשנה מונה ניסן, אב, אלול, תשרי, כסלו ואדר ומציינת שכסלו נכלל מפני חנוכה. בזמן שבית המקדש היה קיים יצאו שליחים גם באייר מפני פסח שני.",
+          "sourceIds": [
+            "rhm"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "rhm",
+          "label": "משנה ראש השנה א, ג ופירוש הרמב״ם",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-07.webp",
+        "brief": "שליח בדרך לאור הירח",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-03",
+        "hanukkah-28"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-08",
+      "number": 8,
+      "categoryId": "halacha",
+      "question": "מתי חנוכייה אחת בפתח הבית אינה מספיקה?",
+      "shortAnswer": "הגמרא דנה בחצר שיש לה פתחים בשני צדדים שונים, שבהם נדרשה הדלקה בשניהם.",
+      "shortAnswerSourceIds": [
+        "s23",
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "רב הונא קובע שיש להדליק בשני פתחים כאשר הם פונים לכיוונים שונים, כדי שלא יחשדו בני העיר שלא הדליקו. בשני פתחים באותו צד אין אותו חשש. הרמ״א מביא שינוי בדין במקום שנהגו להדליק בפנים.",
+          "sourceIds": [
+            "s23",
+            "sa671"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23",
+          "label": "שבת כג ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא, ח",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-08.webp",
+        "brief": "בית מוקף חומה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-42"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-09",
+      "number": 9,
+      "categoryId": "halacha",
+      "question": "מה הקשר בין מטבע לנרות חנוכה?",
+      "shortAnswer": "רבי זירא נהג להשתתף בפרוטות בהדלקת נרות חנוכה של מארחו.",
+      "shortAnswerSourceIds": [
+        "s23"
+      ],
+      "details": [
+        {
+          "text": "רבי זירא סיפר שבהיותו תלמיד המתארח אצל אחרים השתתף בפרוטות עם בעל האכסניה. לאחר שנישא סמך על ההדלקה בביתו. זהו אחד ממקורות דיני האכסנאי; היישום תלוי בנסיבות ובמנהג.",
+          "sourceIds": [
+            "s23"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23",
+          "label": "שבת כג ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-09.webp",
+        "brief": "שקיק קטן ומטבעות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-27"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-10",
+      "number": 10,
+      "categoryId": "halacha",
+      "question": "איזה שמן העדיף רבה לפני ששמע על מעלת שמן הזית?",
+      "shortAnswer": "שמן שומשום, מפני שאורו נמשך זמן רב.",
+      "shortAnswerSourceIds": [
+        "s23"
+      ],
+      "details": [
+        {
+          "text": "אביי מספר שרבה העדיף שמן שומשום משום שהוא מאריך את אורו. לאחר ששמע ששמן זית מן המובחר, העדיף אותו מפני שאורו צלול יותר.",
+          "sourceIds": [
+            "s23"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23",
+          "label": "שבת כג ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-10.webp",
+        "brief": "כדי שמן בלי תוויות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "כדי חרס ללא זיהוי השמן; איור סמלי בלבד",
+        "alt": "כדי חרס ללא זיהוי השמן"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-22"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-11",
+      "number": 11,
+      "categoryId": "halacha",
+      "question": "מדוע אסור לספור כסף לאור נרות חנוכה?",
+      "shortAnswer": "משום שאין לנהוג במצווה בדרך של ביזיון, אפילו בשימוש קטן כמו ספירת מעות.",
+      "shortAnswerSourceIds": [
+        "s22",
+        "sa673"
+      ],
+      "details": [
+        {
+          "text": "שמואל שאל על האיסור להרצות מעות מול נר חנוכה. רב יוסף הסביר באמצעות מצוות כיסוי הדם שאין לבזות מצוות. ההלכה אוסרת להשתמש באור נרות המצווה.",
+          "sourceIds": [
+            "s22",
+            "sa673"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s22",
+          "label": "שבת כב ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa673",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעג, א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-11.webp",
+        "brief": "שקיק מטבעות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-41"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-12",
+      "number": 12,
+      "categoryId": "halacha",
+      "question": "מה קודם לקנייה כשאין מספיק כסף – נר שבת או נר חנוכה?",
+      "shortAnswer": "נר שבת קודם משום שלום הבית.",
+      "shortAnswerSourceIds": [
+        "s23b",
+        "sa678"
+      ],
+      "details": [
+        {
+          "text": "רבא קובע שנר הבית קודם לנר חנוכה משום שלום הבית. בין נר חנוכה ליין לקידוש, נר חנוכה קודם משום פרסום הנס. מדובר בקדימות הקנייה בשעת מחסור ולא בסדר ההדלקה.",
+          "sourceIds": [
+            "s23b",
+            "sa678"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23b",
+          "label": "שבת כג ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa678",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעח, א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-12.webp",
+        "brief": "פמוט וגביע",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-13"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-13",
+      "number": 13,
+      "categoryId": "halacha",
+      "question": "מדוע הרמב״ם מזכיר מכירת בגד בהלכות חנוכה?",
+      "shortAnswer": "כדי להדגיש את חביבות המצווה ואת החובה להשתדל להשיג נרות גם בשעת מחסור.",
+      "shortAnswerSourceIds": [
+        "ram4"
+      ],
+      "details": [
+        {
+          "text": "הרמב״ם מתאר את מצוות נר חנוכה כחביבה עד מאוד, לפרסום הנס ולהודיה לה׳. גם אדם המתפרנס מהצדקה נדרש לשאול או למכור את כסותו כדי להשיג שמן ונרות. זו לשון ההלכה, לא הנחיה מעשית לילדים.",
+          "sourceIds": [
+            "ram4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ram4",
+          "label": "רמב״ם, מגילה וחנוכה ד, יב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-13.webp",
+        "brief": "בגד מקופל ומטבעות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-12"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-14",
+      "number": 14,
+      "categoryId": "halacha",
+      "question": "מה עשו כאשר היה מסוכן להדליק בחוץ?",
+      "shortAnswer": "בשעת סכנה התירו חז״ל להניח את נר החנוכה על השולחן בתוך הבית.",
+      "shortAnswerSourceIds": [
+        "s21",
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "הברייתא מורה להדליק בפתח הבית מבחוץ, ולמי שגר בעלייה בחלון הסמוך לרשות הרבים. בשעת סכנה מניחים על השולחן. דין זה מובא בשולחן ערוך.",
+          "sourceIds": [
+            "s21",
+            "sa671"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s21",
+          "label": "שבת כא ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-14.webp",
+        "brief": "חלון בלילה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "בית עם תריסים סגורים; איור סמלי בלבד",
+        "alt": "בית עם תריסים סגורים"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-01",
+        "hanukkah-47"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-15",
+      "number": 15,
+      "categoryId": "sages",
+      "question": "מה קרה בכ״ה בכסלו לפי מדרש, עוד לפני החשמונאים?",
+      "shortAnswer": "לפי פסיקתא רבתי, מלאכת המשכן הסתיימה בתאריך זה.",
+      "shortAnswerSourceIds": [
+        "pes"
+      ],
+      "details": [
+        {
+          "text": "המדרש מספר שמלאכת המשכן נגמרה בכ״ה בכסלו, אך הקמתו נדחתה לא׳ בניסן, החודש שבו נולד יצחק לפי המדרש. עוד נאמר שכסלו זכה לפיצוי בחנוכת החשמונאים. זהו תיאור מדרשי.",
+          "sourceIds": [
+            "pes"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "pes",
+          "label": "פסיקתא רבתי ו, ה",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-15.webp",
+        "brief": "יריעות וקרשים במדבר",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "קרשים ובדים במדבר; איור סמלי בלבד",
+        "alt": "קרשים ובדים במדבר"
+      },
+      "sourceType": "midrash",
+      "relatedIds": [
+        "hanukkah-16"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-16",
+      "number": 16,
+      "categoryId": "prayer",
+      "question": "מדוע קוראים בחנוכה דווקא בפרשת נשא?",
+      "shortAnswer": "הקריאה עוסקת בקרבנות הנשיאים ובחנוכת המזבח במשכן.",
+      "shortAnswerSourceIds": [
+        "meg",
+        "tur",
+        "sa684"
+      ],
+      "details": [
+        {
+          "text": "המשנה קובעת לקרוא בחנוכה בפרשת הנשיאים. הטור מביא את דברי הפסיקתא שלפיהם מלאכת המשכן הושלמה בכ״ה בכסלו. ביום השמיני משלימים את סדר הנשיאים וקוראים גם את הפרשה הראשונה של בהעלותך, כפי שקובע השולחן ערוך.",
+          "sourceIds": [
+            "meg",
+            "tur",
+            "sa684"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "meg",
+          "label": "משנה מגילה ג, ו",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "tur",
+          "label": "טור אורח חיים תרפד",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "sa684",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרפד, א",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-16.webp",
+        "brief": "ספר תורה סגור",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "ספר תורה מכוסה; איור סמלי בלבד",
+        "alt": "ספר תורה מכוסה"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-15",
+        "hanukkah-18"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-17",
+      "number": 17,
+      "categoryId": "prayer",
+      "question": "מדוע בחנוכה גומרים את ההלל בכל יום, בניגוד לימי הפסח האחרונים?",
+      "shortAnswer": "הגמרא משיבה: משום הנס.",
+      "shortAnswerSourceIds": [
+        "ar"
+      ],
+      "details": [
+        {
+          "text": "הגמרא מסבירה שבסוכות הקרבנות שונים בכל יום ולכן גומרים הלל בכל יום; בפסח אין שינוי כזה בקרבנות המוסף. בחנוכה גומרים את ההלל משום הנס.",
+          "sourceIds": [
+            "ar"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ar",
+          "label": "ערכין י ע״ב",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-17.webp",
+        "brief": "סידור וסמלי חגים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "ספר סגור וגביע; איור סמלי בלבד",
+        "alt": "ספר סגור וגביע"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-02",
+        "hanukkah-21"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-18",
+      "number": 18,
+      "categoryId": "prayer",
+      "question": "מה עושים כשיש שתי שבתות בחנוכה?",
+      "shortAnswer": "קוראים שתי הפטרות שונות, אחת בכל שבת.",
+      "shortAnswerSourceIds": [
+        "meg31"
+      ],
+      "details": [
+        {
+          "text": "בשבת הראשונה מפטירים במנורה שבחזון זכריה. אם יש שבת שנייה, מפטירים במנורות של שלמה המלך המתוארות בספר מלכים.",
+          "sourceIds": [
+            "meg31"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "meg31",
+          "label": "מגילה לא ע״א",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-18.webp",
+        "brief": "שני ספרי נביאים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "שני ספרים סגורים; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "שני ספרים סגורים"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-16"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-19",
+      "number": 19,
+      "categoryId": "custom",
+      "question": "מה הקשר בין גבינה לחנוכה?",
+      "shortAnswer": "הרמ״א מביא מנהג לאכול גבינה לזכר הנס שנעשה באמצעות יהודית.",
+      "shortAnswerSourceIds": [
+        "sa670b"
+      ],
+      "details": [
+        {
+          "text": "הרמ״א מזכיר את המסורת על יהודית שהאכילה את האויב חלב, כמקור למנהג אכילת גבינה. אין להסיק מהמנהג תאריך או זהות היסטורית ודאית של הדמויות.",
+          "sourceIds": [
+            "sa670b"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa670b",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרע, ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-19.webp",
+        "brief": "כד וכלי אוכל מכוסים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-49",
+        "hanukkah-24"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-20",
+      "number": 20,
+      "categoryId": "history",
+      "question": "איזה ציור הופיע על מטבע של אחרון מלכי החשמונאים?",
+      "shortAnswer": "מנורת שבעת הקנים ושולחן לחם הפנים.",
+      "shortAnswerSourceIds": [
+        "coin"
+      ],
+      "details": [
+        {
+          "text": "מתתיהו אנטיגונוס, אחרון שליטי בית חשמונאי, טבע מטבע ברונזה שעל צדו האחד מנורת שבעת הקנים ועל האחר שולחן לחם הפנים. לפי בנק ישראל, המטבע שימש השראה לעיצוב מטבע 10 האגורות המוכר לנו.",
+          "sourceIds": [
+            "coin"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "coin",
+          "label": "בנק ישראל, תערוכה נומיסמטית, חלק ג",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-20.webp",
+        "brief": "מטבע סכמטי ללא תבליט מזהה",
+        "kind": "symbolic-ai-illustration",
+        "archiveNote": "אין לשחזר או להציג צילום היסטורי כאילו הוא אמיתי. קישור למקור בלבד עד בירור זכויות.",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "שקיק עור ומטבעות כלליים; לא המטבע המקורי; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "שקיק עור ומטבעות כלליים; לא המטבע המקורי"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-46"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-21",
+      "number": 21,
+      "categoryId": "history",
+      "question": "האם בחגיגות חנוכת המקדש נשאו ענפי תמרים?",
+      "shortAnswer": "בספר מקבים ב מתוארת חגיגה של שמונה ימים בדומה לסוכות, עם ענפים וכפות תמרים.",
+      "shortAnswerSourceIds": [
+        "mac"
+      ],
+      "details": [
+        {
+          "text": "לפי מקבים ב, החוגגים זכרו את סוכות שעבר עליהם בהרים ובמערות. הם נשאו ענפים וכפות תמרים והודו לה׳ על טיהור המקדש. זהו תיאור מתוך ספר חיצוני קדום, ולא מקור מספרות חז״ל או מהתנ״ך.",
+          "sourceIds": [
+            "mac"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "mac",
+          "label": "מקבים ב, י, ו–ח (ספר חיצוני; תרגום אנגלי)",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-21.webp",
+        "brief": "ענפים כרוכים ללא זיהוי ברור",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "ענפים בחצר אבן; לא שחזור המקדש; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "ענפים בחצר אבן; לא שחזור המקדש"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-17"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-22",
+      "number": 22,
+      "categoryId": "temple",
+      "question": "האם כל שמן זית התאים למנורת המקדש?",
+      "shortAnswer": "למנורה השתמשו בשמן הראשון מכל אחת משלוש קבוצות הזיתים המתוארות במשנה.",
+      "shortAnswerSourceIds": [
+        "oil",
+        "ex"
+      ],
+      "details": [
+        {
+          "text": "התורה דורשת שמן זית זך כתית למאור. המשנה מפרטת שלוש קבוצות זיתים ושלוש דרגות שמן בכל אחת: הראשון למנורה, והשאר למנחות.",
+          "sourceIds": [
+            "oil",
+            "ex"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "oil",
+          "label": "משנה מנחות ח, ד–ה",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "ex",
+          "label": "שמות כז, כ–כא",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-22.webp",
+        "brief": "בית בד וכלי שמן",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-10",
+        "hanukkah-38"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-23",
+      "number": 23,
+      "categoryId": "custom",
+      "question": "מה עשו נערים עניים בחנוכה לפני מאות שנים?",
+      "shortAnswer": "המגן אברהם מתעד מנהג של נערים עניים שהיו מחזרים על הפתחים בחנוכה.",
+      "shortAnswerSourceIds": [
+        "ma"
+      ],
+      "details": [
+        {
+          "text": "זהו תיעוד של מנהג נתינה בחנוכה. אין בדברי המגן אברהם הוכחה שזהו המקור לדמי החנוכה בצורתם המקובלת היום.",
+          "sourceIds": [
+            "ma"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ma",
+          "label": "מגן אברהם, אורח חיים תרע, פתיחה",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-23.webp",
+        "brief": "דלתות בעיירה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-31"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-24",
+      "number": 24,
+      "categoryId": "custom",
+      "question": "מדוע נשים נוהגות להפסיק מלאכה בזמן שנרות חנוכה דולקים?",
+      "shortAnswer": "אחד הטעמים למנהג, המובא במגן אברהם, הוא שחלק מנס חנוכה נעשה באמצעות נשים.",
+      "shortAnswerSourceIds": [
+        "ash"
+      ],
+      "details": [
+        {
+          "text": "בחנוכה מותר לעשות מלאכה, אך השולחן ערוך מביא את מנהג הנשים שלא לעשות מלאכה בזמן שהנרות דולקים. המגן אברהם מסביר את הקשר למעורבותן של נשים בנס. פרטי המנהג תלויים במנהג הקהילה ובהלכה.",
+          "sourceIds": [
+            "sa670a",
+            "ash"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa670a",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרע, א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "ash",
+          "label": "מגן אברהם, אורח חיים תרע, ס״ק א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 4
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-24.webp",
+        "brief": "סל תפירה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-19"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-25",
+      "number": 25,
+      "categoryId": "prayer",
+      "question": "האם אפשר לומר על הנסים בסוף ברכת המזון?",
+      "shortAnswer": "הרמ״א מביא נוסח בקשה במסגרת הרחמן למי ששכח על הנסים במקומו.",
+      "shortAnswerSourceIds": [
+        "sa682"
+      ],
+      "details": [
+        {
+          "text": "על הנסים נאמר בברכת מודים בתפילת העמידה ובברכת הארץ בברכת המזון. אם שכחו, אין חוזרים על התפילה או על ברכת המזון; אם נזכרו באותה ברכה לפני הזכרת שם ה׳ בחתימתה, חוזרים למקום התוספת. הרמ״א מביא אפשרות להזכיר את הנס בבקשת הרחמן שבברכת המזון.",
+          "sourceIds": [
+            "sa682"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa682",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרפב, א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-25.webp",
+        "brief": "ברכון סגור",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-44"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-26",
+      "number": 26,
+      "categoryId": "prayer",
+      "question": "איזה שם מסתתר בפיוט מעוז צור?",
+      "shortAnswer": "האותיות הראשונות של חמשת הבתים הראשונים יוצרות את השם מרדכי.",
+      "shortAnswerSourceIds": [
+        "piyut"
+      ],
+      "details": [
+        {
+          "text": "אם קוראים את האות הראשונה של כל אחד מחמשת הבתים הראשונים – מעוז, רעות, דביר, כרות, יוונים – מקבלים את השם מרדכי. שילוב שם המחבר באותיות הראשונות נקרא אקרוסטיכון. זהותו המדויקת של מרדכי אינה ידועה בוודאות.",
+          "sourceIds": [
+            "piyut"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "piyut",
+          "label": "הספרייה הלאומית, מעוז צור",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 4
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-26.webp",
+        "brief": "כתב יד בלי אותיות קריאות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-45"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-27",
+      "number": 27,
+      "categoryId": "halacha",
+      "question": "האם אפשר לברך על נרות חנוכה בלי להדליק אותם?",
+      "shortAnswer": "חז״ל תיקנו ברכת הרואה, בתנאים מסוימים.",
+      "shortAnswerSourceIds": [
+        "s23",
+        "sa676"
+      ],
+      "details": [
+        {
+          "text": "לפי השולחן ערוך, מי שלא הדליק, אינו עתיד להדליק באותו לילה וגם אין מדליקים עליו בביתו, מברך כשרואה נר חנוכה. בלילה הראשון מברך שעשה נסים ושהחיינו, ובשאר הלילות שעשה נסים בלבד. אין לברך על כל חנוכייה שרואים ברחוב; למעשה יש לנהוג על פי רבותיו.",
+          "sourceIds": [
+            "s23",
+            "sa676"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23",
+          "label": "שבת כג ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa676",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעו, ג",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-27.webp",
+        "brief": "עובר אורח ליד חלון",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "עובר אורח ברחוב בשעת לילה; איור סמלי בלבד",
+        "alt": "עובר אורח ברחוב בשעת לילה"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-09"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-28",
+      "number": 28,
+      "categoryId": "calendar",
+      "question": "מדוע חנוכה מסתיים בתאריך שונה בשנים שונות?",
+      "shortAnswer": "כסלו יכול להיות בן 29 או 30 יום, ולכן היום השמיני חל בב׳ או בג׳ בטבת.",
+      "shortAnswerSourceIds": [
+        "cal",
+        "s21"
+      ],
+      "details": [
+        {
+          "text": "אם כסלו מלא, שישה מימי החג בכסלו ושניים בטבת. אם כסלו חסר, חמישה בכסלו ושלושה בטבת. זהו חישוב של שמונה ימים החל בכ״ה בכסלו לפי מבנה הלוח.",
+          "sourceIds": [
+            "cal",
+            "s21"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "cal",
+          "label": "רמב״ם, קידוש החודש ח, ב, ו",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "s21",
+          "label": "שבת כא ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-28.webp",
+        "brief": "דפי לוח שנה בלי תאריכים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "ירח ושמים מעל יישוב; איור סמלי בלבד",
+        "alt": "ירח ושמים מעל יישוב"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-07",
+        "hanukkah-29"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-29",
+      "number": 29,
+      "categoryId": "calendar",
+      "question": "מתי מוציאים שלושה ספרי תורה בחנוכה?",
+      "shortAnswer": "כאשר ראש חודש טבת חל בשבת.",
+      "shortAnswerSourceIds": [
+        "sa684"
+      ],
+      "details": [
+        {
+          "text": "קוראים בספר הראשון את פרשת השבוע, בשני את קריאת ראש חודש ובשלישי את קריאת חנוכה. בראש חודש טבת שחל ביום חול קוראים בשני ספרים, ראש חודש וחנוכה.",
+          "sourceIds": [
+            "sa684"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa684",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרפד, ג",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-29.webp",
+        "brief": "ארון קודש סגור",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "ארון קודש ופרוכת סגורה; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "ארון קודש ופרוכת סגורה"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-28"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-30",
+      "number": 30,
+      "categoryId": "halacha",
+      "question": "מה עושים בשמן שנשאר אחרי חנוכה?",
+      "shortAnswer": "שמן שנותר מן הכמות שהוקצתה לשיעור המצווה עשוי להיות טעון שרפה לפי ההלכה.",
+      "shortAnswerSourceIds": [
+        "sa677"
+      ],
+      "details": [
+        {
+          "text": "השולחן ערוך מורה לשרוף בנפרד את השמן שנותר ביום השמיני מן הדרוש לשיעור ההדלקה, משום שהוקצה למצווה. אין להסיק שכל שארית שמן בבקבוק או בחנוכייה אסורה. כל טיפול בשמן ובאש הוא באחריות מבוגרים בלבד.",
+          "sourceIds": [
+            "sa677",
+            "mb677"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa677",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעז, ד",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "mb677",
+          "label": "משנה ברורה, תרעז, ס״ק יח–יט",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-30.webp",
+        "brief": "כוסיות שמן קרות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-40"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-31",
+      "number": 31,
+      "categoryId": "history",
+      "question": "איך איחלו חנוכה שמח לפני מאות שנים?",
+      "shortAnswer": "בגניזת קהיר נמצאו מכתבים הכוללים ברכות לחג ואפילו תכנון ביקור משפחתי בחנוכה.",
+      "shortAnswerSourceIds": [
+        "gen"
+      ],
+      "details": [
+        {
+          "text": "בגניזת קהיר השתמרו מכתבים בערבית־יהודית, כלומר ערבית הכתובה באותיות עבריות. לפי הספרייה הלאומית, במכתב מאמצע המאה ה־11 איחל הכותב לנמענו שימי החג יביאו עימם ברכה וסימן טוב. במכתב אחר כתב יוסף לקרוב משפחתו שבכוונתו להגיע אליו לכבוד חנוכה.",
+          "sourceIds": [
+            "gen"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "gen",
+          "label": "הספרייה הלאומית, ברכות ואיחולים מגניזת קהיר",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-31.webp",
+        "brief": "מכתב מקופל וקולמוס",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "מכתבים מקופלים; איור סמלי בלבד",
+        "alt": "מכתבים מקופלים"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-23"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-32",
+      "number": 32,
+      "categoryId": "custom",
+      "question": "האם תמיד הופיעה האות פ׳ על הסביבון בארץ ישראל?",
+      "shortAnswer": "לא. בארץ הותאמו אותיות הסביבון לנס גדול היה פה במקום נס גדול היה שם.",
+      "shortAnswerSourceIds": [
+        "dre"
+      ],
+      "details": [
+        {
+          "text": "לפי סקירת הספרייה הלאומית, בארץ ישראל הוחלפה האות ש׳ באות פ׳ כדי להתאים את ראשי התיבות למילים נס גדול היה פה. בחוץ לארץ מקובל נגה״ש.",
+          "sourceIds": [
+            "dre"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "dre",
+          "label": "הספרייה הלאומית, ההיסטוריה של הסביבון",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-32.webp",
+        "brief": "סביבון ללא אותיות גלויות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-33"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-33",
+      "number": 33,
+      "categoryId": "custom",
+      "question": "האם ידוע בוודאות שהחשמונאים שיחקו בסביבון?",
+      "shortAnswer": "קיימת מסורת על לימוד תורה בסתר ומשחק בסביבון, אך אין תיעוד בן התקופה המאשר אותה.",
+      "shortAnswerSourceIds": [
+        "dre"
+      ],
+      "details": [
+        {
+          "text": "המסורת קושרת את המשחק להסתרת לימוד התורה מפני היוונים. הספרייה הלאומית מתארת גם את הקשר למשחקי סביבון אירופיים ואת ההסברים היהודיים המאוחרים. יש להבחין בין המסורת לבין הראיות ההיסטוריות.",
+          "sourceIds": [
+            "dre"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "dre",
+          "label": "הספרייה הלאומית, ההיסטוריה של הסביבון",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-33.webp",
+        "brief": "ספר סגור וסביבון",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-32"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-34",
+      "number": 34,
+      "categoryId": "history",
+      "question": "האם הכינוי חג האורים הוא כינוי חדש?",
+      "shortAnswer": "כבר יוסף בן מתתיהו כינה את החג בשם אורים לפני כאלפיים שנה.",
+      "shortAnswerSourceIds": [
+        "jose"
+      ],
+      "details": [
+        {
+          "text": "בקדמוניות היהודים מתאר יוסף בן מתתיהו את חידוש עבודת המקדש. הוא מספר שבזמנו קראו לחג אורים, ומשער שהשם קשור לחירות לעבוד את ה׳ שהתגלתה מעבר לציפיות. זו השערתו של המחבר הקדום.",
+          "sourceIds": [
+            "jose"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "jose",
+          "label": "יוסף בן מתתיהו, קדמוניות היהודים יב, 325 (תרגום אנגלי)",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-34.webp",
+        "brief": "מגילה ונר חרס",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "נר שמן סמלי, לא דיוקן; איור סמלי בלבד",
+        "alt": "נר שמן סמלי, לא דיוקן"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-45"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-35",
+      "number": 35,
+      "categoryId": "history",
+      "question": "היכן אפשר להכיר חנוכיות מקהילות צפון אפריקה?",
+      "shortAnswer": "במוזיאון ישראל שמור אוסף של מנורות חנוכה מקהילות צפון אפריקה.",
+      "shortAnswerSourceIds": [
+        "museum"
+      ],
+      "details": [
+        {
+          "text": "זיידה שולמן, שחי רוב חייו הבוגרים במרוקו, אסף חפצים מקהילות יהודיות בצפון אפריקה. האוסף נתרם למוזיאון ישראל בשנות השישים של המאה העשרים, ובו מנורות חנוכה במגוון סגנונות.",
+          "sourceIds": [
+            "museum"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "museum",
+          "label": "מוזיאון ישראל, North African Lights",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-35.webp",
+        "brief": "כלי תצוגה מוזיאליים ללא חיקוי פריט",
+        "kind": "symbolic-ai-illustration",
+        "archiveNote": "אין לשחזר או להציג צילום היסטורי כאילו הוא אמיתי. קישור למקור בלבד עד בירור זכויות.",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "כלי ריקוע ועבודות מתכת; לא פריטי האוסף; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "כלי ריקוע ועבודות מתכת; לא פריטי האוסף"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-43"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-36",
+      "number": 36,
+      "categoryId": "temple",
+      "question": "האם נס פך השמן היה הנס היחיד הקשור לשמן המנורה?",
+      "shortAnswer": "חז״ל מתארים נס נוסף: הנר המערבי קיבל שמן כמו שאר הנרות ודלק זמן רב יותר.",
+      "shortAnswerSourceIds": [
+        "men86"
+      ],
+      "details": [
+        {
+          "text": "רבא מסביר שהמנורה שימשה עדות לכך שהשכינה שורה בישראל. לנר המערבי נתנו כמות שמן כמו לשאר הנרות. רש״י מסביר שהוא נשאר דולק עד הערב, לאחר ששאר הנרות כבו בבוקר, וממנו הדליקו אותם. אחר כך טיפלו בפתילתו ובשמן שלו והדליקו אותו. קיימים פירושים נוספים לפרטי סדר העבודה.",
+          "sourceIds": [
+            "men86"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "men86",
+          "label": "מנחות פו ע״ב ורש״י",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-36.webp",
+        "brief": "כד שמן בהיכל סמלי",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "כד שמן; איור סמלי בלבד",
+        "alt": "כד שמן"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-06",
+        "hanukkah-39"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-37",
+      "number": 37,
+      "categoryId": "halacha",
+      "question": "האם כלי שמן אחד יכול להיחשב כשני נרות?",
+      "shortAnswer": "הגמרא אומרת שנר בעל שני פיות עולה לשני בני אדם.",
+      "shortAnswerSourceIds": [
+        "s23b",
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "רב הונא דן בכלי בעל שני פיות. הגמרא מוסיפה שקערה ובה פתילות ללא הפרדה מתאימה עלולה להיראות כמדורה ולא להיחשב לנרות. השולחן ערוך והרמ״א מפרטים את דיני ההפרדה.",
+          "sourceIds": [
+            "s23b",
+            "sa671"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s23b",
+          "label": "שבת כג ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא, ג–ד",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-37.webp",
+        "brief": "כלי חרס עתיק",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "נר חרס כבוי; איור סמלי, לא תיעוד היסטורי.",
+        "alt": "נר חרס כבוי"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-40"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-38",
+      "number": 38,
+      "categoryId": "temple",
+      "question": "איך ידעו הכהנים כמה שמן לשים במנורה?",
+      "shortAnswer": "נקבע שיעור של חצי לוג לכל נר כדי שיספיק מערב עד בוקר.",
+      "shortAnswerSourceIds": [
+        "men89",
+        "ex"
+      ],
+      "details": [
+        {
+          "text": "התורה מצווה להדליק את המנורה מערב עד בוקר. חכמים קבעו כמות של חצי לוג לכל נר (לוג הוא מידת נפח). הגמרא מביאה שתי דעות על הדרך שבה קבעו את הכמות: התחילו בכמות גדולה והפחיתו, או התחילו בכמות קטנה והוסיפו. רש״י מסביר שהשיעור הספיק גם בלילות הארוכים.",
+          "sourceIds": [
+            "men89",
+            "ex"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "men89",
+          "label": "מנחות פט ע״א ורש״י",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "ex",
+          "label": "שמות כז, כ–כא",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-38.webp",
+        "brief": "כלי מדידה ושמן",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-22",
+        "hanukkah-39"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-39",
+      "number": 39,
+      "categoryId": "temple",
+      "question": "האם נס הנר המערבי התקיים בכל תקופת בית המקדש השני?",
+      "shortAnswer": "לפי הגמרא, בימי שמעון הצדיק הוא התקיים בקביעות, ואחר כך לא תמיד.",
+      "shortAnswerSourceIds": [
+        "yoma"
+      ],
+      "details": [
+        {
+          "text": "במסכת יומא נאמר שבארבעים שנות כהונת שמעון הצדיק היה הנר המערבי דולק. לאחר מכן לעיתים דלק ולעיתים כבה. בארבעים השנים לפני החורבן נאמר שלא היה דולק בדרך זו.",
+          "sourceIds": [
+            "yoma",
+            "yomab"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "yoma",
+          "label": "יומא לט ע״א",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "yomab",
+          "label": "יומא לט ע״ב",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-39.webp",
+        "brief": "דלתות היכל סגורות",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "דלתות אבן סמליות; איור סמלי בלבד",
+        "alt": "דלתות אבן סמליות"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-36",
+        "hanukkah-38"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-40",
+      "number": 40,
+      "categoryId": "halacha",
+      "question": "מדוע השולחן ערוך קובע שיש לחדש את כלי החרס של נרות חנוכה?",
+      "shortAnswer": "כלי חרס שהשתמשו בו להדלקה נעשה ישן, ולכן השולחן ערוך מורה לקחת כלי חדש או לחדש את הקיים.",
+      "shortAnswerSourceIds": [
+        "sa673"
+      ],
+      "details": [
+        {
+          "text": "ההלכה מורה להשתמש בכלי חרס חדשים בכל לילה, או לחדש את הכלי הישן אם אין חדש. בכלי מתכת אין צורך בחידוש כזה, וכלי זכוכית או חרס מצופה דינם ככלי מתכת לפי השולחן ערוך.",
+          "sourceIds": [
+            "sa673"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa673",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעג, ג",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-40.webp",
+        "brief": "כלי חרס ומתכת",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-30",
+        "hanukkah-37"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-41",
+      "number": 41,
+      "categoryId": "halacha",
+      "question": "האם יש פתילות המותרות לנר חנוכה אך אסורות לנר שבת?",
+      "shortAnswer": "כן. חז״ל התירו בנר חנוכה גם שמנים ופתילות שאינם כשרים לנר שבת.",
+      "shortAnswerSourceIds": [
+        "s21",
+        "sa673"
+      ],
+      "details": [
+        {
+          "text": "הגמרא מביאה היתר להשתמש בשמנים ובפתילות אלו גם בנרות חנוכה של ערב שבת, משום שאסור להשתמש באור נר החנוכה ואם כבה לאחר הדלקה כשרה אין זקוקים לו מעיקר הדין. הרמ״א מסייג את ההיתר בערב שבת לכמות השמן הנדרשת לשיעור המצווה. המשנה ברורה מסביר שאין היתר זה חל על השמש, שמותר להשתמש באורו.",
+          "sourceIds": [
+            "s21",
+            "sa673",
+            "mb673"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s21",
+          "label": "שבת כא ע״ב",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa673",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעג, א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "mb673",
+          "label": "משנה ברורה, תרעג, ס״ק ג, ה–ו",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-41.webp",
+        "brief": "פתילות וכדים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "initial-visual-check",
+        "isHistoricalDocument": false
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-11"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-42",
+      "number": 42,
+      "categoryId": "halacha",
+      "question": "מתי מניחים את נר החנוכה דווקא מימין לפתח?",
+      "shortAnswer": "כאשר מדליקים בפתח שאין בו מזוזה, לפי השולחן ערוך.",
+      "shortAnswerSourceIds": [
+        "s22",
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "הגמרא מכריעה להניח את נר החנוכה משמאל כדי שהמזוזה תהיה מימין. השולחן ערוך מוסיף שבפתח שאין בו מזוזה מניחים מימין.",
+          "sourceIds": [
+            "s22",
+            "sa671"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s22",
+          "label": "שבת כב ע״א",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא, ז",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-42.webp",
+        "brief": "פתח אבן בלי פרטים מזהים",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "דלת עץ, ללא נר; איור סמלי בלבד",
+        "alt": "דלת עץ, ללא נר"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-08"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-43",
+      "number": 43,
+      "categoryId": "halacha",
+      "question": "מדוע מדליקים בבית הכנסת אם ממילא מדליקים בבית?",
+      "shortAnswer": "לשם פרסום הנס ברבים, ולא כתחליף לחובת ההדלקה בבית.",
+      "shortAnswerSourceIds": [
+        "sa671"
+      ],
+      "details": [
+        {
+          "text": "השולחן ערוך מביא מנהג להדליק ולברך בבית הכנסת בצד דרום, בדומה למנורת המקדש. הרמ״א מדגיש שאין יוצאים בכך ידי חובת ההדלקה בבית.",
+          "sourceIds": [
+            "sa671",
+            "men86"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sa671",
+          "label": "שולחן ערוך ורמ״א, אורח חיים תרעא, ז",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        },
+        {
+          "id": "men86",
+          "label": "מנחות פו ע״ב (מיקום מנורת המקדש בדרום)",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-43.webp",
+        "brief": "פנים בית כנסת",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "ספסלי בית כנסת; איור סמלי בלבד",
+        "alt": "ספסלי בית כנסת"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-35"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-44",
+      "number": 44,
+      "categoryId": "prayer",
+      "question": "היכן מופיע נוסח קדום של הנרות הללו?",
+      "shortAnswer": "כבר במסכת סופרים מובא נוסח של הנרות הללו.",
+      "shortAnswerSourceIds": [
+        "sof"
+      ],
+      "details": [
+        {
+          "text": "במסכת סופרים מובאות ברכות ההדלקה ואמירה המזכירה את הנסים, הישועות והכהנים, ואת האיסור להשתמש בנרות. נוסחי הקהילות כיום אינם בהכרח זהים בכל מילה לנוסח המובא שם.",
+          "sourceIds": [
+            "sof"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sof",
+          "label": "מסכת סופרים כ, ו (מספור מקובל; משתנה במהדורות)",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-44.webp",
+        "brief": "ספר תפילה סגור",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "ספר סגור; איור סמלי בלבד",
+        "alt": "ספר סגור"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-25"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-45",
+      "number": 45,
+      "categoryId": "prayer",
+      "question": "האם גם לחנוכה יש מגילה מיוחדת?",
+      "shortAnswer": "מגילת אנטיוכוס מספרת על הגזרות, הניצחון ונס השמן, ובקהילות מסוימות נהגו לקרוא בה.",
+      "shortAnswerSourceIds": [
+        "ant"
+      ],
+      "details": [
+        {
+          "text": "המגילה, המכונה גם מגילת בית חשמונאי, נכתבה בארמית ותורגמה לעברית ולשפות נוספות. לפי סקירת הספרייה הלאומית, היו מקומות שבהם קראו אותה בציבור בבית הכנסת בשבת חנוכה. אין זו קריאה מחויבת לכלל ישראל כמגילת אסתר.",
+          "sourceIds": [
+            "ant"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ant",
+          "label": "הספרייה הלאומית, מי מכיר את מגילת אנטיוכוס?",
+          "reviewStatus": "text-checked-2026-12-06",
+          "reviewRound": 3
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-45.webp",
+        "brief": "מגילה מגולגלת",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "visual-checked-symbolic",
+        "isHistoricalDocument": false,
+        "reviewNote": "קלף מגולגל ובו איור סמלי של מבנה עתיק; אינו מגילת אנטיוכוס מקורית או שחזור המקדש.",
+        "alt": "קלף מגולגל ובו איור סמלי של מבנה עתיק"
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-26",
+        "hanukkah-34"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-46",
+      "number": 46,
+      "categoryId": "history",
+      "question": "איזה אוצר מתקופת אנטיוכוס התגלה במדבר יהודה?",
+      "shortAnswer": "ב־2022 התגלתה במערות מורבעת קופסת עץ ובה 15 מטבעות כסף קדומים.",
+      "shortAnswerSourceIds": [
+        "hoard"
+      ],
+      "details": [
+        {
+          "text": "בחפירות במערות מורבעת במאי 2022 נמצאה קופסת עץ ובה 15 מטבעות כסף, מתחת לפיסת צמר צבועה בסגול. המטבעות נטבעו בימי תלמי השישי, מלך מצרים, בתקופת אנטיוכוס הרביעי. על אחד מהם נחרת השם שלמי בכתב ארמי. החוקרים העלו אפשרות שבעל המטמון נמלט למדבר והסתיר את רכושו בימים שקדמו למרד החשמונאים, אך אין יודעים בוודאות מי הוא או מדוע הסתיר אותו.",
+          "sourceIds": [
+            "hoard"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "hoard",
+          "label": "עיריית מודיעין, דיווח על תגלית רשות העתיקות במערות מורבעת, 15.12.2022",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-46.webp",
+        "brief": "קופסת עץ סגורה במערה",
+        "kind": "symbolic-ai-illustration",
+        "archiveNote": "אין לשחזר או להציג צילום היסטורי כאילו הוא אמיתי. קישור למקור בלבד עד בירור זכויות.",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "פתח מערה, ללא שחזור המטמון; איור סמלי בלבד",
+        "alt": "פתח מערה, ללא שחזור המטמון"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-20"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-47",
+      "number": 47,
+      "categoryId": "history",
+      "question": "היכן חגגה משפחה יהודית חנוכה בסתר בשנת 1965?",
+      "shortAnswer": "בריגה שבברית המועצות, בבית משפחת הצלם יוסף שניידר.",
+      "shortAnswerSourceIds": [
+        "sch"
+      ],
+      "details": [
+        {
+          "text": "שניידר, אסיר ציון ומסורב עלייה, תיעד את מסיבת החנוכה החשאית של משפחתו. התמונות נשמרו בארכיון ומוצגות בפרסום של הספרייה הלאומית. זהו תיעוד ממשי של שמירת החג למרות התנאים הקשים.",
+          "sourceIds": [
+            "sch"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "sch",
+          "label": "הספרייה הלאומית, יוסף שניידר וחגיגות חנוכה",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-47.webp",
+        "brief": "אלבום משפחתי סגור",
+        "kind": "symbolic-ai-illustration",
+        "archiveNote": "אין לשחזר או להציג צילום היסטורי כאילו הוא אמיתי. קישור למקור בלבד עד בירור זכויות.",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "רדיו וחדר מגורים בסגנון התקופה; איור סמלי בלבד",
+        "alt": "רדיו וחדר מגורים בסגנון התקופה"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-14",
+        "hanukkah-48"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-48",
+      "number": 48,
+      "categoryId": "history",
+      "question": "מה כתבה הרבנית על גב תמונת החנוכייה שלה בגרמניה?",
+      "shortAnswer": "״יהודה תחיה לעד – כך עונה האור״, כתבה רחל פוזנר בתגובה לדגל המפלגה הנאצית שנראה בתצלום.",
+      "shortAnswerSourceIds": [
+        "yad"
+      ],
+      "details": [
+        {
+          "text": "בקיל שבגרמניה צילמה רחל פוזנר את החנוכייה המשפחתית בחלון, מול דגל המפלגה הנאצית בבניין שמנגד. בגב התמונה כתבה בגרמנית, לפי התרגום באתר יד ושם: ״יהודה תחיה לעד – כך עונה האור.״ החנוכייה נשמרה במשפחה והושאלה ליד ושם.",
+          "sourceIds": [
+            "yad"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "yad",
+          "label": "יד ושם, מנורת חנוכה מקייל",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-48.webp",
+        "brief": "חלון בלילה ללא דגל או שחזור היסטורי",
+        "kind": "symbolic-ai-illustration",
+        "archiveNote": "אין לשחזר או להציג צילום היסטורי כאילו הוא אמיתי. קישור למקור בלבד עד בירור זכויות.",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "וילון וחלון סמלי, ללא דגל או נרות; איור סמלי בלבד",
+        "alt": "וילון וחלון סמלי, ללא דגל או נרות"
+      },
+      "sourceType": "historical",
+      "relatedIds": [
+        "hanukkah-47"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-49",
+      "number": 49,
+      "categoryId": "custom",
+      "question": "האם לביבות חנוכה היו תמיד עשויות מתפוחי אדמה?",
+      "shortAnswer": "לביבות בחנוכה מוזכרות כבר בספר מהמאה ה־14, לפני הגעת תפוחי האדמה לאירופה.",
+      "shortAnswerSourceIds": [
+        "lat",
+        "potato"
+      ],
+      "details": [
+        {
+          "text": "הספרייה הלאומית מביאה אזכור של לביבות בחנוכה בשיר אבן בוחן לרבי קלונימוס בן קלונימוס מהמאה ה־14. המחקר על תולדות תפוחי האדמה באירופה מראה שהם הגיעו ליבשת רק במאה ה־16. מכאן שהלביבות המתוארות בשיר אינן לביבות תפוחי אדמה. לא נמצא במקורות שנבדקו מתכון מדויק שלהן.",
+          "sourceIds": [
+            "lat",
+            "potato"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "lat",
+          "label": "הספרייה הלאומית, לביבה, סופגנין וראשו של הולופרנס",
+          "reviewStatus": "text-checked-2026-12-06"
+        },
+        {
+          "id": "potato",
+          "label": "Hawkes & Francisco-Ortega, The early history of the potato in Europe (1993)",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-49.webp",
+        "brief": "מחבת וקערה מכוסה",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "כלי טיגון ומחבת; איור סמלי בלבד",
+        "alt": "כלי טיגון ומחבת"
+      },
+      "sourceType": "mixed",
+      "relatedIds": [
+        "hanukkah-19"
+      ],
+      "publishReady": true
+    },
+    {
+      "id": "hanukkah-50",
+      "number": 50,
+      "categoryId": "temple",
+      "question": "מדוע לא מכינים בבית העתק של מנורת המקדש?",
+      "shortAnswer": "חז״ל אסרו להכין מנורה בת שבעה קנים כדוגמת מנורת המקדש.",
+      "shortAnswerSourceIds": [
+        "men28"
+      ],
+      "details": [
+        {
+          "text": "במסכת מנחות מופיע איסור ליצור העתקים מסוימים של מבנה המקדש וכליו. בדיון על המנורה נאסרה מנורה של שבעה קנים גם ממתכות אחרות ולא רק זהב; מנורות בעלות חמישה, שישה או שמונה קנים הותרו במסגרת דין זה. יש פרטים ומחלוקות על היקף האיסור.",
+          "sourceIds": [
+            "men28"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "men28",
+          "label": "מנחות כח ע״ב",
+          "reviewStatus": "text-checked-2026-12-06"
+        }
+      ],
+      "illustration": {
+        "asset": "assets/illustrations/hanukkah-50.webp",
+        "brief": "סדנת כלי מתכת",
+        "kind": "symbolic-ai-illustration",
+        "reviewStatus": "replacement-review",
+        "isHistoricalDocument": false,
+        "reviewNote": "סדן וכלי צורפות; איור סמלי בלבד",
+        "alt": "סדן וכלי צורפות"
+      },
+      "sourceType": "rabbinic",
+      "relatedIds": [
+        "hanukkah-06"
+      ],
+      "publishReady": true
+    }
+  ],
+  "publicationStatus": "approved-for-publication"
+}

@@ -27,8 +27,27 @@ tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
 tests/coloring.e2e.js       בדיקות דפדפן מלאות (Playwright): node tests/coloring.e2e.js
 assets/css/site.css         העיצוב המשותף     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
 assets/img/                 לוגו, איורים (SVG), תמונת שיתוף
+treasures/hanukkah/         מדור "אוצרות החג" של חנוכה: index.html (מרכז תתי-המדורים, נטען מ-hub.json) + assets/ (האיור הראשי)
+treasures/hanukkah/hub.json הגדרות המרכז: כותרת, כותרת משנה, איור ורשימת תתי-המדורים (sections)
+treasures/hanukkah/hayadata/ תת-מדור "הידעת? – מגלים את חנוכה מחדש": index.html (עמוד דק) + data/ (facts.he.json והאיורים, כפי שסופקו)
+assets/js/treasures.js, assets/css/treasures.css   מרכז "אוצרות החג" (כללי לכל חג)
+assets/js/hayadata-core.js  לוגיקה טהורה של "הידעת?" (חיפוש, סדר מאוזן, אימות נתונים, שמירה): node tests/hayadata.test.js
+assets/js/hayadata.js, assets/css/hayadata.css       ממשק "הידעת?" (כרטיסים, גילוי, חלון הרחבה), כללי לכל חג
+tests/hayadata.test.js, tests/hayadata.e2e.js        בדיקות הנתונים והלוגיקה, ובדיקות דפדפן (Playwright)
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
+
+## "אוצרות החג" ו"הידעת?"
+הניווט: עמוד הבית ← אוצרות החג (`treasures/<חג>/`) ← תת-מדור (`treasures/<חג>/<תת-מדור>/`). בעמוד הבית יש כרטיס כניסה אחד בלבד, ל"אוצרות החג".
+
+**הוספת תת-מדור:** תיקייה חדשה תחת `treasures/<חג>/` עם `index.html`, ורשומה אחת ב-`sections` של `hub.json` (`id`, `title`, `subtitle`, `description`, `meta`, `href`, `image`). הכרטיס יופיע במרכז בלי שינוי קוד. אין "בקרוב": מוצג רק מה שמופיע ב-`hub.json`.
+
+**הוספת חג:** מעתיקים את `treasures/hanukkah/` לתיקייה חדשה, מחליפים את `hub.json`, את `assets/hero-*.webp` ואת `hayadata/data/` (קובץ `facts.he.json` + נכסים בנתיבים יחסיים אליו), ומעדכנים את הטקסטים הקבועים בעמודים. הרכיבים הכלליים (`hayadata*.js`, `hayadata.css`, `treasures.*`) אינם משתנים.
+
+**מבנה `facts.he.json`:** `holidayId`, `categories[]`, `items[]` (שאלה, תשובה קצרה, `details[]` עם `sourceIds`, `sources[]`, `illustration`, `relatedIds`). הנתונים הם מקור האמת, והם מאומתים בעת הטעינה (`HayaDataCore.validateFacts`). שדות בקרת האיכות (`reviewStatus`, `publishReady` ועוד) אינם מוצגים למשתמשים.
+**מקורות:** למשתמשים מוצג מראה מקום כטקסט בלבד, בלי קישורים חיצוניים. קובץ הנתונים הציבורי אינו כולל כתובות URL (`sources[]` כולל `id` ו-`label` בלבד). עותק התוכן המקורי עם הכתובות נשמר מחוץ לאתר, לצורכי אימות ותחזוקה.
+**שמירת גילויים:** `localStorage`, במפתח `hachagim-sheli:hayadata:<holidayId>:v1` (מזהים בלבד, נפרד לכל חג).
+**בדיקות:** `node tests/hayadata.test.js` ו-`node tests/hayadata.e2e.js [תיקיית צילומי מסך]`.
 
 ## הוספת פעילות
 1. תיקייה חדשה תחת תיקיית המדור, למשל `stories/<שם-הפעילות>/index.html` (מעתיקים עמוד פעילות קיים).

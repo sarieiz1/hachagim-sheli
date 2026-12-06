@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "holidayId": "hanukkah",
+  "title": "אוצרות החג",
+  "subtitle": "עולם של ידע, גילויים וסיפורים מרתקים",
+  "intro": "כאן מגלים את החג לעומק: שאלות מסקרנות, תשובות עם מראי מקום מדויקים והרחבות לכל מי שרוצה לדעת עוד.",
+  "hero": {
+    "src": "assets/hero-1200.webp",
+    "src640": "assets/hero-640.webp",
+    "width": 1200,
+    "height": 675,
+    "alt": "חנוכייה זהובה עם נרות דולקים, ספרים, מגילה, פך שמן, סביבונים ועדשת מגדלת, על רקע ירושלים בערב"
+  },
+  "sections": [
+    {
+      "id": "hayadata",
+      "title": "הידעת?",
+      "subtitle": "מגלים את חנוכה מחדש",
+      "description": "בחרו שאלה, לחצו וגלו משהו חדש על חנוכה.",
+      "meta": "50 שאלות מסקרנות · 7 קטגוריות",
+      "href": "hayadata/",
+      "image": "hayadata/data/assets/illustrations/hanukkah-12.webp",
+      "cta": "כניסה למדור"
+    }
+  ]
+}
