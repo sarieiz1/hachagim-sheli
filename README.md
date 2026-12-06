@@ -15,7 +15,8 @@ tests/menorah.test.js, tests/menorah.e2e.js   בדיקות הלוגיקה והח
 stories/index.html          מדור "משחקים לחנוכה"
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
-assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
+assets/games/guardians/v4/  הדמויות, הסלע והרקע של המשחק (WebP שקוף; בשימוש המשחק). קובצי ה-SVG המקוריים בתיקייה שמעליה נשמרו כגיבוי
+tests/guardians.e2e.js      בדיקות המשחק (Playwright): node tests/guardians.e2e.js
 stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
 tests/wordsearch.test.js    בדיקות אוטומטיות ליצירת הלוחות: node tests/wordsearch.test.js
 craft/index.html            מדור "פינת היצירה": עמוד פעילויות (כרגע כרטיס אחד: דפי צביעה). common.js משותף לפעילויות היצירה
