@@ -73,12 +73,12 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     await p.goto(B + 'stories/'); await p.waitForLoadState('networkidle');
     const card = p.locator('a.card[href="tic-tac-toe/"]');
     ok(await card.count() === 1, 'stories section: tic-tac-toe card present');
-    ok((await card.locator('img').getAttribute('src')).endsWith('assets/games/tictactoe/cover.webp'), 'card uses cover.webp');
+    ok((await card.locator('img').getAttribute('src')).endsWith('assets/games/tictactoe/card.webp'), 'card uses the text-free 16:9 card image');
     ok((await card.locator('.ribbon').textContent()) === 'סופגנייה נגד סביבון', 'card has the same visible title as the other cards');
     ok((await card.innerText()).includes('משחק איקס־עיגול בגרסת חנוכה, בשניים או מול המחשב.'), 'card description text');
     const artH = await p.locator('a.card .card-art').evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)));
     ok(artH.length === 4 && new Set(artH).size === 1, 'cover image area has the same height as the other games\' cards ' + JSON.stringify(artH));
-    ok(await card.locator('.card-art img').evaluate(i => getComputedStyle(i).objectFit === 'cover' && parseFloat(getComputedStyle(i).objectPosition.split(' ')[1]) < 30), 'cover is cropped from the bottom only, keeping the baked-in title');
+    ok(await card.locator('.card-art img').evaluate(i => i.naturalWidth === 1200 && Math.abs(i.naturalWidth / i.naturalHeight - 16 / 9) < 0.01), 'card image is a native 16:9 file (no cropping needed)');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'stories section: no horizontal scroll at 390px');
     await card.scrollIntoViewIfNeeded(); await shot(p, '01-section-card-390');
     // הכרטיסים הקיימים מחליפים איור זמני באיור מעודכן (redesign-art.js), ולכן בקשת האיור הזמני עלולה להתבטל; זו אינה שגיאה
@@ -109,7 +109,8 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     ok((await p.locator('.opt--char img').count()) === 2 && (await p.locator('.opt--lvl b').allTextContents()).join() === 'קל,בינוני,קשה', 'character images and easy/medium/hard levels');
     ok(await p.locator('input[name=human][value=S]').isChecked() && await p.locator('input[name=level][value=medium]').isChecked(), 'defaults: Sufganiyah, medium');
     ok((await p.locator('.opt--lvl').nth(2).locator('small').textContent()) === 'נסו להגיע לתיקו מול המחשב', 'hard level description: "נסו להגיע לתיקו מול המחשב"');
-    ok(await p.evaluate(() => document.documentElement.scrollHeight) < 1450, 'compact setup on mobile: computer-mode page height ' + await p.evaluate(() => document.documentElement.scrollHeight) + 'px (<1450)');
+    const setupH = await p.evaluate(() => Math.round(document.getElementById('setup').getBoundingClientRect().height));
+    ok(setupH < 850, 'compact setup on mobile: computer-mode setup area is ' + setupH + 'px tall (<850)');
     await shot(p, '03-setup-computer-390', { fullPage: true });
     await p.ctx.close();
 
@@ -313,7 +314,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     ok(!urls.some(u => /board-reference|originals-reference/.test(u)), 'reference-only assets are not used');
     ok(p.errs.length === 0, 'desktop session: no JS errors / 404s ' + JSON.stringify(p.errs));
     const files = fs.readdirSync(path.join(__dirname, '..', 'assets', 'games', 'tictactoe')).sort().join();
-    ok(files === 'board-frame.webp,cell-texture.webp,cover.webp,draw.webp,dreidel-win.webp,dreidel.webp,sufganiyah-win.webp,sufganiyah.webp', 'only publish:true assets are in the repo');
+    ok(files === 'board-frame.webp,card.webp,cell-texture.webp,draw.webp,dreidel-win.webp,dreidel.webp,sufganiyah-win.webp,sufganiyah.webp', 'only publish:true assets are in the repo');
     await p.ctx.close();
 
     // לא נטענים איורי התוצאה בדפי האתר האחרים
