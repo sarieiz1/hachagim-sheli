@@ -188,6 +188,122 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 .site-foot p{margin:4px auto;max-width:36em;font-size:.95rem}
 .site-foot a{color:var(--gold-l)}
 
+/* ---------- אזור "נשארים מחוברים" המשותף (נבנה ב-assets/js/site-footer.js) ---------- */
+.hg-connect{margin-top:34px;padding:34px 0 26px;position:relative;
+  background:linear-gradient(180deg,rgba(236,210,155,0),rgba(236,210,155,.55) 22%,rgba(236,210,155,.55) 100%);
+  border-top:2px dashed rgba(184,122,20,.55)}
+.hg-wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.hg-cols{display:grid;gap:24px;grid-template-columns:1fr}
+.hg-card{position:relative;text-align:center;padding:26px 22px 28px;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center}
+.hg-card h2{font-size:clamp(1.6rem,6vw,2.1rem);margin-bottom:6px}
+.hg-text{margin:10px auto 18px;max-width:30em;font-weight:500;font-size:1.05rem;line-height:1.6}
+.hg-sub{margin:0;font-family:var(--display);font-size:1.15rem;color:var(--gold-d)}
+.hg-card--join{color:#f6eccb;border:3px solid var(--gold);
+  background:radial-gradient(90% 70% at 50% 0,rgba(255,214,110,.28),rgba(255,214,110,0) 70%),url("../img/deco/stars.svg") center top/340px auto repeat,linear-gradient(180deg,var(--night2),var(--night));
+  box-shadow:inset 0 0 0 4px var(--night),inset 0 0 0 5.5px rgba(242,183,48,.6),var(--shadow)}
+.hg-card--join h2{color:var(--gold-l);text-shadow:0 2px 0 rgba(0,30,40,.6)}
+.hg-card--join .hg-sub{color:var(--gold)}
+.hg-card--talk{color:var(--ink);border:3px solid var(--gold);
+  background:linear-gradient(180deg,rgba(255,251,236,.95),rgba(252,240,205,.95));
+  box-shadow:inset 0 0 0 4px var(--parch-l),inset 0 0 0 5.5px rgba(184,122,20,.55),var(--shadow)}
+.hg-card--talk h2{color:var(--burgundy);text-shadow:0 2px 0 var(--gold-l)}
+.hg-card .hg-text{flex:1 0 auto}
+.hg-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;width:100%}
+.hg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;max-width:100%;
+  font:700 1.05rem/1.2 var(--body);padding:.75em 1.5em;border-radius:999px;text-decoration:none;text-align:center;
+  transition:transform .15s,box-shadow .15s}
+.hg-btn:hover{transform:translateY(-2px)}
+.hg-btn:active{transform:translateY(3px)}
+.hg-ico{flex:none;width:1.6em;height:1.6em;display:block}
+.hg-btn--wa{color:#fff;background:linear-gradient(180deg,#2fd36b,#1da851 70%);box-shadow:0 0 0 3px var(--gold),0 6px 0 #0e6b34,0 10px 14px rgba(0,0,0,.28);text-shadow:0 1px 0 rgba(0,60,25,.45)}
+.hg-btn--wa:active{box-shadow:0 0 0 3px var(--gold),0 2px 0 #0e6b34}
+.hg-btn--gold{color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);box-shadow:0 0 0 3px var(--burgundy),0 6px 0 var(--gold-dd),0 10px 14px rgba(0,0,0,.22)}
+.hg-btn--gold:active{box-shadow:0 0 0 3px var(--burgundy),0 2px 0 var(--gold-dd)}
+.hg-btn--teal{color:#fff;background:linear-gradient(180deg,#25a79f,var(--teal) 70%);box-shadow:0 0 0 3px var(--gold),0 6px 0 #083f49,0 10px 14px rgba(0,0,0,.22)}
+.hg-btn--teal:active{box-shadow:0 0 0 3px var(--gold),0 2px 0 #083f49}
+.hg-card--join .hg-btn:focus-visible{outline-color:#fff}
+.hg-credit{margin:26px 0 0;text-align:center;font-size:.95rem;color:var(--ink-soft);font-weight:500}
+.hg-credit-sub{display:block;margin-top:2px;font-family:var(--display);font-size:.95rem;color:var(--burgundy);letter-spacing:.01em}
+@media(min-width:820px){
+  .hg-connect{padding:44px 0 30px}
+  .hg-cols{grid-template-columns:1fr 1fr;gap:30px}
+  .hg-card{padding:30px 28px 32px}
+}
+/* מסכי משחק/צביעה במסך מלא וההדפסה אינם מציגים את האזור */
+.hg-connect + .site-foot{margin-top:0}
+body.playing .hg-connect{display:none}
+@media print{.hg-connect{display:none!important}}
+
+/* ---------- תפריט ניווט צדדי נשלף (נבנה ב-assets/js/site-nav.js, מבנה ב-site-config.js) ---------- */
+.hg-burger{position:absolute;top:12px;inset-inline-start:12px;z-index:3;width:50px;height:50px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);
+  box-shadow:0 0 0 3px var(--burgundy),0 4px 0 var(--gold-dd),0 8px 12px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
+.hg-burger:hover{transform:translateY(-2px)}
+.hg-burger:active{transform:translateY(2px);box-shadow:0 0 0 3px var(--burgundy),0 1px 0 var(--gold-dd)}
+.hg-burger svg{width:26px;height:26px;display:block}
+.hg-burger--float{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:90}
+.hg-burger:focus-visible,.hg-d-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:620px){.site-head--nav:not(.site-head--compact){padding-top:70px}}
+html.hg-nav-open,html.hg-nav-open body{overflow:hidden}
+.hg-nav-overlay{position:fixed;inset:0;z-index:1000;background:rgba(4,26,34,.6);opacity:0;visibility:hidden;touch-action:none;
+  transition:opacity .28s ease,visibility 0s linear .28s}
+.hg-nav-overlay.is-open{opacity:1;visibility:visible;transition:opacity .28s ease}
+.hg-drawer{position:fixed;top:0;bottom:0;right:0;z-index:1001;width:min(360px,88vw);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--parch-l),var(--parch));border-left:4px solid var(--gold);box-shadow:-14px 0 32px rgba(0,0,0,.38);
+  transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.22,.8,.3,1),visibility 0s linear .3s}
+.hg-drawer.is-open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.22,.8,.3,1)}
+.hg-d-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 14px 12px;color:#fff;
+  background:radial-gradient(70% 120% at 30% 40%,rgba(255,214,110,.3),rgba(255,214,110,0) 70%),url("../img/deco/stars.svg") center top/340px auto repeat,linear-gradient(180deg,var(--night),var(--night2));
+  border-bottom:4px solid var(--gold);box-shadow:0 4px 0 var(--gold-dd)}
+.hg-d-logo{display:block;line-height:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.hg-d-logo img{display:block;width:min(150px,42vw);height:auto}
+.hg-d-close{flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--burgundy-d);
+  background:linear-gradient(180deg,var(--gold-l),var(--gold) 70%);box-shadow:0 0 0 3px var(--burgundy),0 3px 0 var(--gold-dd)}
+.hg-d-close svg{width:22px;height:22px;display:block}
+.hg-d-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 12px 10px}
+.hg-list,.hg-sub ul{list-style:none;margin:0;padding:0}
+.hg-d-body nav{flex:none}
+.hg-item{margin:0 0 4px}
+.hg-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 10px;border:0;border-radius:18px;background:transparent;cursor:pointer;
+  color:var(--ink);font:700 1.1rem/1.25 var(--body);text-align:start;text-decoration:none;transition:background .15s,transform .15s}
+.hg-row:hover{background:rgba(242,183,48,.25)}
+.hg-row:active{transform:scale(.985)}
+.hg-row:focus-visible,.hg-chev:focus-visible{outline:3px solid var(--burgundy);outline-offset:1px}
+.hg-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--gold-l);
+  background:linear-gradient(180deg,#1f9a93,var(--teal));box-shadow:0 0 0 2px var(--gold)}
+.hg-ic svg{width:23px;height:23px;display:block}
+.hg-ic--wa{color:#fff;background:linear-gradient(180deg,#2fd36b,#1da851)}
+.hg-ic--mail{color:#fff3c4;background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy-d))}
+.hg-lbl{flex:1;min-width:0}
+.hg-split{display:flex;align-items:center;gap:2px}
+.hg-split .hg-row{flex:1;min-width:0;width:auto}
+.hg-chev{flex:none;width:48px;height:48px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--burgundy);cursor:pointer;display:grid;place-items:center}
+.hg-row .hg-chev{width:30px;height:30px;border-radius:0}
+.hg-chev:hover{background:rgba(242,183,48,.25)}
+.hg-chev svg{width:22px;height:22px;display:block;transition:transform .25s}
+.hg-toggle[aria-expanded="true"] svg,.hg-toggle[aria-expanded="true"] .hg-chev svg{transform:rotate(180deg)}
+.hg-item.is-parent>.hg-row .hg-lbl,.hg-item.is-parent>.hg-split>.hg-row .hg-lbl{color:var(--burgundy)}
+.hg-row.is-current{color:#fff3c4;background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy) 60%,var(--burgundy-d));
+  box-shadow:0 0 0 2px var(--gold),0 4px 8px rgba(94,12,34,.3);text-shadow:0 1px 0 rgba(60,5,20,.5)}
+.hg-row.is-current .hg-ic{color:var(--burgundy-d);background:linear-gradient(180deg,var(--gold-l),var(--gold))}
+.hg-row.is-current:hover{background:linear-gradient(180deg,var(--burgundy-l),var(--burgundy) 60%,var(--burgundy-d))}
+.hg-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.hg-sub.is-open{grid-template-rows:1fr}
+.hg-sub>ul{min-height:0;overflow:hidden;visibility:hidden;margin-inline-start:24px;border-inline-start:2px solid rgba(184,122,20,.55);padding-inline-start:6px;transition:visibility 0s linear .28s}
+.hg-sub.is-open>ul{visibility:visible;transition:none}
+.hg-sub>ul>.hg-item:first-child{margin-top:4px}
+.hg-sub .hg-row{min-height:52px}
+.hg-sub .hg-ic{width:36px;height:36px;border-radius:12px}
+.hg-sub .hg-ic svg{width:21px;height:21px}
+.hg-sub .hg-row{font-size:1.05rem}
+.hg-d-foot{margin-top:auto;padding-top:12px}
+.hg-d-foot hr{border:0;border-top:2px dashed rgba(184,122,20,.6);margin:6px 4px 12px}
+.hg-d-foot .hg-row{font-size:1.02rem}
+.hg-d-foot .hg-list>li{margin-bottom:4px}
+@media(min-width:760px){.hg-burger{top:18px;inset-inline-start:22px;width:54px;height:54px}.hg-drawer{width:380px}}
+body.playing .hg-burger,html.hg-fs .hg-burger{display:none}
+@media print{.hg-burger,.hg-drawer,.hg-nav-overlay{display:none!important}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- הודעת "האתר בבנייה" ---------- */
@@ -204,10 +320,395 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 .notice + .hero{padding-top:22px}
 .notice + .crumbs{margin-top:16px}
 
-/* ---------- מדור משחקים: ארבעה כרטיסים (2×2 במסך רחב), כרטיס עם תמונת שער 4:3 ---------- */
-@media(min-width:640px){.cards--quad{grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px}}
-.cards--quad .card{display:flex;flex-direction:column;align-items:center}
-.cards--quad .card-art{align-self:stretch}
-.cards--quad .card-sub{margin-bottom:16px}
-.cards--quad .btn{margin-top:auto}
-.card--cover .card-art{margin-bottom:0}
+
+/* Option 3: illustrated holiday worlds, clean and accessible UI.
+   Keep game mechanics, existing component hooks and print/full-screen rules intact. */
+:root {
+  --night:#06303d; --night2:#0b4855;
+  --teal:#075665; --teal-l:#227b81;
+  --burgundy:#8b2145; --burgundy-d:#68132d;
+  --gold:#e8b448; --gold-l:#ffe3a0; --gold-d:#a87927;
+  --parch:#fbf6ec; --parch-l:#fffdfa; --parch-d:#ede3d3;
+  --ink:#18353c; --ink-soft:#506167;
+  --radius:20px; --shadow:0 7px 24px rgba(20,40,42,.09);
+  --ui-border:1px solid #e8dfd0;
+  --holiday-hero:url("../img/redesign/home-hero.webp");
+  --holiday-games:url("../img/redesign/games.webp");
+  --holiday-craft:url("../img/redesign/craft.webp");
+}
+body {background:var(--parch);font-size:1rem}
+.wrap,.hg-wrap {width:min(1120px,100% - 32px)}
+.site-head,.site-head--compact,.site-head--nav:not(.site-head--compact) {
+  padding:12px 60px; border:0;box-shadow:none;
+  background:var(--night);
+}
+.site-head::after {display:none}
+.brand {filter:none}
+.site-head .brand img {width:min(220px,58vw)}
+.site-head--compact .brand img {width:min(180px,52vw)}
+.hg-burger,.hg-d-close {color:var(--night);background:var(--gold-l);border:1px solid var(--gold);box-shadow:0 3px 12px #0003}
+.hg-burger {width:50px;height:50px}
+.site-head .hg-burger {inset-inline-start:12px;inset-inline-end:auto;top:50%;translate:0 -50%}
+@media(min-width:760px){.hg-burger {width:54px;height:54px}.site-head .hg-burger {inset-inline-start:22px}}
+.hg-burger:active,.hg-d-close:active {box-shadow:none;transform:scale(.96)}
+.ribbon {color:var(--night);background:none;border:0;border-radius:0;box-shadow:none;text-shadow:none;padding:0}
+.panel {background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow)}
+.btn {background:var(--teal);color:white;box-shadow:none;min-height:44px;padding:.7em 1.1em;line-height:1.25;font-size:.98rem}
+.btn--gold {background:var(--burgundy);color:white;box-shadow:none}
+.btn:active,.btn--gold:active {box-shadow:none;transform:scale(.98)}
+.hero h1,.page-title h1 {text-shadow:none;color:var(--night)}
+.hero h1 {font-size:clamp(2.4rem,8vw,4.2rem)}
+.hero .ribbon {color:inherit}
+.page-title h1 {font-size:clamp(1.9rem,6vw,3rem)}
+.page-title p {font-weight:400;color:var(--ink-soft)}
+.crumbs {margin-top:20px;font-size:.85rem}
+.crumbs .sep {color:var(--ink-soft)}
+.notice,.notice--small {margin:20px auto 0;background:#fffaf0;border:1px solid #e6d5ae;box-shadow:none;border-radius:14px;padding:10px 14px;gap:10px}
+.notice strong {font:700 1rem/1.3 var(--body);color:var(--night)}
+.notice p {font-size:.9rem;font-weight:400}
+.notice img {width:32px;height:32px}
+.sections {padding:28px 0 34px}
+.sections h2 {margin-bottom:16px}
+.sections h2 .ribbon {font-size:clamp(1.35rem,5vw,2rem)}
+.cards {gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));max-width:1120px}
+.card {background:var(--parch-l);border:var(--ui-border);border-radius:var(--radius);padding:0 0 16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:stretch;text-align:start;min-width:0}
+a.card:hover {transform:translateY(-3px);box-shadow:0 10px 26px #16383e20}
+.card-art {border:0;border-radius:0;box-shadow:none}
+.card .ribbon {margin:14px 14px 0;max-width:none;font:800 clamp(1.06rem,3.9vw,1.35rem)/1.3 var(--body);color:var(--night)}
+.card-sub {margin:6px 14px 12px;font-size:.93rem;line-height:1.5;font-weight:400;flex:1}
+.card .btn {align-self:stretch;margin:0 14px;min-height:42px;font-size:.92rem}
+.card .badge,.badge {background:var(--gold-l);color:var(--night);box-shadow:none;border:0;font-size:.78rem}
+.site-foot {background:var(--night);border:0;box-shadow:none;margin-top:18px;padding:24px 16px}
+.site-foot img {width:min(180px,55vw)}
+.hg-connect {background:none;border:0;padding:24px 0;margin-top:10px}
+.hg-cols {gap:16px}
+.hg-card {border:var(--ui-border);box-shadow:var(--shadow);border-radius:var(--radius);padding:22px 18px}
+.hg-card--join {background:var(--night);border:0}
+.hg-card--talk {background:var(--parch-l)}
+.hg-card h2 {text-shadow:none;font-size:1.4rem}
+.hg-btn,.hg-btn:active {box-shadow:none;text-shadow:none;border:0;font-size:.95rem}
+.hg-btn--wa {background:#137a43}
+.hg-btn--teal {background:var(--teal)}
+.hg-btn--gold {background:var(--burgundy);color:white}
+.hg-drawer {background:var(--parch);border:0}
+.hg-d-head {background:var(--night);box-shadow:none;border:0}
+.hg-ic {background:#e8efec;color:var(--teal);box-shadow:none}
+.hg-ic--wa {background:#137a43;color:white}
+.hg-ic--mail {background:var(--burgundy);color:white}
+.hg-row.is-current,.hg-row.is-current:hover {background:var(--teal);box-shadow:none;text-shadow:none;color:white}
+.hg-d-body .hg-sub {font-family:var(--body)}
+/* Home: actual SVG menorah remains interactive; art sits behind, not in place of it. */
+.hg-home .hero {padding:0;background:var(--night);color:#fff;overflow:hidden}
+.hg-home .hero-grid {width:100%;max-width:1120px;display:grid;grid-template-columns:1fr;gap:0;text-align:center}
+.hg-home .hero-text {padding:26px 16px 12px;order:0}
+.hg-home .hero h1 {color:#fff5db;margin-bottom:8px}
+.hg-home .hero .ribbon {color:#ffe0a0;margin-bottom:10px;font:600 clamp(1rem,4vw,1.25rem)/1.4 var(--body)}
+.hg-home .hero p.lead {font-size:1rem;line-height:1.6;font-weight:400;max-width:39em;margin:0 auto}
+.hg-home .hero-scene {position:relative;display:grid;place-items:end center;min-height:clamp(195px,42vw,380px);
+ background-image:var(--holiday-hero),radial-gradient(ellipse at 50% 72%,#6e6536 0%,#0d4b5a 45%,#06303d 85%);background-size:cover;background-position:center bottom}
+.hg-home .hero-art {width:clamp(150px,37vw,310px);margin:0 0 1.2%;padding:0;justify-self:center}
+.hg-home .hero-art::before {inset:-30% -15% 0;opacity:calc(.2 + var(--n)*.05)}
+.hg-home .menorah {filter:drop-shadow(0 4px 7px #0006)}
+.hg-home .notice {margin:16px auto 0}
+.hg-home .sections {padding-top:24px}
+.hg-home .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+.hg-section-banner {margin:0;min-height:clamp(150px,32vw,275px);display:flex;align-items:end;justify-content:center;padding:24px 16px;
+ background-color:var(--night);background-size:cover;background-position:center;color:white;text-align:center}
+.hg-section-banner--games {background-image:linear-gradient(0deg,#062c39f5 0%,#062c39bd 40%,#062c3920 100%),var(--holiday-games)}
+.hg-section-banner--craft {background-image:linear-gradient(0deg,#062c39f5 0%,#062c39bd 40%,#062c3920 100%),var(--holiday-craft)}
+.hg-section-banner h1 {color:white;font-size:clamp(2rem,6vw,3.4rem);text-shadow:0 2px 8px #001b26}
+.hg-section-banner p {max-width:35em;margin:8px auto 0;color:#fff8e6;font-weight:500;text-shadow:0 1px 4px #001b26}
+.hg-listing .sections {padding-top:20px}
+@media(max-width:600px){
+  .hg-listing .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hg-listing .card:only-child {grid-column:1/-1;max-width:420px;width:100%;justify-self:center}
+  .hg-home .cards {gap:12px}
+  .hg-home .card .ribbon,.hg-listing .card .ribbon {margin:10px 10px 0}
+  .hg-home .card .card-sub,.hg-listing .card .card-sub {margin:5px 10px 10px;font-size:.85rem}
+  .hg-home .card .btn,.hg-listing .card .btn {margin-inline:10px;padding-inline:7px;font-size:.86rem}
+}
+@media(min-width:760px){
+ .hg-home .hero-grid {grid-template-columns:1fr 1.35fr;min-height:320px}
+ .hg-home .hero-text {align-self:center;padding:36px 24px}
+ .hg-home .hero-scene {min-height:320px}
+ .hg-home .hero-art {width:min(42%,310px)}
+ .hg-listing .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hg-listing .card:only-child {grid-column:1/-1;max-width:420px;justify-self:center;width:100%}
+}
+@media print{
+ .hg-home .hero-scene,.hg-section-banner {background:none!important;color:#000!important}
+ .hg-section-banner h1,.hg-section-banner p {color:#000;text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.card,.btn,.hero-art{transition:none!important}}
+
+
+/* ==========================================================================
+   Polish v2 (option 3): ספר מאויר קסום עם ממשק נקי.
+   פלטה ומשתנים משותפים (השמות הישנים נשמרו), בית כרצף אחד של ראש+גיבור, כרטיסים אחידים,
+   הודעות ורצועת קשר קומפקטיות. אין שינוי במנגנוני המשחקים, בחנוכייה ובתפריט.
+   ========================================================================== */
+:root{
+  --night:#063c42; --night2:#0a4d55; --teal:#075b63; --teal-l:#1d7f84;
+  --burgundy:#891838; --burgundy-d:#66102a;
+  --gold:#e5b34f; --gold-l:#ffe4a3; --gold-d:#a97a24;
+  --parch:#faf6ec; --parch-l:#fffdfa; --parch-d:#ede3d3;
+  --ink:#123d40; --ink-soft:#506167; --line:#e7d8bd;
+  --ui-border:1px solid var(--line);
+  --radius:18px; --r-btn:13px; --shadow:0 6px 16px rgba(35,67,71,.07);
+  --hero-img:url("../img/redesign-v2/home-hero-900.webp");
+}
+@media(min-width:900px){:root{--hero-img:url("../img/redesign-v2/home-hero.webp")}}
+body{color:var(--ink)}
+
+/* כפתורים: ראשי בורדו, משני טורקיז; פינות 13px, מינימום 44px */
+.btn,.hg-btn{border-radius:var(--r-btn);min-height:44px}
+.btn:hover,.hg-btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.hg-btn:focus-visible,a.card:focus-visible,.hg-row:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--teal)}
+.btn--gold{background:var(--burgundy)}
+
+/* כותרת מדור: קו זהב קצר מתחת */
+.sections h2,.booklets-sec h2{text-align:center;margin-bottom:20px}
+.sections h2 .ribbon,.booklets-sec h2 .ribbon{font:800 clamp(1.3rem,4.6vw,1.75rem)/1.25 var(--body);color:var(--ink)}
+.sections h2::after,.booklets-sec h2::after{content:"";display:block;width:46px;height:3px;border-radius:2px;background:var(--gold);margin:10px auto 0}
+
+/* כרטיסי מדור: תמונה אחידה, כותרת/תיאור/כפתור על קו תחתון משותף */
+.card{border-radius:var(--radius);box-shadow:var(--shadow);border:var(--ui-border);background:var(--parch-l)}
+.card-art{aspect-ratio:16/9;background:#e8dfc8;border-radius:0;display:block}
+.card-art img{width:100%;height:100%;object-fit:cover;object-position:center}
+.card-art img.art-guardians{object-position:50% 18%}
+.card .ribbon{font:800 clamp(1.05rem,4.3vw,1.2rem)/1.3 var(--body);color:var(--ink)}
+.card-sub{color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+.card .btn{border-radius:var(--r-btn)}
+@media(max-width:600px){
+  .hg-listing .cards,.hg-home .cards{gap:12px}
+  .hg-listing .cards>.card:nth-child(odd):last-child:not(:only-child){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+  .card .ribbon{font-size:1.04rem}
+  .hg-home .card .card-sub,.hg-listing .card .card-sub{font-size:.88rem}
+}
+
+/* באנרים קומפקטיים (מדורים): כהות מאחורי הטקסט לקריאות AA */
+.hg-section-banner{min-height:clamp(132px,24vw,210px);padding:22px 16px}
+.hg-section-banner--games{background-image:linear-gradient(0deg,rgba(6,44,52,.96) 0,rgba(6,44,52,.82) 55%,rgba(6,44,52,.55) 100%),var(--holiday-games)}
+.hg-section-banner--craft{background-image:linear-gradient(0deg,rgba(6,44,52,.96) 0,rgba(6,44,52,.82) 55%,rgba(6,44,52,.55) 100%),var(--holiday-craft)}
+.hg-section-banner h1{font-size:clamp(1.9rem,5.6vw,3rem);text-shadow:none}
+.hg-section-banner p{text-shadow:none;font-size:clamp(.98rem,3.6vw,1.1rem)}
+.crumbs{margin-top:18px}
+
+/* הודעה: שורת מידע קצרה (בפנימיים בתחתית התוכן) */
+.notice,.notice--small{display:flex;align-items:center;gap:10px;max-width:760px;margin:24px auto 0;padding:10px 14px;border-radius:14px;background:#fffaf0;border:1px solid var(--line);box-shadow:none}
+.notice img,.notice--small img{width:28px;height:28px;flex:none}
+.notice strong{display:inline;font:800 .98rem/1.45 var(--body);color:var(--ink);margin-inline-end:6px}
+.notice p,.notice--small p{display:inline;margin:0;font-size:.92rem;color:var(--ink-soft);font-weight:400}
+.notice--end{margin:28px auto 4px}
+
+/* רצועת קשר קומפקטית (hg-connect) */
+.hg-connect{margin-top:22px;padding:6px 0 20px;background:none;border:0}
+.hg-wrap{width:min(1120px,100% - 32px)}
+.hg-strip{display:grid;gap:14px;align-items:center;padding:18px 18px;background:var(--parch-l);border:var(--ui-border);border-radius:var(--radius);box-shadow:var(--shadow);position:relative}
+.hg-strip h2{font:800 1.2rem/1.3 var(--body);color:var(--ink);margin:0 0 4px}
+.hg-strip .hg-sub{display:inline-block;margin-inline-start:8px;font:600 .92rem/1.3 var(--body);color:var(--burgundy)}
+.hg-strip .hg-text{margin:4px 0 0;max-width:none;font-size:.92rem;line-height:1.55;font-weight:400;color:var(--ink-soft);text-align:start}
+.hg-strip .hg-text--talk strong{color:var(--ink)}
+.hg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;width:auto}
+.hg-btn{font:700 .95rem/1.25 var(--body);padding:.6em 1.1em;border:0;box-shadow:none;text-shadow:none}
+.hg-btn--wa{background:#137a43;color:#fff}
+.hg-btn--gold{background:var(--burgundy);color:#fff}
+.hg-btn--teal{background:var(--teal);color:#fff}
+.hg-ico{width:1.35em;height:1.35em}
+.hg-credit{margin:16px 0 0;font-size:.88rem}
+@media(max-width:600px){.hg-actions .hg-btn{flex:1 1 100%}}
+@media(min-width:900px){
+  .hg-strip{grid-template-columns:1fr;gap:14px;padding:20px 26px}
+  .hg-actions{flex-wrap:nowrap}
+  .hg-strip .hg-text{max-width:62em}
+}
+/* תחתית קצרה */
+.site-foot{margin-top:6px;padding:20px 16px 24px;background:var(--night)}
+.site-foot img{width:min(150px,45vw)}
+.site-foot p{font-size:.9rem;color:#e6eadf}
+.site-foot a{color:var(--gold-l)}
+
+/* ===== בית: ראש + גיבור כרצף אחד, חנוכיית ה-SVG הקיימת על השולחן ===== */
+.hg-home .site-head{position:absolute;inset:0 0 auto 0;z-index:6;background:transparent;padding:14px 66px 0}
+.hg-home .site-head .brand img{width:min(260px,max(180px,calc(100vw - 140px)));height:auto}
+.hg-home .site-head .hg-burger{top:calc(50% + 4px)}
+.hg-home .hero{position:relative;isolation:isolate;overflow:hidden;padding:0;color:#fff;
+  background:radial-gradient(70% 40% at 50% 0,#0d5a60 0,rgba(13,90,96,0) 100%),linear-gradient(180deg,#073d43 0,#01292d 100%)}
+.hg-home .hero::before{content:"";position:absolute;z-index:-2;inset:auto 0 0 0;height:min(100%,calc(100vw*2/3));
+  background:var(--hero-img) center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%);mask-image:linear-gradient(180deg,transparent 0,#000 34%)}
+.hg-home .hero::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,34,38,.78) 0,rgba(2,34,38,.55) 52%,rgba(2,34,38,.08) 78%,rgba(2,34,38,0) 100%),
+             linear-gradient(180deg,rgba(250,246,236,0) calc(100% - 30px),var(--parch) 100%)}
+.hg-home .hero-grid{position:relative;display:block;width:100%;max-width:1120px;margin-inline:auto;padding:112px 18px 0;text-align:center}
+.hg-home .hero-text{padding:0;order:0}
+.hg-home .hero h1{font:400 clamp(2.4rem,11vw,3rem)/1.1 var(--display);color:#fff6df;text-shadow:none;margin:0 0 6px}
+.hg-home .hero .ribbon{display:block;font:700 clamp(1rem,4.4vw,1.2rem)/1.4 var(--body);color:var(--gold-l);margin:0 0 8px;padding:0}
+.hg-home .hero p.lead{font:400 .98rem/1.6 var(--body);max-width:36em;margin:0 auto;color:#fff}
+.hg-home .hero-scene{position:relative;display:grid;place-items:end center;min-height:215px;padding:0 0 30px;background:none}
+.hg-home .hero-art{width:min(215px,60vw);margin:0;padding:0;justify-self:center}
+.hg-home .hero-art::before{inset:-26% -22% -4%;opacity:calc(.25 + var(--n)*.06)}
+.hg-home .menorah{filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+@media(min-width:760px){
+  .hg-home .site-head{padding:16px 90px 0}
+  .hg-home .site-head .brand img{width:clamp(300px,24vw,340px)}
+  .hg-home .hero::before{height:100%;background-position:center bottom}
+  .hg-home .hero::after{background:linear-gradient(270deg,rgba(2,34,38,.9) 0,rgba(2,34,38,.84) 40%,rgba(2,34,38,.62) 52%,rgba(2,34,38,.14) 64%,rgba(2,34,38,0) 74%),
+                                   linear-gradient(180deg,rgba(2,34,38,.5) 0,rgba(2,34,38,0) 34%),linear-gradient(180deg,rgba(250,246,236,0) calc(100% - 34px),var(--parch) 100%)}
+  .hg-home .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:470px;padding:120px 28px 0;text-align:start}
+  .hg-home .hero-text{padding:0 0 46px}
+  .hg-home .hero h1{font-size:clamp(3rem,5.4vw,4.2rem)}
+  .hg-home .hero .ribbon{font-size:1.3rem}
+  .hg-home .hero p.lead{font-size:1.06rem;margin-inline:0}
+  .hg-home .hero-scene{align-self:end;min-height:0;padding:0 0 44px}
+  .hg-home .hero-art{width:clamp(240px,24vw,330px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .hg-home .hero-grid{padding-top:96px}
+  .hg-home .hero-scene{min-height:170px}
+  .hg-home .hero-art{width:min(180px,34vh)}
+}
+
+/* ===== חוברת: כרטיס אופקי קומפקטי (בנייד מעל 360px). הסלקטורים מוגברים כי booklet.css נטען אחרי site.css ===== */
+.booklets-sec{padding:6px 0 4px}
+.booklets-sec .booklet{border-radius:var(--radius);border:var(--ui-border);background:var(--parch-l);box-shadow:var(--shadow);padding:16px;gap:16px;max-width:760px;margin-inline:auto}
+.booklets-sec .booklet-cover{box-shadow:0 6px 14px rgba(35,67,71,.22);border-radius:8px;transform:none;width:min(180px,56vw)}
+.booklets-sec .booklet-cover:hover{transform:none;box-shadow:0 8px 18px rgba(35,67,71,.28)}
+.booklets-sec .booklet-cover img{border-radius:6px}
+.booklets-sec .booklet-kicker{background:#f6ebd0;color:var(--ink);box-shadow:none;font-size:.82rem;padding:.25em .8em;margin-bottom:8px}
+.booklets-sec .booklet h3{font:800 clamp(1.2rem,4.6vw,1.6rem)/1.25 var(--body);color:var(--ink);text-shadow:none;margin-bottom:6px}
+.booklets-sec .booklet-desc{font-size:.95rem;font-weight:400;color:var(--ink-soft);line-height:1.55;margin:0}
+.booklets-sec .booklet-credit{font:700 .95rem var(--body);color:var(--teal);margin-top:6px}
+.booklets-sec .booklet-actions{margin-top:12px;gap:10px}
+.booklets-sec .booklet-meta{margin-top:10px;font-size:.82rem}
+@media(min-width:360px) and (max-width:759px){
+  .booklets-sec .booklet{grid-template-columns:104px minmax(0,1fr);text-align:start;align-items:start}
+  .booklets-sec .booklet-cover{width:104px}
+  .booklets-sec .booklet-actions{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+  .booklets-sec .booklet-actions .btn{min-height:44px;font-size:.92rem;padding:.55em .8em}
+}
+@media(min-width:760px){
+  .booklets-sec .booklet{grid-template-columns:160px minmax(0,1fr);gap:28px;padding:22px 28px;text-align:start}
+  .booklets-sec .booklet-cover{width:160px}
+  .booklets-sec .booklet-desc{margin-inline:0}
+  .booklets-sec .booklet-actions{justify-content:flex-start}
+}
+.bk-page img{border:var(--ui-border);box-shadow:var(--shadow);border-radius:8px}
+.bk-nav a{background:var(--gold-l);box-shadow:none;color:var(--burgundy-d);border:1px solid var(--gold)}
+.page-title h1{color:var(--ink)}
+
+/* ===== סידור סיפור החנוכה: תמונות story-01..06 ===== */
+.slot{aspect-ratio:1/.86}
+.slot img{object-fit:contain;background:var(--night)}
+.tcard img,.story-list img{aspect-ratio:2/1;object-fit:cover;background:#efe5cf;border-radius:11px}
+.tcard img[src*="story-03"],.story-list img[src*="story-03"]{object-fit:contain}
+.story-list li{grid-template-columns:132px minmax(0,1fr)}
+.story-list img{width:132px}
+@media(max-width:420px){.story-list li{grid-template-columns:104px minmax(0,1fr)}.story-list img{width:104px}}
+.tcard{border-radius:var(--radius)}
+.tcard span{font-size:.9rem;color:var(--ink-soft)}
+
+/* ===== מגיני האור ותפזורת: הוראות ורמות קומפקטיות, התחלה ברורה ===== */
+.g-jump{text-align:center;margin:10px 0 0;font-size:.92rem}
+.g-jump a{font-weight:700;color:var(--burgundy)}
+.g-box.panel{padding:16px 14px}
+.g-box h2,.levels legend{font:800 1.2rem/1.3 var(--body);color:var(--ink)}
+.legend{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.legend h3{font:800 .95rem/1.3 var(--body);padding:.2em .9em}
+.lg{border:var(--ui-border);border-radius:14px;padding:6px 4px 8px;background:#fff}
+.lg img{width:56px;height:56px}
+.lg b{font:800 .95rem/1.25 var(--body);color:var(--ink)}
+.lg span{font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
+.levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:359px){.levels{grid-template-columns:1fr}}
+.lvl-in{min-height:0;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:#fff;box-shadow:none}
+.lvl-in b{font:800 1rem/1.25 var(--body);color:var(--ink)}
+.lvl-in small{font-size:.8rem;color:var(--ink-soft)}
+.lvl-in em{font-size:.82rem}
+.lvl input:checked + .lvl-in{border-color:var(--burgundy);background:#fff3d6;box-shadow:0 0 0 3px var(--gold);transform:none}
+.g-start{margin:16px 0 4px}
+.g-start .btn{font-size:1.2rem;min-height:54px;padding:.7em 2em;background:var(--burgundy)}
+.howto{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.howto li{border:var(--ui-border);background:#fff;font-size:.92rem;line-height:1.45;padding:10px 12px}
+.board{box-shadow:inset 0 0 90px rgba(229,179,79,.16)}
+@media print{.hg-strip,.hg-connect,.notice{display:none!important}.hg-home .site-head{position:static}}
+
+/* ===== ליטוש עמודים פנימיים (design/interior-polish): רכיבים משותפים לכל עמוד פנימי ומדור עתידי. עמוד הבית לא מושפע ===== */
+:root{--card-bg:#fffaf0;--card-line:#e4c98f;--glow:rgba(229,179,79,.26)}
+
+/* 1. פתיחה: לוגו + באנר כיחידה אחת. הרקע החם והמעבר הרך נמשכים אל מתחת לראש העמוד */
+body:not(.hg-home) .site-head{
+  background:radial-gradient(60% 120% at 50% 42%,var(--glow),rgba(229,179,79,0) 72%),
+             url("../img/deco/stars.svg") center top/380px auto repeat,
+             linear-gradient(180deg,#05333a 0,var(--night) 100%);
+  background-blend-mode:normal}
+body:not(.hg-home) .site-head::after{display:block;content:"";position:absolute;inset-inline:0;top:100%;height:22px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(6,48,58,.5) 0,rgba(6,48,58,.2) 55%,rgba(6,48,58,0) 100%);filter:none;bottom:auto}
+/* בעמודי מדור עם באנר: מעבר ארוך ורך יותר אל האיור */
+body:not(.hg-home):has(.hg-section-banner) .site-head::after{height:56px;background:linear-gradient(180deg,rgba(6,48,58,.96) 0,rgba(6,48,58,.78) 22%,rgba(6,48,58,.42) 52%,rgba(6,48,58,.14) 80%,rgba(6,48,58,0) 100%)}
+/* הבאנר: האיור גלוי, הצללה ממוקדת מאחורי הטקסט בלבד ומעבר עדין לשמנת */
+body:not(.hg-home) .hg-section-banner{position:relative;isolation:isolate;overflow:hidden;align-items:center;
+  min-height:clamp(150px,24vw,230px);padding:30px 16px 50px;background-color:var(--night);background-size:cover;background-position:center}
+body:not(.hg-home) .hg-section-banner--games{background-image:var(--holiday-games)}
+body:not(.hg-home) .hg-section-banner--craft{background-image:var(--holiday-craft)}
+body:not(.hg-home) .hg-section-banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 72% 58% at 50% 46%,rgba(5,38,44,.78) 0,rgba(5,38,44,.64) 45%,rgba(5,38,44,.2) 78%,rgba(5,38,44,0) 100%)}
+body:not(.hg-home) .hg-section-banner::after{content:"";position:absolute;inset-inline:0;bottom:0;height:44px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,246,236,0) 0,rgba(250,246,236,.55) 55%,var(--parch) 100%)}
+body:not(.hg-home) .hg-section-banner h1{color:#fff;text-shadow:0 1px 10px rgba(3,28,33,.85)}
+body:not(.hg-home) .hg-section-banner p{color:#fff6e0;text-shadow:0 0 6px rgba(3,28,33,.9),0 1px 2px rgba(3,28,33,.9);margin-top:6px}
+/* הדגשה זהובה עדינה מתחת לכותרות העמוד */
+body:not(.hg-home) .hg-section-banner h1::after,body:not(.hg-home) .page-title h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin:10px auto 0}
+body:not(.hg-home) .hg-section-banner p{margin-top:10px}
+
+/* 3. מרווחים: פחות שטחים ריקים, עדיפות לפעילויות */
+body:not(.hg-home) .crumbs{margin-top:22px}
+.hg-listing .crumbs{margin-top:12px}
+body:not(.hg-home) .hg-section-banner p,body:not(.hg-home) .page-title p{text-wrap:balance}
+body:not(.hg-home) .page-title{padding:14px 0 4px}
+.hg-listing .sections{padding:12px 0 10px}
+body:not(.hg-home) .notice--end{margin:14px auto 0}
+
+/* 2. כרטיסי פעילויות: שמנת חמה, מסגרת זהובה דקה, תמונה גדולה, גובה אחיד ואייקון בכפתור */
+.hg-listing .cards{align-items:stretch}
+.hg-listing .card{background:var(--card-bg);border:1px solid var(--card-line);box-shadow:0 6px 16px rgba(35,67,71,.07),0 0 0 3px rgba(229,179,79,.07)}
+.hg-listing a.card:hover{border-color:var(--gold);box-shadow:0 10px 24px rgba(35,67,71,.13),0 0 0 3px rgba(229,179,79,.16)}
+.hg-listing .card-art{background:#efe3c6}
+.hg-listing .card .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hg-listing .card .btn::before{content:"";flex:none;width:1.15em;height:1.15em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z' transform='translate(24 0) scale(-1 1)'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=play] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=search] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E")}
+.hg-listing .card[data-ic=palette] .btn::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/%3E%3C/svg%3E")}
+
+/* 4. "האתר גדל והולך": הודעה קומפקטית ועדינה בעמודים הפנימיים */
+body:not(.hg-home) .notice,body:not(.hg-home) .notice--small{padding:7px 12px;gap:8px;border-radius:12px;background:#fffaf0;border:1px solid var(--card-line);max-width:640px}
+body:not(.hg-home) .notice img,body:not(.hg-home) .notice--small img{width:22px;height:22px}
+body:not(.hg-home) .notice strong{font-size:.9rem}
+body:not(.hg-home) .notice p,body:not(.hg-home) .notice--small p{font-size:.86rem;line-height:1.45}
+@media(max-width:900px){
+  body:not(.hg-home) .hg-section-banner::before{background:radial-gradient(ellipse 105% 70% at 50% 48%,rgba(5,38,44,.8) 0,rgba(5,38,44,.7) 52%,rgba(5,38,44,.22) 84%,rgba(5,38,44,0) 100%)}
+}
+@media(max-width:600px){
+  body:not(.hg-home) .hg-section-banner{min-height:150px;padding:26px 14px 46px}
+  body:not(.hg-home) .hg-section-banner h1{font-size:clamp(1.85rem,8vw,2.3rem)}
+  body:not(.hg-home) .hg-section-banner p{font-size:.98rem;line-height:1.45}
+}
+@media print{body:not(.hg-home) .site-head::after,body:not(.hg-home) .hg-section-banner::before,body:not(.hg-home) .hg-section-banner::after{display:none}}
+
+/* ===== חנוכיית זהב v3 (design/menorah-v3): השלמות לחנוכייה החדשה. כללי flick/glow/lit/offscreen נשארים כפי שהיו ===== */
+#menorah-art .mn-v3{display:block;width:100%;height:auto;overflow:visible}
+#menorah-art .mn3-reflection{opacity:clamp(.14,calc(var(--n,1) * .105),.95);transition:opacity .8s ease}
+@media(prefers-reduced-motion:reduce){#menorah-art .mn3-reflection{transition:none}}
+/* הנכס החדש גבוה יותר מהישן (1278×1459): רוחב מותאם כדי שגובה הפתיחה לא יגדל */
+.hg-home .hero-art{width:min(184px,52vw)}
+.hg-home .hero-scene{padding-bottom:22px}
+.hg-home .menorah.mn-v3{filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@media(min-width:760px){.hg-home .hero-art{width:clamp(240px,19.5vw,280px)}.hg-home .hero-scene{padding-bottom:40px}}
+@media(max-height:480px) and (orientation:landscape){.hg-home .hero-art{width:min(150px,30vh)}}
+
+/* ---------- משחק "סופגנייה נגד סביבון": כרטיס עם תמונת שער 4:3 (הכותרת מופיעה בתמונה, לא חותכים) ---------- */
+.card--cover .card-art{aspect-ratio:4/3}
+/* ארבעה כרטיסים במדור: 2×2 בנייד ובטאבלט, שורה אחת בשולחן עבודה (בלי כרטיס בודד בשורה האחרונה) */
+@media(min-width:600px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(4,minmax(0,1fr))}}

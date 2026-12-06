@@ -2,15 +2,16 @@
   'use strict';
   // סדר הרשימה כאן הוא הסדר הנכון של הסיפור.
   var STEPS = [
-    { img: 's1', title: 'הגזרות', text: 'מלכות יוון גזרה גזרות על עם ישראל, ונכנסה להיכל וטימאה את השמנים.' },
-    { img: 's2', title: 'הניצחון', text: 'החשמונאים נלחמו, ובעזרת ה׳ ניצחו: ״רבים ביד מעטים״.' },
-    { img: 's3', title: 'טיהור ההיכל', text: 'נכנסו להיכל וטיהרו אותו.' },
-    { img: 's4', title: 'פך השמן', text: 'חיפשו שמן טהור ומצאו פך אחד, חתום בחותמו של כהן גדול, ובו שמן ליום אחד.' },
-    { img: 's5', title: 'הנס', text: 'הדליקו את המנורה, ונעשה נס: השמן דלק שמונה ימים.' },
-    { img: 's6', title: 'הלל והודאה', text: 'בשנה שלאחר מכן קבעו חכמים את הימים האלה להלל ולהודאה.' }
+    { img: 'story-01', title: 'הגזרות', text: 'מלכות יוון גזרה גזרות על עם ישראל, ונכנסה להיכל וטימאה את השמנים.' },
+    { img: 'story-02', title: 'הניצחון', text: 'החשמונאים נלחמו, ובעזרת ה׳ ניצחו: ״רבים ביד מעטים״.' },
+    { img: 'story-03', title: 'טיהור ההיכל', text: 'נכנסו להיכל וטיהרו אותו.' },
+    { img: 'story-04', title: 'פך השמן', text: 'חיפשו שמן טהור ומצאו פך אחד, חתום בחותמו של כהן גדול, ובו שמן ליום אחד.' },
+    { img: 'story-05', title: 'הנס', text: 'הדליקו את המנורה, ונעשה נס: השמן דלק שמונה ימים.' },
+    { img: 'story-06', title: 'הלל והודאה', text: 'בשנה שלאחר מכן קבעו חכמים את הימים האלה להלל ולהודאה.' }
   ];
   var N = STEPS.length;
-  var IMG = '../../assets/img/story/';
+  var IMG = '../../assets/img/redesign-v2/';
+  function src(c) { return IMG + STEPS[c].img + '.webp'; }   // תמונות הסיפור story-01..06 (webp)
   var stripEl = document.getElementById('strip'), trayEl = document.getElementById('tray'),
       msgEl = document.getElementById('msg'), doneEl = document.getElementById('done'),
       listEl = document.getElementById('story-list');
@@ -41,7 +42,7 @@
       if (card === null) {
         b.textContent = i + 1; b.setAttribute('aria-label', 'מקום ' + (i + 1) + ': ריק');
       } else {
-        b.innerHTML = '<img src="' + IMG + STEPS[card].img + '.svg" alt=""><span class="n">' + (i + 1) + '</span>';
+        b.innerHTML = '<img src="' + src(card) + '" alt=""><span class="n">' + (i + 1) + '</span>';
         b.setAttribute('aria-label', 'מקום ' + (i + 1) + ': ' + STEPS[card].title + (locked[i] ? ' (במקום הנכון)' : ' – הקישו כדי להחזיר'));
       }
       b.dataset.i = i;
@@ -52,7 +53,7 @@
     tray.forEach(function (c) {
       var b = el('button', 'tcard');
       b.type = 'button';
-      b.innerHTML = '<img src="' + IMG + STEPS[c].img + '.svg" alt=""><b>' + STEPS[c].title + '</b><span>' + STEPS[c].text + '</span>';
+      b.innerHTML = '<img src="' + src(c) + '" alt=""><b>' + STEPS[c].title + '</b><span>' + STEPS[c].text + '</span>';
       b.addEventListener('click', function () { onCard(c); });
       trayEl.appendChild(b);
     });
@@ -101,7 +102,7 @@
     say('מעולה! כל התמונות במקום.', 'ok');
     listEl.innerHTML = '';
     STEPS.forEach(function (s) {
-      listEl.appendChild(el('li', '', '<img src="' + IMG + s.img + '.svg" alt=""><div><b>' + s.title + '</b><span>' + s.text + '</span></div>'));
+      listEl.appendChild(el('li', '', '<img src="' + IMG + s.img + '.webp" alt=""><div><b>' + s.title + '</b><span>' + s.text + '</span></div>'));
     });
     doneEl.hidden = false;
     setTimeout(function () { doneEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);

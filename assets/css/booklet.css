@@ -66,3 +66,20 @@
 }
 .bk-page figcaption{margin-top:10px;text-align:center;font-size:.92rem;color:var(--ink-soft);font-weight:700}
 .bk-credit{text-align:center;margin:22px 0 0;font-family:var(--display);font-size:1.15rem;color:var(--teal)}
+
+/* Clean holiday booklet cards, preserving PDF and reader links */
+.booklets-sec {padding:20px 0 12px}
+.booklets-sec h2 {margin-bottom:16px}
+.booklet {background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow);border-radius:var(--radius);gap:18px;padding:20px}
+.booklet-cover {transform:none;box-shadow:0 6px 20px #18353c24;width:min(185px,54vw);border-radius:8px}
+.booklet-cover:hover {transform:translateY(-2px);box-shadow:0 8px 22px #18353c30}
+.booklet-kicker {background:#f5e8cd;color:var(--ink);box-shadow:none;font-size:.85rem}
+.booklet h3 {color:var(--night);font-size:clamp(1.5rem,5vw,2.3rem);text-shadow:none}
+.booklet-desc {font-size:1rem;font-weight:400}
+.booklet-credit {font:600 .95rem var(--body)}
+.booklet-actions {gap:10px;margin-top:14px}
+.booklet-meta {margin-top:12px;font-size:.8rem}
+.bk-nav a {background:var(--gold-l);color:var(--night);box-shadow:none}
+.bk-page img {border:1px solid #e8dfd0;box-shadow:var(--shadow)}
+@media(min-width:760px){.booklet{grid-template-columns:minmax(0,220px) minmax(0,1fr);padding:26px 32px;text-align:start}.booklet-cover{width:min(190px,100%)}}
+@media(max-width:480px){.booklet-actions .btn {min-height:44px;font-size:.95rem}}

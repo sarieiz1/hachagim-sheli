@@ -5,7 +5,7 @@
 
 ## מבנה
 ```
-index.html                  עמוד הבית (חנוכה תשפ״ז)
+index.html                  עמוד הבית (חנוכה)
 booklets/<חג-שנה>/          חוברת חג: booklet.pdf (הקובץ המקורי, ללא שינוי), cover*.webp, page-N.webp ועמוד העיון index.html
 tools/add-booklet.py        יוצר תיקיית חוברת חדשה מקובץ PDF
 tests/booklet.e2e.js        בדיקת דפדפן לכפתורי החוברת בנייד ובמחשב
@@ -15,7 +15,9 @@ tests/menorah.test.js, tests/menorah.e2e.js   בדיקות הלוגיקה והח
 stories/index.html          מדור "משחקים לחנוכה"
 stories/story-order/        משחק סידור הסיפור (index.html + game.js)
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
-assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
+assets/games/guardians/v4/  ששת הדמויות והסלע (WebP שקוף; בשימוש המשחק). v4/background.webp אינו בשימוש עוד
+assets/games/guardians/v5/  רקע הלוח: background-landscape.webp ו-background-portrait.webp (נבחר ב-CSS לפי יחס הלוח). קובצי ה-SVG המקוריים בתיקייה שמעליה נשמרו כגיבוי
+tests/guardians.e2e.js      בדיקות המשחק (Playwright): node tests/guardians.e2e.js
 stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
 stories/tic-tac-toe/        משחק "סופגנייה נגד סביבון – שלושה בשורה" (core.js: לוגיקה ומחשב, ניתנת לבדיקה ב-Node; game.js: ממשק, אנימציות וצליל)
 assets/games/tictactoe/     נכסי המשחק (WebP בלבד: שער, דמויות, איורי ניצחון/תיקו, מסגרת הלוח, טקסטורת משבצת)
@@ -30,10 +32,18 @@ assets/coloring/            דפי הצביעה (PNG), תמונות מקדימו
 assets/css/craft.css        עיצוב הגלריה, מסך הצביעה וההדפסה
 tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
 tests/coloring.e2e.js       בדיקות דפדפן מלאות (Playwright): node tests/coloring.e2e.js
-assets/css/site.css         העיצוב המשותף     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
+assets/js/site-config.js    הגדרות משותפות: מבנה תפריט הניווט (HG.menu), קישורי יצירת קשר ואייקונים. המקום היחיד לעדכון
+assets/js/site-nav.js       תפריט ניווט צדדי נשלף (המבורגר בראש העמוד). נבנה מ-HG.menu; מסמן את העמוד הנוכחי ופותח את הקבוצה שלו. לא נטען במסך הצביעה, מוסתר בזמן משחק ומודפס
+tests/nav.e2e.js            בדיקת דפדפן לתפריט: node tests/nav.e2e.js
+assets/js/site-footer.js    אזור "נשארים מחוברים / נשמח לשמוע מכם" המשותף (קישורי וואטסאפ, מייל ונוסח: עורכים רק שם). בכל עמוד תוכן: <div id="hg-connect"></div> לפני <footer class="site-foot"> ושלושה תגי defer בסדר: site-config.js, site-footer.js, site-nav.js. לא נכלל במסכי משחק/צביעה במסך מלא ולא מודפס
+assets/css/site.css         העיצוב המשותף (כולל עיצוב אזור ה-footer המשותף)     assets/css/game.css, guardians.css, wordsearch.css  עיצוב המשחקים
 assets/img/                 לוגו, איורים (SVG), תמונת שיתוף
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
+
+## תפריט הניווט והוספת חג או מדור
+התפריט נבנה מ-`HG.menu` בראש `assets/js/site-config.js`, בלי שנה בשמות. חג חדש: אובייקט חדש ב-`HG.menu` עם `children` משלו. מדור או תת-מדור: פריט ב-`children` עם `href` יחסי לשורש האתר ו-`icon` מתוך `HG.icons`.
+מוסיפים רק מה שיש לו תוכן פעיל. אין צורך לגעת בעמודים: תפריט, סימון העמוד הנוכחי ופתיחת הקבוצה מתעדכנים אוטומטית. עמוד תוכן חדש צריך את שלושת תגי הסקריפט (ראו למעלה).
 
 ## הוספת פעילות
 1. תיקייה חדשה תחת תיקיית המדור, למשל `stories/<שם-הפעילות>/index.html` (מעתיקים עמוד פעילות קיים).
@@ -63,5 +73,9 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 2. מוסיפים רשומה ל-`assets/coloring/pages.json`:
    `{ "id": "my-page", "file": "my-page.png", "thumb": "thumbs/my-page.webp", "title_he": "שם הציור", "difficulty": "קל", "category": "hanukkah" }`
    רמות הקושי המוכרות: קל, קל-בינוני, בינוני, בינוני-מתקדם, מתקדם. אין צורך לשנות קוד.
-3. אם ציור מסוים דולף צבע דרך פער גדול בקו, אפשר להוסיף לרשומה `"gapClose": 2` (סוגר פערים גדולים יותר).
+3. אם ציור מסוים דולף צבע דרך פער גדול בקו, יש שתי דרכים:
+   - להוסיף לרשומה `"gapClose": 2` (סוגר פערים גדולים יותר מהציור עצמו), או
+   - לצרף **מסכת גבולות** נפרדת ולהוסיף `"mask_file": "masks/שם.png"` (שחור 0 = מחסום, לבן 255 = שטח למילוי, באותן מידות כמו הציור). אז האיור מוצג ומודפס ללא שינוי (כולל החלקת קצוות), ואזורי המילוי נקבעים רק מהמסכה, בלי עיבוד נוסף. המסכה לא מוצגת לילד.
+   הציור המקורי מוצג בשכבת multiply מעל הצבע, כך שהקווים תמיד מעל ולא נמחקים.
+4. כשמחליפים תמונות קיימות, מעלים את `"version"` בראש `pages.json` כדי שהדפדפנים יטענו את הנכסים החדשים.
 הציורים שנצבעו נשמרים במכשיר של כל ילד/ה בלבד (IndexedDB), בלי שום שליחה החוצה.
