@@ -24,7 +24,7 @@
       list.setAttribute('data-count', secs.length);
       // כרטיס רגיל של האתר (אותם רכיבים כמו בעמודי "משחקים" ו"פינת היצירה")
       secs.forEach(function (s, i) {
-        var art = el('span', { class: 'card-art' }, [el('img', { src: new URL(s.image, src).href, width: 640, height: 360, alt: '', 'aria-hidden': 'true', decoding: 'async', loading: i < 2 ? 'eager' : 'lazy' })]);
+        var art = el('span', { class: 'card-art' }, [el('img', { src: new URL(s.image, src).href, width: 960, height: 540, alt: '', 'aria-hidden': 'true', decoding: 'async', loading: i < 2 ? 'eager' : 'lazy' })]);
         var sub = [s.subtitle, s.description].filter(Boolean).join(' · ');
         list.appendChild(el('a', { class: 'card', href: new URL(s.href, src).href, 'data-section': s.id }, [
           art,

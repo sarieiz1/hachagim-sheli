@@ -1,8 +1,6 @@
 /* "אוצרות החג" – מדור רגיל של האתר: הבאנר, שביל הלחם והכרטיסים הם הרכיבים המשותפים של site.css (.hg-section-banner, .crumbs, .cards/.card).
    כאן רק מה שמיוחד לתוכן: תמונת הבאנר (נקבעת בעמוד עצמו ומתעדכנת מ-hub.json) ושתי שורות טקסט קטנות. */
 body:not(.hg-home) .hg-section-banner--treasures{background-position:center 38%}
-.tr-intro{margin:0 auto 18px;max-width:36em;text-align:center;color:var(--ink-soft);text-wrap:balance}
-.tr-intro:empty{display:none}
 .tr-meta{font-weight:700;color:var(--teal)}
 .tr-note{margin:18px auto 0;text-align:center;font-size:.88rem;color:var(--ink-soft)}
 .tr-error{text-align:center;grid-column:1/-1}

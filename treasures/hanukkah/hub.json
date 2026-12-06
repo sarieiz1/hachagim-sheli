@@ -3,7 +3,6 @@
   "holidayId": "hanukkah",
   "title": "אוצרות החג",
   "subtitle": "עולם של ידע, גילויים וסיפורים מרתקים",
-  "intro": "כאן מגלים את החג לעומק: שאלות מסקרנות, תשובות עם מראי מקום מדויקים והרחבות לכל מי שרוצה לדעת עוד.",
   "hero": {
     "src": "assets/hero-1200.webp",
     "src640": "assets/hero-640.webp",
@@ -19,7 +18,7 @@
       "description": "בחרו שאלה, לחצו וגלו משהו חדש על חנוכה.",
       "meta": "50 שאלות מסקרנות · 7 קטגוריות",
       "href": "hayadata/",
-      "image": "hayadata/data/assets/illustrations/hanukkah-12.webp",
+      "image": "assets/hayadata-card-960.webp",
       "cta": "כניסה למדור"
     }
   ]
