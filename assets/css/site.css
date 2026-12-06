@@ -203,3 +203,11 @@ a.card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 3p
 .notice--small p{font-size:.95rem;margin-top:2px}
 .notice + .hero{padding-top:22px}
 .notice + .crumbs{margin-top:16px}
+
+/* ---------- מדור משחקים: ארבעה כרטיסים (2×2 במסך רחב), כרטיס עם תמונת שער 4:3 ---------- */
+@media(min-width:640px){.cards--quad{grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px}}
+.cards--quad .card{display:flex;flex-direction:column;align-items:center}
+.cards--quad .card-art{align-self:stretch}
+.cards--quad .card-sub{margin-bottom:16px}
+.cards--quad .btn{margin-top:auto}
+.card--cover .card-art{margin-bottom:0}

@@ -17,6 +17,11 @@ stories/story-order/        משחק סידור הסיפור (index.html + game.
 stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמונאים" (index.html + game.js)
 assets/games/guardians/     הדמויות, הסלעים והרקע של המשחק
 stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
+stories/tic-tac-toe/        משחק "סופגנייה נגד סביבון – שלושה בשורה" (core.js: לוגיקה ומחשב, ניתנת לבדיקה ב-Node; game.js: ממשק, אנימציות וצליל)
+assets/games/tictactoe/     נכסי המשחק (WebP בלבד: שער, דמויות, איורי ניצחון/תיקו, מסגרת הלוח, טקסטורת משבצת)
+assets/css/tictactoe.css    עיצוב המשחק
+tests/tictactoe.test.js     בדיקות לוגיקה: node tests/tictactoe.test.js
+tests/tictactoe.e2e.js      בדיקות דפדפן (Playwright): node tests/tictactoe.e2e.js [תיקיית צילומי מסך]
 tests/wordsearch.test.js    בדיקות אוטומטיות ליצירת הלוחות: node tests/wordsearch.test.js
 craft/index.html            מדור "פינת היצירה": עמוד פעילויות (כרגע כרטיס אחד: דפי צביעה). common.js משותף לפעילויות היצירה
 craft/coloring/            "דפי צביעה": הגלריה (index.html, gallery.js)
