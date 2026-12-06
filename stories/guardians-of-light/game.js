@@ -1,18 +1,19 @@
 (function () {
   'use strict';
 
-  var ASSETS = '../../assets/games/guardians/';
+  var ASSETS = '../../assets/games/guardians/v4/';      // ששת הספרייטים והסלע
+  var BG = '../../assets/games/guardians/v5/';          // רקע הלוח: גרסת רוחב ופורטרט (נבחרת ב-CSS לפי יחס הלוח)
   var GAME_SECONDS = 45, MAX_SECONDS = 60, OIL_BONUS = 5, COUNTDOWN_MS = 3000;
   var STORE_KEY = 'hachagim.guardians.v1';
 
   // סוגי הדמויות. dur = מכפיל משך ההופעה.
   var TYPES = {
-    soldier:   { img: 'soldier.svg',        label: 'חייל',                    pts: 10, dur: 1 },
-    commander: { img: 'commander.svg',      label: 'מפקד',                    pts: 30, dur: 1 },
-    shield:    { img: 'shield-soldier.svg', label: 'חייל עם מגן, שתי לחיצות', pts: 20, dur: 1.4 },
-    oil:       { img: 'oil-bonus.svg',      label: 'פך שמן, בונוס זמן',       pts: 0,  dur: 1 },
-    hasmonean: { img: 'hasmonean.svg',      label: 'חשמונאי, לא ללחוץ',       pts: 0,  dur: 1 },
-    elephant:  { img: 'elephant.svg',       label: 'פיל, לא ללחוץ',           pts: 0,  dur: 1.5 }
+    soldier:   { img: 'soldier.webp',        label: 'חייל',                    pts: 10, dur: 1 },
+    commander: { img: 'commander.webp',      label: 'מפקד',                    pts: 30, dur: 1 },
+    shield:    { img: 'shield-soldier.webp', label: 'חייל עם מגן, שתי לחיצות', pts: 20, dur: 1.4 },
+    oil:       { img: 'oil-bonus.webp',      label: 'פך שמן, בונוס זמן',       pts: 0,  dur: 1 },
+    hasmonean: { img: 'hasmonean.webp',      label: 'חשמונאי, לא ללחוץ',       pts: 0,  dur: 1 },
+    elephant:  { img: 'elephant.webp',       label: 'פיל, לא ללחוץ',           pts: 0,  dur: 1.5 }
   };
 
   var LEVELS = {
@@ -87,7 +88,8 @@
   // ---------- בניית הלוח ----------
   var preloaded = [];
   Object.keys(TYPES).forEach(function (k) { var i = new Image(); i.src = ASSETS + TYPES[k].img; preloaded.push(i); });
-  ['rock.svg', 'background.svg'].forEach(function (n) { var i = new Image(); i.src = ASSETS + n; preloaded.push(i); });
+  var i0 = new Image(); i0.src = ASSETS + 'rock.webp'; preloaded.push(i0);
+  ['background-landscape.webp', 'background-portrait.webp'].forEach(function (n) { var i = new Image(); i.src = BG + n; preloaded.push(i); });   // שניהם, כדי ששינוי כיוון מסך לא יגרום להבהוב
 
   function buildBoard() {
     board.querySelectorAll('.hole').forEach(function (n) { n.remove(); });
@@ -97,7 +99,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'hole'; b.dataset.i = i; b.dataset.phase = 'empty';
       b.innerHTML = '<img class="char" alt="" draggable="false"><span class="dust"><i></i><i></i><i></i><i></i></span>' +
-                    '<img class="rock" src="' + ASSETS + 'rock.svg" alt="" draggable="false">';
+                    '<img class="rock" src="' + ASSETS + 'rock.webp" alt="" draggable="false">';
       b.setAttribute('aria-label', 'סלע ' + (i + 1) + ': ריק');
       board.insertBefore(b, fx);
       holes.push({ i: i, el: b, img: b.querySelector('.char'), type: null, phase: 'empty', age: 0, life: 0, t: 0, done: false, shield: false });
@@ -323,7 +325,7 @@
     if (isNew) { best[level] = score; save(); showBests(); }
     $('end-reason').textContent = reason === 'hearts' ? 'נגמרו הלבבות, אבל עשיתם נהדר!' : 'נגמר הזמן!';
     $('end-score').textContent = score;
-    $('end-best').textContent = 'השיא ברמה "' + cfg.name + '": ' + best[level] ;
+    $('end-best').textContent = 'השיא ברמה "' + cfg.name + '": ' + (best[level] || 0);
     $('end-new').hidden = !(isNew && score > 0);
     ovEnd.classList.add('show'); SND.end();
     $('e-again').focus({ preventScroll: true });

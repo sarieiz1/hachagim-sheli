@@ -4,7 +4,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 const IL = s => Date.parse(s + '+02:00'); // שעון חורף בישראל
 const at = (s, phase, n) => { const r = M.compute(IL(s)); ok(r.phase === phase && r.candles === n, `${s} → ${phase}/${n} (got ${r.phase}/${r.candles})`); };
 
-// חנוכה תשפ״ז: כ״ה בכסלו = שבת 5.12.2026; הנר הראשון נדלק בערב שישי 4.12 (כ״ד בכסלו)
+// חנוכה: כ״ה בכסלו = שבת 5.12.2026; הנר הראשון נדלק בערב שישי 4.12 (כ״ד בכסלו)
 const ss = new Date(M.sunset(Date.UTC(2026, 11, 4, 12))).toISOString();
 ok(ss >= '2026-12-04T14:25' && ss <= '2026-12-04T14:50', 'Jerusalem sunset on 4.12.2026 ≈ 16:37 local (got ' + ss + ' UTC)');
 ok(new Date(M.chanukahStart(5787)).toISOString().slice(0, 10) === '2026-12-05', '25 Kislev 5787 = 2026-12-05');

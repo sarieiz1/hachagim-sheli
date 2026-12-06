@@ -68,3 +68,19 @@
   clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .strip{max-width:640px;margin-inline:auto}
+
+
+/* Option 3: keep the story cards and placement feedback, remove ornamental borders. */
+.strip-wrap{background:var(--parch)}
+.strip{background:var(--night);border:0;box-shadow:var(--shadow)}
+.slot{border:1px dashed #ffdf9b99}
+.slot.filled{border:2px solid var(--gold)}
+.slot.locked{box-shadow:0 0 0 2px #87ce9c}
+.slot.wrong{border-color:#ff7a90;box-shadow:0 0 0 3px #ff7a90}
+.tcard{background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow);border-radius:16px}
+.tcard:hover{transform:translateY(-2px)}
+.tcard img,.story-list img{border:0}
+.tcard b,.story-list b{font:800 1.06rem/1.3 var(--body);color:var(--night)}
+.story-list li{background:var(--parch-l);border:var(--ui-border);box-shadow:var(--shadow)}
+.story-list li::before{box-shadow:none;background:var(--teal);color:white}
+.done h2{text-shadow:none;color:var(--night)}
