@@ -41,7 +41,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 
   // ---- כל עמודי התוכן: כפתור אחד לכל היותר, בלי כפילות ----
   const ctx1 = await b.newContext({ viewport: { width: 390, height: 800 } }); const p1 = await ctx1.newPage();
-  for (const pg of ['', 'booklets/chanukah-5787/', 'stories/', 'stories/story-order/', 'stories/guardians-of-light/', 'stories/word-search/', 'stories/tic-tac-toe/', 'craft/', 'craft/coloring/']) {
+  for (const pg of ['', 'booklets/chanukah-5787/', 'stories/', 'stories/story-order/', 'stories/guardians-of-light/', 'stories/word-search/', 'stories/tic-tac-toe/', 'craft/', 'craft/coloring/', 'craft/bakery/']) {
     await p1.goto(BASE + pg); const n = await p1.locator('.hg-share-btn').count();
     ok(n === 1, `${pg || 'home'}: exactly one share button (${n})`);
     const order = await p1.evaluate(() => { const c = document.querySelector('.hg-connect'); const k = [...c.querySelectorAll('.hg-strip,.hg-share,.hg-credit')].map(x => x.className.split(' ')[0]); return k.join(','); });

@@ -1,0 +1,170 @@
+{
+  "title": "מאפיית הסופגניות",
+  "cover": "cover.webp",
+  "bundles": {
+    "color": "print/bakery-color.pdf",
+    "coloring": "print/bakery-coloring.pdf"
+  },
+  "pages": [
+    {
+      "id": "01-bases",
+      "number": "1",
+      "title": "בסיסי סופגניות",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/01-bases.pdf",
+          "preview": "previews/color/01-bases.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/01-bases.pdf",
+          "preview": "previews/coloring/01-bases.webp"
+        }
+      }
+    },
+    {
+      "id": "02-toppings",
+      "number": "2",
+      "title": "ציפויים ומילויים",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/02-toppings.pdf",
+          "preview": "previews/color/02-toppings.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/02-toppings.pdf",
+          "preview": "previews/coloring/02-toppings.webp"
+        }
+      }
+    },
+    {
+      "id": "03-special-toppings",
+      "number": "3",
+      "title": "ציפויים מיוחדים",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/03-special-toppings.pdf",
+          "preview": "previews/color/03-special-toppings.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/03-special-toppings.pdf",
+          "preview": "previews/coloring/03-special-toppings.webp"
+        }
+      }
+    },
+    {
+      "id": "04-decorations",
+      "number": "4",
+      "title": "קישוטים ותוספות",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/04-decorations.pdf",
+          "preview": "previews/color/04-decorations.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/04-decorations.pdf",
+          "preview": "previews/coloring/04-decorations.webp"
+        }
+      }
+    },
+    {
+      "id": "05-shop",
+      "number": "5",
+      "title": "המאפייה שלי – חלון ראווה",
+      "orientation": "landscape",
+      "variants": {
+        "color": {
+          "pdf": "print/color/05-shop.pdf",
+          "preview": "previews/color/05-shop.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/05-shop.pdf",
+          "preview": "previews/coloring/05-shop.webp"
+        }
+      }
+    },
+    {
+      "id": "06-box",
+      "number": "6",
+      "title": "קופסת סופגניות להרכבה",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/06-box.pdf",
+          "preview": "previews/color/06-box.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/06-box.pdf",
+          "preview": "previews/coloring/06-box.webp"
+        }
+      }
+    },
+    {
+      "id": "06b-single-box",
+      "number": "6ב",
+      "title": "קופסאות אישיות",
+      "orientation": "landscape",
+      "variants": {
+        "color": {
+          "pdf": "print/color/06b-single-box.pdf",
+          "preview": "previews/color/06b-single-box.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/06b-single-box.pdf",
+          "preview": "previews/coloring/06b-single-box.webp"
+        }
+      }
+    },
+    {
+      "id": "07-orders",
+      "number": "7",
+      "title": "הזמנות מהלקוחות",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/07-orders.pdf",
+          "preview": "previews/color/07-orders.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/07-orders.pdf",
+          "preview": "previews/coloring/07-orders.webp"
+        }
+      }
+    },
+    {
+      "id": "07b-advanced-orders",
+      "number": "7ב",
+      "title": "הזמנות מאתגרות",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/07b-advanced-orders.pdf",
+          "preview": "previews/color/07b-advanced-orders.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/07b-advanced-orders.pdf",
+          "preview": "previews/coloring/07b-advanced-orders.webp"
+        }
+      }
+    },
+    {
+      "id": "08-coins",
+      "number": "8",
+      "title": "מטבעות המאפייה",
+      "orientation": "portrait",
+      "variants": {
+        "color": {
+          "pdf": "print/color/08-coins.pdf",
+          "preview": "previews/color/08-coins.webp"
+        },
+        "coloring": {
+          "pdf": "print/coloring/08-coins.pdf",
+          "preview": "previews/coloring/08-coins.webp"
+        }
+      }
+    }
+  ]
+}

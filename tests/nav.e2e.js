@@ -2,9 +2,9 @@
 const { chromium } = require('playwright');
 const start = require('./static-server.js');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
-const PAGES = ['', 'booklets/chanukah-5787/', 'stories/', 'stories/story-order/', 'stories/guardians-of-light/', 'stories/word-search/', 'stories/tic-tac-toe/', 'craft/', 'craft/coloring/', 'treasures/hanukkah/', 'treasures/hanukkah/hayadata/'];
+const PAGES = ['', 'booklets/chanukah-5787/', 'stories/', 'stories/story-order/', 'stories/guardians-of-light/', 'stories/word-search/', 'stories/tic-tac-toe/', 'craft/', 'craft/coloring/', 'craft/bakery/', 'treasures/hanukkah/', 'treasures/hanukkah/hayadata/'];
 // הפריט שאמור להיות מסומן בכל עמוד (לפי הכותרת בתפריט)
-const CURRENT = { '': 'עמוד הבית', 'booklets/chanukah-5787/': 'חוברת החג', 'stories/': 'משחקים וחידות', 'stories/story-order/': 'סדרו את סיפור החנוכה', 'stories/guardians-of-light/': 'מגיני האור', 'stories/word-search/': 'תפזורת האוצרות', 'stories/tic-tac-toe/': 'סופגנייה נגד סביבון', 'craft/': 'פינת היצירה', 'craft/coloring/': 'דפי צביעה', 'treasures/hanukkah/': 'אוצרות החג', 'treasures/hanukkah/hayadata/': 'הידעת?' };
+const CURRENT = { '': 'עמוד הבית', 'booklets/chanukah-5787/': 'חוברת החג', 'stories/': 'משחקים וחידות', 'stories/story-order/': 'סדרו את סיפור החנוכה', 'stories/guardians-of-light/': 'מגיני האור', 'stories/word-search/': 'תפזורת האוצרות', 'stories/tic-tac-toe/': 'סופגנייה נגד סביבון', 'craft/': 'פינת היצירה', 'craft/coloring/': 'דפי צביעה', 'craft/bakery/': 'מאפיית הסופגניות', 'treasures/hanukkah/': 'אוצרות החג', 'treasures/hanukkah/hayadata/': 'הידעת?' };
 
 (async () => {
   let srv, BASE = process.env.BASE;
@@ -56,7 +56,7 @@ const CURRENT = { '': 'עמוד הבית', 'booklets/chanukah-5787/': 'חובר�
     ok(foot[0].t === '_blank' && foot[1].t === '_blank' && /noopener/.test(foot[0].r + foot[1].r), T('WhatsApp links open in new tab'));
     ok(foot[0].h.startsWith('https://chat.whatsapp.com/Hq4MWF9PfyI1gErUv2OjFJ') && foot[1].h.startsWith('https://wa.me/972547119447?text=') && foot[2].h.startsWith('mailto:sarieiz18@gmail.com?subject='), T('link targets'));
     const menuLinks = await p.$$eval('#hg-drawer nav a', a => a.map(x => x.href));
-    ok(menuLinks.length === 11, T(`menu has 11 links: home, booklet, games + 4 games, craft + coloring, treasures + hayadata (${menuLinks.length})`));
+    ok(menuLinks.length === 12, T(`menu has 12 links: home, booklet, games + 4 games, craft + coloring + bakery, treasures + hayadata (${menuLinks.length})`));
     for (const u of menuLinks) { const r = await p.request.get(u); ok(r.status() === 200, T(`menu link ok ${r.status()} ${u.replace(BASE, '/')}`)); }
     ok(!/[0-9]{4}|תשפ/.test(await p.locator('#hg-drawer nav').innerText()), T('no year in menu labels'));
 

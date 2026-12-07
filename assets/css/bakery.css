@@ -1,0 +1,43 @@
+/* מאפיית הסופגניות (פינת היצירה): חבילות להורדה, בורר גרסה וכרטיסי הדפים.
+   נשען על רכיבי site.css ו-craft.css (cr-card, cr-art, cr-title, cr-acts, btn, panel, ribbon). כאן רק מה שחסר להם. */
+.bk-module{display:block}
+.bk-sec{padding:34px 0 10px;text-align:center}
+.bk-sec h2{margin-bottom:24px}
+.bk-sec h2 .ribbon{font-size:clamp(1.3rem,5vw,1.9rem)}
+.bk-sec .ic{width:1.2em;height:1.2em}
+
+/* חבילות מלאות */
+.bk-bundles{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:920px;margin-inline:auto}
+.bk-bundle{display:flex;align-items:center;gap:16px;padding:18px 16px;text-align:start}
+.bk-bundle-thumb{flex:none;display:block;width:92px;height:auto;aspect-ratio:368/520;object-fit:contain;background:#fff;border:2px solid var(--gold-dd);border-radius:10px;box-shadow:0 3px 8px rgba(40,20,0,.3)}
+.bk-bundle-body{min-width:0;flex:1}
+.bk-bundle h3{font-size:1.45rem;color:var(--burgundy);margin-bottom:6px}
+.bk-bundle p{margin:0 0 6px;font-weight:500;line-height:1.5}
+.bk-bundle .bk-meta{font-size:.9rem;color:var(--ink-soft);margin-bottom:12px}
+.bk-acts{display:flex;flex-wrap:wrap;gap:12px 10px}
+.bk-acts .btn{flex:1 1 130px;padding:.7em .9em}
+@media(max-width:380px){.bk-bundle{flex-direction:column;text-align:center}.bk-acts{justify-content:center}}
+
+/* בורר גרסה משותף (נשאר זמין בזמן הגלילה, גם בטלפון) */
+.bk-picker{position:sticky;top:8px;z-index:5;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:100%;margin:0 auto 26px;padding:8px 12px;border:3px solid var(--gold);border-radius:999px;
+  background:linear-gradient(180deg,#fffaf0,#fbefcd);box-shadow:inset 0 0 0 2px var(--parch-l),0 6px 14px rgba(74,44,12,.28)}
+.bk-picker legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bk-picker label{position:relative;display:block}
+.bk-picker input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bk-picker span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.3em;border-radius:999px;border:2px solid var(--gold-d);background:#fffaf0;color:var(--burgundy);font:700 1.05rem/1.1 var(--body);white-space:nowrap}
+.bk-picker input:checked + span{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--burgundy);box-shadow:0 0 0 2px var(--burgundy);color:var(--burgundy-d)}
+.bk-picker input:focus-visible + span{outline:3px solid var(--teal);outline-offset:3px}
+
+/* כרטיסי הדפים: טלפון = עמודה אחת; מחשב = שלוש עמודות, והדפים לרוחב תופסים שתיים (הסדר 1-10 נשמר בלי חורים) */
+.bk-grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);max-width:440px;margin-inline:auto;padding-bottom:36px}
+.bk-grid .cr-status{grid-column:1/-1}
+.bk-card .cr-art{aspect-ratio:368/520}
+.bk-card--land .cr-art{aspect-ratio:520/368}
+.bk-card .cr-level{margin-bottom:14px}
+.bk-num{margin:12px 0 0;font-weight:800;font-size:.92rem;color:var(--gold-dd)}
+.bk-card .cr-title{min-height:0;margin:2px 4px 4px}
+@media(min-width:860px){
+  .bk-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px}
+  .bk-card--land{grid-column:span 2}
+}
+@media(max-width:600px){.bk-picker{top:6px;padding:5px 8px;gap:6px;margin-bottom:20px}.bk-picker span{min-height:42px;font-size:.98rem;padding:0 1.05em}}

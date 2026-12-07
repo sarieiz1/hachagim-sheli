@@ -280,7 +280,7 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
     p = await open(br, '', { w: 1000, h: 900 }); await p.waitForTimeout(300);
     ok(await p.locator('a.card[href="craft/"]').count() === 1 && await p.locator('a.card[href="stories/"]').count() === 1, 'home: both section cards present (stories kept, craft added)');
     await p.click('a.card[href="craft/"]'); await p.waitForURL('**/craft/'); ok(await p.locator('h1').textContent() === 'פינת היצירה', 'home card opens the craft section');
-    ok(await p.locator('a.card').count() === 1 && await p.locator('.cr-card').count() === 0, 'craft section shows only a "coloring pages" card, not the gallery itself');
+    ok(await p.locator('a.card[href="coloring/"]').count() === 1 && await p.locator('a.card[href="bakery/"]').count() === 1 && await p.locator('.cr-card').count() === 0, 'craft section shows activity cards (coloring pages + bakery), not the gallery itself');
     await p.click('a.card[href="coloring/"]'); await p.waitForURL('**/craft/coloring/'); await p.waitForSelector('.cr-card'); ok(await p.locator('h1').textContent() === 'דפי צביעה' && await p.locator('.cr-card').count() === 10, 'clicking it opens the coloring-pages gallery');
     await p.goto(B + 'craft/color/?page=olive-harvest'); await p.waitForURL('**/craft/coloring/color/?page=olive-harvest'); await p.waitForSelector('html[data-ready]'); ok(true, 'old /craft/color/ link redirects to the new location');
     await p.ctx.close();

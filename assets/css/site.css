@@ -477,6 +477,7 @@ body{color:var(--ink)}
 .card-art{aspect-ratio:16/9;background:#e8dfc8;border-radius:0;display:block}
 .card-art img{width:100%;height:100%;object-fit:cover;object-position:center}
 .card-art img.art-guardians{object-position:50% 18%}
+.card-art img.art-bakery{object-position:50% 56%}
 .card .ribbon{font:800 clamp(1.05rem,4.3vw,1.2rem)/1.3 var(--body);color:var(--ink)}
 .card-sub{color:var(--ink-soft);font-size:.93rem;line-height:1.5}
 .card .btn{border-radius:var(--r-btn)}
@@ -710,6 +711,7 @@ body:not(.hg-home) .notice p,body:not(.hg-home) .notice--small p{font-size:.86re
 /* ארבעה כרטיסים במדור: 2×2 בנייד ובטאבלט, שורה אחת בשולחן עבודה (בלי כרטיס בודד בשורה האחרונה) */
 @media(min-width:600px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.hg-listing .cards.cards--quad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:600px){.hg-listing .cards.cards--pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}}
 
 /* ===== שיתוף האתר: אזור קומפקטי בתוך "נשארים מחוברים" + חלונית חלופית (נבנים ב-assets/js/site-footer.js) ===== */
 .hg-share{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px auto 0;padding-top:14px;border-top:1px solid var(--line);text-align:center}

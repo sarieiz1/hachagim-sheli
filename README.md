@@ -26,11 +26,15 @@ assets/css/tictactoe.css    עיצוב המשחק
 tests/tictactoe.test.js     בדיקות לוגיקה: node tests/tictactoe.test.js
 tests/tictactoe.e2e.js      בדיקות דפדפן (Playwright): node tests/tictactoe.e2e.js [תיקיית צילומי מסך]
 tests/wordsearch.test.js    בדיקות אוטומטיות ליצירת הלוחות: node tests/wordsearch.test.js
-craft/index.html            מדור "פינת היצירה": עמוד פעילויות (כרגע כרטיס אחד: דפי צביעה). common.js משותף לפעילויות היצירה
+craft/index.html            מדור "פינת היצירה": עמוד פעילויות (כרטיסים: דפי צביעה, מאפיית הסופגניות). common.js משותף לפעילויות היצירה
 craft/coloring/            "דפי צביעה": הגלריה (index.html, gallery.js)
 craft/coloring/color/       מסך הצביעה: index.html, app.js (ממשק, זום, כלים), core.js (מנוע המילוי והזום, ניתן לבדיקה ב-Node)
 assets/coloring/            דפי הצביעה (PNG), תמונות מקדימות (thumbs/) וקובץ pages.json שמגדיר את הגלריה
 assets/css/craft.css        עיצוב הגלריה, מסך הצביעה וההדפסה
+craft/bakery/               "מאפיית הסופגניות": index.html + bakery.js (טוען את assets/bakery/manifest.json ובונה את כרטיסי הדפים ובורר הגרסה)
+assets/bakery/              manifest.json (סדר הדפים), cover.webp (תמונת הכניסה), previews/{color,coloring}/ (WebP), print/ (bakery-color.pdf, bakery-coloring.pdf והדפים הבודדים)
+assets/css/bakery.css       עיצוב המאפייה (נשען על site.css ו-craft.css)
+tests/bakery.e2e.js         בדיקת המאפייה: קבצים, 22 קישורי ה-PDF, עמודים וכיוון בכל PDF, כרטיס הכניסה, מחשב וטלפון: node tests/bakery.e2e.js [תיקיית צילומים]
 tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
 tests/coloring.e2e.js       בדיקות דפדפן מלאות (Playwright): node tests/coloring.e2e.js
 assets/js/site-config.js    הגדרות משותפות: מבנה תפריט הניווט (HG.menu), קישורי יצירת קשר ואייקונים. המקום היחיד לעדכון
@@ -104,3 +108,8 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
    הציור המקורי מוצג בשכבת multiply מעל הצבע, כך שהקווים תמיד מעל ולא נמחקים.
 4. כשמחליפים תמונות קיימות, מעלים את `"version"` בראש `pages.json` כדי שהדפדפנים יטענו את הנכסים החדשים.
 הציורים שנצבעו נשמרים במכשיר של כל ילד/ה בלבד (IndexedDB), בלי שום שליחה החוצה.
+
+## מאפיית הסופגניות: הרחבה עתידית (משחק אינטראקטיבי)
+העמוד `craft/bakery/index.html` בנוי ממודולים: כל פעילות היא `<section class="bk-module" data-module="...">`. כרגע יש מודול `print` (דפים להדפסה).
+להוספת המשחק: ממקמים את המשחק ב-`craft/bakery/game/` (index.html, game.js, ונכסים ב-`assets/bakery/game/`), מוסיפים בעמוד המאפייה כרטיס כניסה (`a.card`, כמו בפינת היצירה) מעל מודול ההדפסה, ולא נוגעים בנתיבי `assets/bakery/print/` ובמניפסט.
+הדפים הבודדים מוגדרים רק ב-`assets/bakery/manifest.json` (סדר, כיוון, נתיבי PDF ותצוגה מקדימה לשתי הגרסאות); הוספת דף נעשית שם, בלי שינוי קוד.
