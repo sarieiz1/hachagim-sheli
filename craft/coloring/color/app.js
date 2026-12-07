@@ -287,8 +287,8 @@
   function selectColor(hex, fromCustom) {
     st.color = hex.toLowerCase();
     document.querySelectorAll('#palette button').forEach(function (b) { var on = !fromCustom && b.dataset.c === st.color; b.setAttribute('aria-checked', String(on)); b.classList.toggle('sel', on); });
-    $('cur-swatch').style.background = st.color; $('custom').value = st.color;
-    $('custom').parentNode.classList.toggle('sel', !!fromCustom);
+    $('cur-swatch').style.background = st.color; st.fromCustom = !!fromCustom;
+    $('custom').classList.toggle('sel', !!fromCustom);
     if (st.tool === 'erase' || st.tool === 'hand') setTool(st.paintTool);
   }
   function buildPalette() {
@@ -325,7 +325,14 @@
     buildPalette(); selectColor(st.color, false); setSize(st.size); setTool('fill'); histUI();
     document.querySelectorAll('.cr-tool').forEach(function (b) { b.addEventListener('click', function () { setTool(b.dataset.tool); }); });
     document.querySelectorAll('#sizes button').forEach(function (b) { b.addEventListener('click', function () { setSize(+b.dataset.size); }); });
-    $('custom').addEventListener('input', function (e) { selectColor(e.target.value, true); });
+    /* צבע חופשי: בוחר הצבע המשותף (HG.colorPicker); עדכון חי, וביטול מחזיר את הצבע הקודם */
+    $('custom').addEventListener('click', function () {
+      var prev = st.color, prevCustom = st.fromCustom;
+      HG.colorPicker.open({ value: st.color, title: 'צבע משלי',
+        onInput: function (v) { selectColor(v, true); },
+        onChange: function (v) { selectColor(v, true); closePalettePop(); },
+        onCancel: function () { selectColor(prev, prevCustom); } });
+    });
     $('btn-undo').addEventListener('click', undo); $('btn-redo').addEventListener('click', redo);
     $('btn-undo2').addEventListener('click', undo); $('btn-redo2').addEventListener('click', redo);
     $('z-in').addEventListener('click', function () { zoomBy(1.5, null, null, true); });

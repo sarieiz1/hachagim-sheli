@@ -151,7 +151,12 @@ async function touchTap(p, x, y) { const c = await p.ctx.newCDPSession(p); await
     await p.click('#btn-redo'); await p.click('#btn-redo'); ok(hex(await px(p, pt.x, pt.y)) === '#1e88e5', 'redo re-applies both fills');
     await p.keyboard.press('Control+z'); ok(hex(await px(p, pt.x, pt.y)) === '#e53935', 'Ctrl+Z works');
     await p.click('#btn-redo');
-    await p.fill('#custom', '#12ab34'); await tap(p, pt.x, pt.y); ok(hex(await px(p, pt.x, pt.y)) === '#12ab34', 'free colour picker colour is used');
+    /* בוחר הצבע של האתר: שלושה מחוונים משמאל לימין, "בחירה" */
+    await p.evaluate(() => { document.getElementById('custom').click(); });
+    const want = await p.evaluate(() => { const d = document.querySelector('.hg-cp[open]'); for (const [k, x] of [['h', 140], ['s', 82], ['l', 37]]) { const r = d.querySelector('.hg-cp-' + k); r.value = x; r.dispatchEvent(new Event('input', { bubbles: true })); }
+      return getComputedStyle(d.querySelector('.hg-cp-l')).direction === 'ltr' ? HG.colorPicker.hslToHex(140, 82, 37) : 'rtl'; });
+    await p.click('.hg-cp .hg-cp-ok');
+    await tap(p, pt.x, pt.y); ok(hex(await px(p, pt.x, pt.y)) === want, 'free colour picker colour is used (site picker, LTR sliders) ' + want);
     ok(await p.locator('#palette button').count() >= 24, `palette has ${await p.locator('#palette button').count()} colours (≥24)`);
     await p.screenshot({ path: S + '/cr_filled.png' });
 

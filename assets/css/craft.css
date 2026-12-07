@@ -105,11 +105,12 @@ html:has(.cr-body){height:100%;overscroll-behavior:none}
 .cr-palette button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px rgba(59,36,22,.55),0 2px 4px rgba(0,0,0,.25);cursor:pointer;padding:0;touch-action:manipulation}
 .cr-palette button.sel{box-shadow:0 0 0 3px var(--burgundy),0 0 0 6px var(--gold);transform:scale(1.08)}
 .cr-custom{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;cursor:pointer;font:700 .72rem/1.1 var(--body);color:var(--burgundy);text-align:center}
-.cr-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.cr-custom{background:none;border:0;padding:0;margin:0}
 .cr-custom-in{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px rgba(59,36,22,.55);background:conic-gradient(#e53935,#ffd600,#43a047,#00acc1,#1e88e5,#8e24aa,#e53935)}
 .cr-custom-in .ic{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
 .cr-custom.sel .cr-custom-in{box-shadow:0 0 0 3px var(--burgundy),0 0 0 6px var(--gold)}
-.cr-custom:focus-within .cr-custom-in{outline:3px solid var(--teal);outline-offset:3px}
+.cr-custom:focus-visible{outline:none}
+.cr-custom:focus-visible .cr-custom-in{outline:3px solid var(--teal);outline-offset:3px}
 
 /* תצוגה מלאה: יותר מקום לציור */
 .cr-maxbar{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));inset-inline-start:8px;z-index:30;gap:6px}

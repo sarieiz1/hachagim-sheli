@@ -110,9 +110,24 @@ async function make(p, { shape = 'round', dough, coat, special, decos = [] } = {
     st = await state(p); ok(st.coating.mode === 'plain' && st.coating.id === 'strawberry', 'desktop: plain coating color');
     await shot(p, 'bg-05-desktop-dough-coat');
     /* צבע אישי */
-    await p.evaluate(() => { const i = document.querySelector('#coat-colors input[type=color]'); i.value = '#3fa34d'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); });
-    await settle(p); st = await state(p); ok(st.coating.id === 'custom' && st.coating.color === '#3fa34d', 'desktop: custom coating color (🌈)');
+    /* בוחר הצבע של האתר (לא <input type=color>: בכרום לאנדרואיד בעברית המחוונים שם מוצגים הפוכים) */
+    const slide = (p, vals) => p.evaluate(v => { for (const [k, x] of Object.entries(v)) { const r = document.querySelector('.hg-cp[open] .hg-cp-' + k);
+      for (let i = 1; i <= 4; i++) { r.value = +r.min + (x - r.min) * i / 4; r.dispatchEvent(new Event('input', { bubbles: true })); } } }, vals);
+    await p.click('#coat-colors .bg-sw--custom');
+    const cp = await p.evaluate(() => { const d = document.querySelector('.hg-cp[open]'); if (!d) return null; const rs = [...d.querySelectorAll('input[type=range]')];
+      const l = d.querySelector('.hg-cp-l'), b = l.getBoundingClientRect(), ends = [...d.querySelectorAll('.hg-cp-ends')][0].children;
+      return { n: rs.length, ltr: rs.every(r => getComputedStyle(r).direction === 'ltr'), darkLeft: ends[0].getBoundingClientRect().left < ends[1].getBoundingClientRect().left && ends[0].textContent === 'כהה', w: b.width }; });
+    ok(cp && cp.n === 3 && cp.ltr && cp.darkLeft, 'custom color: site picker opens with 3 left-to-right sliders, dark on the left ' + JSON.stringify(cp));
+    await slide(p, { h: 130, s: 45, l: 44 }); await p.waitForTimeout(200);
+    st = await state(p); const want = await p.evaluate(() => HG.colorPicker.hslToHex(130, 45, 44));
+    ok(st.coating.id === 'custom' && st.coating.color === want, 'custom color: live preview while sliding');
+    await p.click('.hg-cp .hg-cp-ok'); await settle(p); st = await state(p);
+    ok(st.coating.id === 'custom' && st.coating.color === want && !(await p.locator('.hg-cp[open]').count()), 'desktop: custom coating color (🌈) ' + want);
     await p.click('#btn-undo'); st = await state(p); ok(st.coating.id === 'strawberry', 'desktop: custom color drag = one undo step');
+    await p.click('#coat-colors .bg-sw--custom'); await slide(p, { h: 250, l: 30 }); await p.waitForTimeout(200); await p.keyboard.press('Escape'); await settle(p);
+    st = await state(p); ok(st.coating.id === 'strawberry' && !(await p.locator('.hg-cp[open]').count()), 'custom color: cancel (Esc) restores the previous coating');
+    await p.click('#btn-undo'); st = await state(p); ok(st.coating.id !== 'custom', 'custom color: cancel leaves no history step');
+    await p.click('#btn-redo'); st = await state(p); ok(st.coating.id === 'strawberry', 'custom color: redo back to strawberry');
     /* קישוט בלחיצה */
     await p.click('#tab-deco'); await p.click('.bg-deco[data-id=strawberry]'); await settle(p);
     st = await state(p); ok(st.decorations.length === 1, 'desktop: click adds a decoration');

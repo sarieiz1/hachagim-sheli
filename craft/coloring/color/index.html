@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
 <link rel="stylesheet" href="../../../assets/css/craft.css">
+<link rel="stylesheet" href="../../../assets/css/color-picker.css">
 <script data-goatcounter="https://sarieiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="cr-body">
@@ -99,11 +100,10 @@
     </div>
     <div class="cr-palette-wrap" id="palette-wrap">
       <div class="cr-palette" id="palette" role="radiogroup" aria-label="פלטת צבעים"></div>
-      <label class="cr-custom" title="בחירת צבע חופשית">
-        <input type="color" id="custom" value="#ff6f00" aria-label="בחירת צבע חופשית">
+      <button type="button" class="cr-custom" id="custom" title="בחירת צבע חופשית" aria-label="בחירת צבע חופשית" aria-haspopup="dialog">
         <span class="cr-custom-in" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span>
         <span class="cr-custom-t">צבע<br>משלי</span>
-      </label>
+      </button>
     </div>
   </section>
 
@@ -124,6 +124,7 @@
     </div>
   </div>
 </div>
+<script src="../../../assets/js/color-picker.js"></script>
 <script src="../../common.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>

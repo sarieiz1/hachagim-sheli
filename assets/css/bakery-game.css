@@ -18,7 +18,7 @@ body:not(.hg-home) .bg-title h1::after{display:none}
 .bg-app [hidden],.bg-dlg [hidden]{display:none!important}
 .bg-app .ic{width:1.25em;height:1.25em;flex:none}
 .bg-app button{font-family:var(--body)}
-.bg-app button:focus-visible,.bg-dlg button:focus-visible,.bg-app input:focus-visible+span,.bg-sw--custom:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.bg-app button:focus-visible,.bg-dlg button:focus-visible,.bg-app input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
 
 /* שורת כלים עליונה (מעל משטח העבודה) */
 .bg-topbar{position:absolute;z-index:6;inset-inline:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;pointer-events:none}
@@ -127,7 +127,6 @@ body:not(.hg-home) .bg-title h1::after{display:none}
 .bg-sw-lbl{font:700 .78rem/1.15 var(--body);text-align:center}
 .bg-sw--custom{cursor:pointer}
 .bg-sw--custom::before{display:none}
-.bg-sw--custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
 .bg-rainbow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.5rem;background:conic-gradient(#ff6b6b,#ffd36b,#8ad46b,#6bc6ff,#b28cff,#ff6bc0,#ff6b6b);box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),0 2px 5px rgba(90,40,30,.25)}
 .bg-sw--custom[data-on=true]{border-color:var(--bk-rose);background:#fff0f4}
 .bg-sw--custom[data-on=true] .bg-rainbow{background:var(--c);font-size:0}

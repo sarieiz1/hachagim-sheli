@@ -61,16 +61,17 @@ async function measure(browser, base, prof) {
   for (const id of coat) coatCold.push(await p.evaluate(s => window.__clickPaint(s), `#coat-colors [data-id=${id}]`));
   for (const id of coat) coatWarm.push(await p.evaluate(s => window.__clickPaint(s), `#coat-colors [data-id=${id}]`));
   R.coatingColorMs = { firstTime: stat(coatCold), cached: stat(coatWarm) };
-  /* 5. צבע אישי: 40 אירועי input רצופים (כמו גרירה בבורר הצבע) – כמה צביעות בפועל, ותוך כמה זמן הצבע האחרון מוצג */
+  /* 5. צבע אישי: 40 אירועי input רצופים במחוון הגוון של בוחר הצבע – כמה צביעות בפועל, ותוך כמה זמן הצבע האחרון מוצג אחרי "בחירה" */
+  await p.evaluate(() => document.querySelector('#coat-colors .bg-sw--custom').click());
   R.customColor = await p.evaluate(() => new Promise(res => {
-    const B = window.__bakery, inp = document.querySelector('#coat-colors input[type=color]'), r0 = B.renderer.stats.recolorCount;
+    const B = window.__bakery, r = document.querySelector('.hg-cp[open] .hg-cp-h'), r0 = B.renderer.stats.recolorCount;
     let i = 0; const t0 = performance.now();
     (function step() {
-      const h = (i * 9) % 360, c = '#' + [0, 8, 4].map(k => Math.round(255 * (0.5 - 0.4 * Math.max(-1, Math.min(Math.min((k + h / 30) % 12 - 3, 9 - (k + h / 30) % 12), 1)))).toString(16).padStart(2, '0')).join('');
-      inp.value = c; inp.dispatchEvent(new Event('input', { bubbles: true }));
+      r.value = (i * 9) % 360; r.dispatchEvent(new Event('input', { bubbles: true }));
       if (++i < 40) return setTimeout(step, 16);
-      const tLast = performance.now(); inp.dispatchEvent(new Event('change', { bubbles: true }));
-      (function w() { if (B.painted() && B.editor.state.coating.color === inp.value) res({ inputEvents: 40, inputSpanMs: +(tLast - t0).toFixed(0), recolorsPerformed: B.renderer.stats.recolorCount - r0, lastColorShownAfterMs: +(performance.now() - tLast).toFixed(1) }); else requestAnimationFrame(w); })();
+      const tLast = performance.now(), want = HG.colorPicker.hslToHex(+r.value, +document.querySelector('.hg-cp-s').value, +document.querySelector('.hg-cp-l').value);
+      document.querySelector('.hg-cp .hg-cp-ok').click();
+      (function w() { if (B.painted() && B.editor.state.coating.color === want) res({ inputEvents: 40, inputSpanMs: +(tLast - t0).toFixed(0), recolorsPerformed: B.renderer.stats.recolorCount - r0, lastColorShownAfterMs: +(performance.now() - tLast).toFixed(1) }); else requestAnimationFrame(w); })();
     })();
   }));
   /* 6. גרירת קישוט: זמן ציור לכל פריים ומרווחי פריימים בזמן הגרירה */

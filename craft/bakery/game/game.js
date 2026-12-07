@@ -428,15 +428,20 @@
     b.onclick = function () { onPick(c); };
     return b;
   }
-  /* בוחר צבע אישי: עדכון חי עם throttle (גרירה בתוך בוחר הצבע = פעולה אחת בהיסטוריה) */
-  function customButton(onLive, onCommit, label) {
-    var wrap = el('label', 'bg-sw bg-sw--custom'); wrap.title = label;
-    var inp = el('input'); inp.type = 'color'; inp.value = '#7fc8e8'; inp.setAttribute('aria-label', label);
-    wrap.appendChild(el('span', 'bg-rainbow', '🌈')); wrap.appendChild(inp); wrap.appendChild(el('span', 'bg-sw-lbl', 'צבע שלי'));
-    var t = 0, last = null;
-    inp.addEventListener('input', function () { last = inp.value; if (!t) t = setTimeout(function () { t = 0; onLive(last); }, 90); });
-    inp.addEventListener('change', function () { clearTimeout(t); t = 0; onCommit(inp.value); });
-    return { el: wrap, input: inp };
+  /* בוחר צבע אישי (HG.colorPicker, משותף לאתר): עדכון חי עם throttle; כל הבחירה = פעולה אחת בהיסטוריה, וביטול מחזיר את הצבע הקודם */
+  function customButton(onLive, onCommit, label, getValue) {
+    var wrap = el('button', 'bg-sw bg-sw--custom'); wrap.type = 'button'; wrap.title = label; wrap.setAttribute('aria-label', label); wrap.setAttribute('aria-haspopup', 'dialog');
+    wrap.appendChild(el('span', 'bg-rainbow', '🌈')); wrap.appendChild(el('span', 'bg-sw-lbl', 'צבע שלי'));
+    var t = 0, last = null, lastPicked = '#7fc8e8';
+    wrap.onclick = function () {
+      HG.colorPicker.open({
+        value: getValue() || lastPicked, title: label,
+        onInput: function (v) { last = v; if (!t) t = setTimeout(function () { t = 0; onLive(last); }, 90); },
+        onChange: function (v) { clearTimeout(t); t = 0; lastPicked = v; onCommit(v); },
+        onCancel: function () { clearTimeout(t); t = 0; editor.cancel(); requestDraw(); }
+      });
+    };
+    return { el: wrap };
   }
   var doughCustom, coatCustom;
   function buildDough() {
@@ -444,7 +449,7 @@
     cat.dough.forEach(function (c) {
       box.appendChild(colorButton(c, function () { ensureStarted(); if (editor.run('setDough', c.id).changed) { wobble(); Sound.swish(); } }, 'בצק '));
     });
-    doughCustom = customButton(function (v) { ensureStarted(); editor.preview('setDough', 'custom', v); }, function (v) { ensureStarted(); editor.preview('setDough', 'custom', v); if (editor.end()) { wobble(); Sound.swish(); } }, 'צבע בצק אישי');
+    doughCustom = customButton(function (v) { ensureStarted(); editor.preview('setDough', 'custom', v); }, function (v) { ensureStarted(); editor.preview('setDough', 'custom', v); if (editor.end()) { wobble(); Sound.swish(); } }, 'צבע בצק אישי', function () { return editor.state.dough.id === 'custom' ? editor.state.dough.color : null; });
     box.appendChild(doughCustom.el);
   }
   function buildCoatStyles() {
@@ -467,7 +472,7 @@
     C.COATING_COLORS.forEach(function (c) {
       box.appendChild(colorButton(c, function () { ensureStarted(); if (editor.run('setCoatingPlain', c.id).changed) { wobble(); Sound.swish(); } }, 'ציפוי '));
     });
-    coatCustom = customButton(function (v) { ensureStarted(); editor.preview('setCoatingPlain', 'custom', v); }, function (v) { ensureStarted(); editor.preview('setCoatingPlain', 'custom', v); if (editor.end()) { wobble(); Sound.swish(); } }, 'צבע ציפוי אישי');
+    coatCustom = customButton(function (v) { ensureStarted(); editor.preview('setCoatingPlain', 'custom', v); }, function (v) { ensureStarted(); editor.preview('setCoatingPlain', 'custom', v); if (editor.end()) { wobble(); Sound.swish(); } }, 'צבע ציפוי אישי', function () { var c = editor.state.coating; return c.id === 'custom' && c.color ? c.color : null; });
     box.appendChild(coatCustom.el);
   }
   function buildCats() {
