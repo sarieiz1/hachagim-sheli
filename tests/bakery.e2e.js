@@ -1,9 +1,9 @@
-/* בדיקות מאפיית הסופגניות: node tests/bakery.e2e.js [תיקיית צילומי מסך]
+/* בדיקות מאפיית הסופגניות: node tests/bakery.e2e.js [תיקיית צילומי מסך]   (BASE=https://sarieiz1.github.io/hachagim-sheli/ לבדיקת האתר החי)
    מרים שרת סטטי זמני תחת /hachagim-sheli/ (כמו GitHub Pages), בודק את כל הקישורים והקבצים, ואת הדפים במחשב ובטלפון. */
 const { chromium } = require('playwright');
 const start = require('./static-server.js');
 const fs = require('fs'), path = require('path'), cp = require('child_process');
-const PORT = 8768, B = `http://localhost:${PORT}/hachagim-sheli/`, S = process.argv[2] || require('os').tmpdir();
+const PORT = 8768, B = process.env.BASE || `http://localhost:${PORT}/hachagim-sheli/`, S = process.argv[2] || require('os').tmpdir();
 const ROOT = path.resolve(__dirname, '..'), BK = path.join(ROOT, 'assets/bakery');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const manifest = JSON.parse(fs.readFileSync(path.join(BK, 'manifest.json'), 'utf8'));
@@ -38,7 +38,7 @@ function pdfInfo(f) { // [עמודים, [רוחב, גובה] לכל עמוד]
   ok(true, 'single PDFs: all 20 are one page with the right orientation');
   ok(fs.existsSync(path.join(BK, manifest.cover)), 'cover image exists');
 
-  const srv = await start(PORT); const br = await chromium.launch();
+  const srv = process.env.BASE ? null : await start(PORT); const br = await chromium.launch();
   const get = async u => { const r = await fetch(u); return { status: r.status, type: r.headers.get('content-type'), len: +r.headers.get('content-length') || (await r.arrayBuffer()).byteLength }; };
   try {
     for (const [name, w, h, mobile] of [['mobile', 360, 740, true], ['desktop', 1280, 900, false]]) {
@@ -141,6 +141,6 @@ function pdfInfo(f) { // [עמודים, [רוחב, גובה] לכל עמוד]
       ok(errs.length === 0, `${name}: no console/network errors` + (errs.length ? ' ' + errs.join(' | ') : ''));
       await ctx.close();
     }
-  } finally { await br.close(); srv.close(); }
+  } finally { await br.close(); if (srv) srv.close(); }
   console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);
 })();
