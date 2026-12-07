@@ -34,7 +34,9 @@ body:not(.hg-home) .bg-title h1::after{display:none}
 .bg-icon-btn[aria-pressed=false]{color:#9a8790}
 
 /* משטח העבודה */
-.bg-stage{position:relative;min-height:0;overflow:hidden;background:#f5d9c4 url("../bakery/game/backgrounds/bakery-mobile.webp") center 72%/cover no-repeat}
+/* הרקע נבחר בסקריפט לפי צורת הבמה (is-tall/is-wide), כדי שהמחשב לא יוריד גם את רקע הטלפון */
+.bg-stage{position:relative;min-height:0;overflow:hidden;background:#f5d9c4 center 72%/cover no-repeat}
+.bg-stage.is-tall{background-image:url("../bakery/game/backgrounds/bakery-mobile.webp")}
 .bg-stage.is-wide{background-image:url("../bakery/game/backgrounds/bakery-desktop.webp");background-position:center 78%}
 .bg-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,248,240,0) 40%,rgba(120,60,50,.16) 100%)}
 .bg-stage.is-drop::after{box-shadow:inset 0 0 0 4px var(--bk-gold);background:rgba(255,240,200,.18)}

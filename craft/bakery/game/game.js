@@ -77,7 +77,7 @@
     view2.w = r.width; view2.h = r.height; view2.dpr = dpr;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-    stage.classList.toggle('is-wide', r.width / Math.max(1, r.height) > 1.05);
+    var wide = r.width / Math.max(1, r.height) > 1.05; stage.classList.toggle('is-wide', wide); stage.classList.toggle('is-tall', !wide);
     /* משטח רחב (מחשב): כפתורי הפעולה בפינות התחתונות, כך שכל הגובה משמש לסופגנייה ולצלחת */
     var corners = r.width / Math.max(1, r.height) >= 1.3 && r.width >= 640;
     stage.classList.toggle('is-corners', corners);
