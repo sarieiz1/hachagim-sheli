@@ -1,0 +1,258 @@
+/* מאפיית הסופגניות – משחק היצירה החופשית (craft/bakery/game/).
+   מסגרת העמוד (ראש, פירורי לחם, כותרת, פוטר) מ-site.css. בתוך המשחק: גווני ורוד-קרם וזהב מהאיורים.
+   פריסה: מחשב = משטח עבודה + בורר בצד; טלפון לאורך = משטח למעלה ובורר למטה; טלפון לרוחב = זה לצד זה. */
+.bg-page{--bk-pink:#f3a6bd;--bk-pink-d:#c9587e;--bk-rose:#833f55;--bk-cream:#fff7ee;--bk-cream-d:#fbe7d6;--bk-gold:#d9a441;--bk-gold-l:#ffe4a3;--bk-line:#efcdb9}
+.bg-main{width:min(1240px,100% - 20px)}
+.bg-title{padding:6px 0 2px}
+.bg-title h1{font-size:clamp(1.6rem,4.6vw,2.3rem)}
+.bg-title p{margin-top:4px;font-size:.98rem}
+body:not(.hg-home) .bg-title h1::after{margin-top:6px}
+
+/* ===== האפליקציה ===== */
+.bg-app{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  height:calc(100svh - 14px);min-height:540px;max-height:980px;margin:12px auto 0;border-radius:22px;overflow:hidden;
+  background:var(--bk-cream);border:2px solid var(--bk-line);box-shadow:0 10px 30px rgba(131,63,85,.16),0 0 0 4px rgba(217,164,65,.12);
+  scroll-margin-top:6px;color:#4a2a2c;-webkit-tap-highlight-color:transparent}
+.bg-app:focus{outline:none}
+.bg-app [hidden],.bg-dlg [hidden]{display:none!important}
+.bg-app .ic{width:1.25em;height:1.25em;flex:none}
+.bg-app button{font-family:var(--body)}
+.bg-app button:focus-visible,.bg-dlg button:focus-visible,.bg-app input:focus-visible+span,.bg-sw--custom:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+
+/* שורת כלים עליונה (מעל משטח העבודה) */
+.bg-topbar{position:absolute;z-index:6;inset-inline:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;pointer-events:none}
+.bg-topbar>*{pointer-events:auto}
+.bg-views,.bg-tools{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,250,244,.9);box-shadow:0 3px 12px rgba(131,63,85,.18);border:1px solid var(--bk-line);backdrop-filter:blur(4px)}
+.bg-view-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--bk-rose);font:700 .98rem/1 var(--body);cursor:pointer;white-space:nowrap}
+.bg-view-btn[aria-pressed=true]{background:var(--bk-rose);color:#fff}
+.bg-count{font:800 .8rem/1 var(--body);padding:3px 6px;border-radius:999px;background:var(--bk-gold-l);color:var(--bk-rose)}
+.bg-icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--bk-rose);cursor:pointer}
+.bg-icon-btn svg{width:24px;height:24px}
+.bg-icon-btn:hover:not(:disabled),.bg-view-btn:hover:not([aria-pressed=true]){background:#fde9ef}
+.bg-icon-btn:disabled{opacity:.35;cursor:default}
+.bg-icon-btn[aria-pressed=false]{color:#9a8790}
+
+/* משטח העבודה */
+.bg-stage{position:relative;min-height:0;overflow:hidden;background:#f5d9c4 url("../bakery/game/backgrounds/bakery-mobile.webp") center 72%/cover no-repeat}
+.bg-stage.is-wide{background-image:url("../bakery/game/backgrounds/bakery-desktop.webp");background-position:center 78%}
+.bg-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,248,240,0) 40%,rgba(120,60,50,.16) 100%)}
+.bg-stage.is-drop::after{box-shadow:inset 0 0 0 4px var(--bk-gold);background:rgba(255,240,200,.18)}
+#stage-canvas{position:absolute;inset:0;display:block;touch-action:none;z-index:1;cursor:default}
+#stage-canvas:focus-visible{outline:3px solid var(--teal);outline-offset:-4px;border-radius:20px}
+.bg-start{position:absolute;z-index:2;inset:0;display:grid;place-items:center;pointer-events:none}
+.bg-start p{margin:0;padding:18px 26px;border-radius:22px;background:rgba(255,250,244,.92);border:2px solid var(--bk-line);box-shadow:0 8px 24px rgba(131,63,85,.2);text-align:center;animation:bg-float 2.6s ease-in-out infinite}
+.bg-start b{display:block;font:400 clamp(1.4rem,4vw,1.9rem)/1.2 var(--display);color:var(--bk-rose)}
+.bg-start span{display:block;margin-top:4px;font-weight:700;color:#6b4a4e}
+@keyframes bg-float{50%{transform:translateY(-6px)}}
+.bg-busy{position:absolute;z-index:3;top:66px;inset-inline-end:14px;width:30px;height:30px}
+.bg-busy span{display:block;width:100%;height:100%;border-radius:50%;border:4px solid rgba(131,63,85,.2);border-top-color:var(--bk-rose);animation:bg-spin .8s linear infinite}
+@keyframes bg-spin{to{transform:rotate(360deg)}}
+
+/* פעולות העורך (תחתית המשטח) */
+.bg-actions{position:absolute;z-index:4;inset-inline:0;bottom:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 10px;pointer-events:none}
+.bg-actions>*{pointer-events:auto}
+.bg-actions[hidden]{display:none}
+.bg-app .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700}
+.bg-app .btn:disabled{opacity:.45;cursor:default;transform:none}
+.bg-big{min-height:52px;padding:.6em 1.3em;font-size:1.05rem;box-shadow:0 4px 14px rgba(90,20,40,.25)}
+.bg-app .bg-secondary{background:#fffaf4;color:var(--bk-rose);border:2px solid var(--bk-pink)}
+
+/* סרגל הקישוט שנבחר */
+.bg-selbar{position:absolute;z-index:5;top:62px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 16px);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:16px;
+  background:rgba(255,250,244,.96);border:1px solid var(--bk-line);box-shadow:0 4px 16px rgba(131,63,85,.22)}
+.bg-selbar[hidden],.bg-decocolors[hidden]{display:none}
+.bg-selbar button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:12px;background:#fdeef2;color:var(--bk-rose);cursor:pointer}
+.bg-selbar button[hidden]{display:none}
+.bg-selbar button svg{width:24px;height:24px}
+.bg-selbar button:hover{background:#fbdbe5}
+.bg-selbar .bg-danger{background:#fde3e3;color:#a3202f}
+.bg-decocolors{position:absolute;z-index:5;top:122px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 16px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;border-radius:16px;background:rgba(255,250,244,.97);border:1px solid var(--bk-line);box-shadow:0 4px 16px rgba(131,63,85,.22)}
+.bg-decocolors .bg-sw{width:40px;height:40px}
+.bg-decocolors .bg-sw-lbl{display:none}
+
+/* הודעות ואפקטים */
+.bg-toast{position:absolute;z-index:7;bottom:78px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:#4a2a2c;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:bg-in .2s ease-out}
+.bg-toast[hidden]{display:none}
+.bg-toast-btn{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--bk-gold-l);color:#4a2a2c;font-weight:800;cursor:pointer}
+@keyframes bg-in{from{opacity:0;transform:translateY(8px)}}
+.bg-fx{position:absolute;z-index:6;left:50%;top:55%;width:0;height:0;pointer-events:none}
+.bg-fx i{position:absolute;width:10px;height:14px;border-radius:3px;animation:bg-confetti 1.2s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes bg-confetti{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.bg-ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));opacity:.95}
+
+/* ===== לוח הבחירה ===== */
+.bg-panel{position:relative;z-index:2;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#fffaf4,var(--bk-cream));border-top:2px solid var(--bk-line)}
+.bg-editor-panel,.bg-tray-panel{display:flex;flex-direction:column;min-height:0;flex:1}
+.bg-editor-panel[hidden],.bg-tray-panel[hidden]{display:none}
+.bg-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px 0;flex:none}
+.bg-tabs [role=tab]{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;padding:5px 2px 4px;border:0;border-radius:14px 14px 0 0;background:#f8e4dc;color:#6b4a4e;font:700 .92rem/1.1 var(--body);cursor:pointer}
+.bg-tabs [role=tab][aria-selected=true]{background:#fff;color:var(--bk-rose);box-shadow:0 -2px 0 var(--bk-pink) inset,0 -3px 8px rgba(131,63,85,.08)}
+.bg-tab-ic{width:30px;height:30px;background:center/contain no-repeat}
+.bg-ic-shape{background-image:url("../bakery/game/art/thumbs/base-heart.webp")}
+.bg-ic-dough{background-image:url("../bakery/game/art/thumbs/base-round.webp")}
+.bg-ic-coat{background-image:url("../bakery/game/art/thumbs/round-strawberry.webp")}
+.bg-ic-deco{background-image:url("../bakery/game/art/decorations/strawberry.webp")}
+.bg-pane{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 12px 14px;background:#fff}
+.bg-pane[hidden]{display:none}
+.bg-h{font:800 1rem/1.3 var(--body);color:var(--bk-rose);margin:2px 2px 8px}
+.bg-h small{font-weight:600;color:#8d6e72}
+.bg-pane .bg-h+.bg-swatches{margin-bottom:6px}
+
+/* כפתורי תמונה (צורה, סוג ציפוי, כלי הגשה) */
+.bg-shapes,.bg-coats,.bg-servings{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));margin-bottom:12px}
+.bg-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:6px 4px 8px;border:2px solid #f2dcd2;border-radius:16px;background:#fffaf6;color:#5a3a3e;font:700 .9rem/1.2 var(--body);cursor:pointer;text-align:center;transition:transform .12s,border-color .12s}
+.bg-choice img{width:100%;max-width:96px;height:auto;aspect-ratio:1;object-fit:contain}
+.bg-choice--s img{max-width:84px}
+.bg-servings .bg-choice img{aspect-ratio:4/3}
+.bg-choice:hover{border-color:var(--bk-pink)}
+.bg-choice[aria-pressed=true]{border-color:var(--bk-rose);background:#fff0f4;box-shadow:0 0 0 3px var(--bk-gold-l)}
+.bg-choice[aria-pressed=true]::after,.bg-sw[aria-pressed=true]::after,.bg-sw--custom[data-on=true]::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:20px;height:20px;border-radius:50%;
+  background:var(--bk-rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 2px #fff}
+.bg-choice:active,.bg-sw:active,.bg-deco:active{transform:scale(.95)}
+
+/* דוגמיות צבע */
+.bg-swatches{display:grid;gap:8px 6px;grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.bg-swatches.is-off{opacity:.45}
+.bg-sw{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:72px;padding:6px 2px 4px;border:2px solid transparent;border-radius:14px;background:none;cursor:pointer;color:#5a3a3e}
+.bg-sw::before{content:"";display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.65),rgba(255,255,255,0) 45%),var(--c,#e8ab58);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 2px 5px rgba(90,40,30,.25)}
+.bg-sw--classic::before{background:url("../bakery/game/art/thumbs/base-round.webp") center/150% no-repeat,#f3c98c}
+.bg-sw[aria-pressed=true]{border-color:var(--bk-rose);background:#fff0f4}
+.bg-sw-lbl{font:700 .78rem/1.15 var(--body);text-align:center}
+.bg-sw--custom{cursor:pointer}
+.bg-sw--custom::before{display:none}
+.bg-sw--custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.bg-rainbow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.5rem;background:conic-gradient(#ff6b6b,#ffd36b,#8ad46b,#6bc6ff,#b28cff,#ff6bc0,#ff6b6b);box-shadow:inset 0 0 0 5px rgba(255,255,255,.75),0 2px 5px rgba(90,40,30,.25)}
+.bg-sw--custom[data-on=true]{border-color:var(--bk-rose);background:#fff0f4}
+.bg-sw--custom[data-on=true] .bg-rainbow{background:var(--c);font-size:0}
+.bg-sw--orig::before{background:#fff center/70% no-repeat;background-image:inherit}
+.bg-sw--orig{background-size:0}
+
+/* קישוטים */
+.bg-pane--deco{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.bg-pane--deco[hidden]{display:none}
+.bg-cats{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;flex:none;scrollbar-width:thin}
+.bg-cat{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px 4px 8px;border:2px solid #f2dcd2;border-radius:999px;background:#fffaf6;color:#5a3a3e;font:700 .9rem/1 var(--body);cursor:pointer;white-space:nowrap}
+.bg-cat img{width:28px;height:28px;object-fit:contain}
+.bg-cat[aria-pressed=true]{background:var(--bk-rose);border-color:var(--bk-rose);color:#fff}
+.bg-decos{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));align-content:start;overflow:auto;min-height:0;flex:1;padding:2px}
+.bg-deco{position:relative;display:grid;place-items:center;aspect-ratio:1;min-height:70px;padding:8px;border:2px solid #f2dcd2;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff,#fdf0e8);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bg-deco img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.bg-deco:hover{border-color:var(--bk-pink)}
+.bg-scatter{background:linear-gradient(160deg,#fff4c7,#ffd9e6);color:var(--bk-rose);font:800 .9rem/1.1 var(--body);gap:0;align-content:center}
+.bg-scatter .ic{width:28px;height:28px}
+
+/* המגש שלי */
+.bg-tray-panel{overflow:auto;padding:12px 12px 16px;background:#fff}
+.bg-items{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.bg-item{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px;padding:6px;border:2px solid #f2dcd2;border-radius:16px;background:#fffaf6}
+.bg-item.is-editing{border-color:var(--bk-pink)}
+.bg-item-th{width:72px;height:64px;display:grid;place-items:center}
+.bg-item-th canvas{max-width:72px;max-height:64px}
+.bg-item-n{position:absolute;top:4px;inset-inline-start:4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--bk-rose);color:#fff;font:800 .8rem/1 var(--body)}
+.bg-item-acts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.bg-mini{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:#fdeef2;color:var(--bk-rose);cursor:pointer}
+.bg-mini .ic{width:22px;height:22px}
+.bg-mini:disabled{opacity:.35;cursor:default}
+.bg-mini.bg-danger{background:#fde3e3;color:#a3202f}
+.bg-mini--go{background:var(--bk-rose);color:#fff;width:auto;padding:0 10px}
+.bg-full{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff4d6;border:1px solid var(--bk-gold);font-weight:700;color:#5a3a3e}
+.bg-full[hidden],.bg-empty[hidden]{display:none}
+.bg-empty{padding:12px;margin-bottom:12px;border:2px dashed #f2dcd2;border-radius:16px;text-align:center}
+.bg-empty p{margin:0 0 10px;font-weight:600}
+.bg-outputs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.bg-outputs .btn{min-height:50px}
+
+.bg-note{margin:12px auto 0;max-width:780px;text-align:center;font-size:.9rem;color:var(--ink-soft)}
+.bg-note a{color:var(--burgundy);font-weight:700}
+
+/* ===== חלונות ===== */
+.bg-dlg{width:min(94vw,440px);max-height:92vh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--parch-l);color:var(--ink);box-shadow:0 18px 48px rgba(6,48,58,.35)}
+.bg-dlg::backdrop{background:rgba(60,20,30,.5)}
+.bg-dlg h2{font:800 1.25rem/1.3 var(--body);margin:0 0 6px;color:var(--bk-rose,#833f55)}
+.bg-dlg p{margin:0 0 12px}
+.bg-dlg-acts{display:flex;flex-wrap:wrap;gap:8px}
+.bg-dlg .ic{width:1.25em;height:1.25em;flex:none}
+.bg-dlg-acts .btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;min-height:48px}
+.bg-dlg .bg-quiet{background:#efe7dc;color:var(--ink)}
+.bg-dlg--wide{width:min(96vw,960px);padding:0}
+.bg-dlg-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--parch-l);border-bottom:1px solid var(--line)}
+.bg-dlg-head h2{margin:0}
+.bg-dlg-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink-soft);cursor:pointer}
+.bg-dlg-x svg{width:22px;height:22px}
+.bg-out-body{padding:12px 16px 18px}
+.bg-namebox{margin-bottom:12px}
+.bg-namebox[hidden]{display:none}
+.bg-namebox label{display:block;font-weight:800;margin-bottom:4px}
+.bg-namebox label small{font-weight:500;color:var(--ink-soft)}
+.bg-namebox input{width:100%;max-width:360px;min-height:48px;padding:.5em .8em;font:600 18px/1.3 var(--body);border:2px solid var(--bk-pink,#f3a6bd);border-radius:12px;background:#fff;color:var(--ink)}
+.bg-namebox input:focus{outline:3px solid var(--teal);outline-offset:1px}
+.bg-hint{font-size:.92rem;color:var(--ink-soft);margin:6px 0 10px}
+.bg-preview{display:grid;place-items:center;min-height:180px;margin-bottom:8px;padding:8px;border-radius:14px;background:#efe7dc}
+.bg-preview canvas{display:block;max-width:100%;height:auto;max-height:min(48vh,560px);box-shadow:0 4px 14px rgba(0,0,0,.18);background:#fff}
+.bg-preview--checker canvas{background:repeating-conic-gradient(#f1e6dc 0 25%,#fff 0 50%) 0 0/24px 24px;box-shadow:none}
+.bg-loading{margin:0;font-weight:700;color:var(--ink-soft)}
+
+/* ===== פריסות ===== */
+/* מחשב / טאבלט לרוחב: בורר בצד (בצד ההתחלה של RTL = ימין) */
+@media (min-width:860px) and (min-aspect-ratio:1/1){
+  .bg-app{grid-template-columns:minmax(330px,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:calc(100svh - 24px);max-height:860px}
+  .bg-panel{grid-column:1;grid-row:1;border-top:0;border-inline-end:2px solid var(--bk-line)}
+  .bg-stage{grid-column:2;grid-row:1}
+}
+/* טלפון לאורך: הלוח בתחתית, הסופגנייה נשארת גלויה למעלה */
+@media (max-width:859px),(max-aspect-ratio:1/1){
+  .bg-main{width:100%}
+  .bg-app{border-radius:0;border-inline:0;margin-top:8px;height:100svh;max-height:none;min-height:520px;scroll-margin-top:0;grid-template-rows:minmax(0,1fr) minmax(0,44%)}
+  .bg-title{padding-inline:12px}
+  .bg-note{padding:0 14px}
+  .crumbs{padding-inline:14px}
+  .bg-view-btn{padding:0 10px;font-size:.92rem}
+  .bg-big{min-height:48px;padding:.5em 1em;font-size:1rem}
+  /* בטלפון: רשת קישוטים שנגללת לרוחב, כך שגרירה כלפי מעלה מעבירה קישוט אל הסופגנייה */
+  .bg-decos{grid-auto-flow:column;grid-template-rows:repeat(2,78px);grid-template-columns:none;grid-auto-columns:78px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;flex:none;padding-bottom:6px}
+  .bg-deco{touch-action:pan-x;min-height:0;width:78px;height:78px}
+  .bg-swatches{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+  .bg-shapes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bg-coats{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+}
+@media (max-width:859px) and (min-height:900px),(max-aspect-ratio:1/1) and (min-height:900px){
+  .bg-decos{grid-template-rows:repeat(3,74px);grid-auto-columns:74px}
+  .bg-deco{width:74px;height:74px}
+}
+@media (max-width:440px){
+  .bg-view-btn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .bg-view-btn{padding:0 12px}
+  .bg-view-btn .ic{width:26px;height:26px}
+  .bg-selbar button{width:42px;height:42px}
+  .bg-icon-btn{width:40px;height:40px}
+  .bg-topbar{padding:6px;gap:4px}
+  .bg-tabs [role=tab]{font-size:.85rem}
+}
+@media (max-width:360px){.bg-tools #btn-new{display:none}}
+/* טלפון לרוחב (גובה קטן): זה לצד זה, בלי לדרוש סיבוב */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .bg-app{grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100svh;min-height:300px;max-height:none;border-radius:0;margin-top:4px}
+  .bg-panel{grid-column:1;grid-row:1;border-top:0;border-inline-end:2px solid var(--bk-line)}
+  .bg-stage{grid-column:2;grid-row:1}
+  .bg-tabs [role=tab]{min-height:44px;flex-direction:row;justify-content:center;gap:4px}
+  .bg-tab-ic{width:22px;height:22px}
+  .bg-big{min-height:44px;padding:.4em .9em}
+  .bg-selbar{top:56px}
+  .bg-selbar button{width:40px;height:40px}
+  .bg-decos{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));overflow:auto}
+  .bg-deco{touch-action:auto}
+}
+
+/* ===== הדפסה: רק התוצר ===== */
+.bg-print{display:none}
+@media print{
+  body.bg-printing>*:not(.bg-print){display:none!important}
+  body.bg-printing{background:#fff!important;margin:0;padding:0;min-height:0;display:block}
+  body.bg-printing .bg-print{display:block!important}
+  .bg-print-page{display:block;margin:0;padding:0;break-after:page;page-break-after:always}
+  .bg-print-page:last-child{break-after:auto;page-break-after:auto}
+  .bg-print-page--portrait{width:210mm;height:297mm}
+  .bg-print-page--landscape{width:297mm;height:210mm}
+  body:not(.bg-printing) .bg-app{display:none}
+}
+@media(prefers-reduced-motion:reduce){.bg-start p,.bg-toast{animation:none}.bg-choice,.bg-sw,.bg-deco{transition:none}.bg-busy span{animation-duration:2s}}

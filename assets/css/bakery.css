@@ -41,3 +41,9 @@
   .bk-card--land{grid-column:span 2}
 }
 @media(max-width:600px){.bk-picker{top:6px;padding:5px 8px;gap:6px;margin-bottom:20px}.bk-picker span{min-height:42px;font-size:.98rem;padding:0 1.05em}}
+
+/* כניסה: שני מסלולים – משחק על המסך ודפי הדפסה (מודול game מעל מודול print) */
+.bk-entry{padding:14px 0 6px}
+.bk-paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:760px;margin-inline:auto}
+.bk-paths .card .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#print{scroll-margin-top:12px}

@@ -34,6 +34,13 @@ assets/css/craft.css        עיצוב הגלריה, מסך הצביעה והה�
 craft/bakery/               "מאפיית הסופגניות": index.html + bakery.js (טוען את assets/bakery/manifest.json ובונה את כרטיסי הדפים ובורר הגרסה)
 assets/bakery/              manifest.json (סדר הדפים), cover.webp (תמונת הכניסה), previews/{color,coloring}/ (WebP), print/ (bakery-color.pdf, bakery-coloring.pdf והדפים הבודדים)
 assets/css/bakery.css       עיצוב המאפייה (נשען על site.css ו-craft.css)
+craft/bakery/game/          המשחק "מעצבים סופגניות" (יצירה חופשית): index.html + core.js (ליבה טהורה: סכמה, פקודות, ביטול/שחזור, פריסות) + render.js (טעינת איורים, צביעה עם מטמון, ציור ותוצרים) + game.js (ממשק)
+assets/bakery/game/         נכסי המשחק: art/ (assets.json, bases, coatings, decorations – PNG מקור + WebP מוגש, masks/ לפס הבצק בדונאטס, thumbs/), serving/ (serving.json + מגש/מעמד/קופסה), backgrounds/, print/ (תבנית A4 לתמונת המגש)
+assets/css/bakery-game.css  עיצוב המשחק (מחשב: לוח בצד; טלפון: לוח בתחתית; גם לרוחב)
+tools/bakery-game-assets.py מעתיק את חבילת הגרפיקה אל assets/bakery/game/ ומפיק ממנה WebP, מסכות ותמונות ממוזערות (Pillow + numpy + scipy)
+tests/bakery-game.test.js   בדיקות הליבה (Node): node tests/bakery-game.test.js
+tests/bakery-game.e2e.js    בדיקות דפדפן מלאות כולל תוצרים (PNG, תמונת מגש, PDF הדפסה וגזירה בקנה מידה): node tests/bakery-game.e2e.js [תיקיית צילומים ותוצרים]
+tests/bakery-game.perf.js   מדידות ביצועים (מחשב + טלפון מדומה, האטת מעבד ×4 ורשת איטית): node tests/bakery-game.perf.js [קובץ JSON]
 tests/bakery.e2e.js         בדיקת המאפייה: קבצים, 22 קישורי ה-PDF, עמודים וכיוון בכל PDF, כרטיס הכניסה, מחשב וטלפון: node tests/bakery.e2e.js [תיקיית צילומים]
 tests/coloring.test.js      בדיקות המנוע: node tests/coloring.test.js
 tests/coloring.e2e.js       בדיקות דפדפן מלאות (Playwright): node tests/coloring.e2e.js
@@ -109,7 +116,15 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 4. כשמחליפים תמונות קיימות, מעלים את `"version"` בראש `pages.json` כדי שהדפדפנים יטענו את הנכסים החדשים.
 הציורים שנצבעו נשמרים במכשיר של כל ילד/ה בלבד (IndexedDB), בלי שום שליחה החוצה.
 
-## מאפיית הסופגניות: הרחבה עתידית (משחק אינטראקטיבי)
-העמוד `craft/bakery/index.html` בנוי ממודולים: כל פעילות היא `<section class="bk-module" data-module="...">`. כרגע יש מודול `print` (דפים להדפסה).
-להוספת המשחק: ממקמים את המשחק ב-`craft/bakery/game/` (index.html, game.js, ונכסים ב-`assets/bakery/game/`), מוסיפים בעמוד המאפייה כרטיס כניסה (`a.card`, כמו בפינת היצירה) מעל מודול ההדפסה, ולא נוגעים בנתיבי `assets/bakery/print/` ובמניפסט.
-הדפים הבודדים מוגדרים רק ב-`assets/bakery/manifest.json` (סדר, כיוון, נתיבי PDF ותצוגה מקדימה לשתי הגרסאות); הוספת דף נעשית שם, בלי שינוי קוד.
+## מאפיית הסופגניות
+העמוד `craft/bakery/index.html` בנוי ממודולים: כל פעילות היא `<section class="bk-module" data-module="...">`. יש מודול `game` (כרטיסי כניסה: המשחק ודפי ההדפסה) ומודול `print` (`id="print"`, דפים להדפסה).
+הדפים הבודדים מוגדרים רק ב-`assets/bakery/manifest.json` (סדר, כיוון, נתיבי PDF ותצוגה מקדימה לשתי הגרסאות); הוספת דף נעשית שם, בלי שינוי קוד. אין לשנות את קובצי ה-PDF ב-`assets/bakery/print/`.
+
+### המשחק "מעצבים סופגניות" (`craft/bakery/game/`)
+- **שלוש שכבות קוד:** `core.js` – ליבה ללא DOM (סכמת הסופגנייה והמגש מתועדת בראש הקובץ, פקודות עריכה, ביטול/שחזור שבו גרירה שלמה = צעד אחד, פיזור, פריסת כלי ההגשה ודף הגזירה); `render.js` – טעינת איורים (WebP), צביעה דינמית לפי מיפוי בהירות עם מטמון LRU (שכבות, קישוטים צבועים, תמונות גדולות; מוגבל בכמות ובבתים), ציור, ותוצרים (PNG, תמונת מגש על התבנית, PDF); `game.js` – הממשק.
+- **נכסים:** המקור הוא חבילת הגרפיקה (PNG). `python3 tools/bakery-game-assets.py <תיקיית game-assets>` מעתיק אותה ומפיק: WebP לכל שכבה (זה מה שנטען בדפדפן), מסכות `art/masks/ring-*.png` (פס הבצק המוזהב בציפויי הדונאטס, כדי שייצבע בצבע הבצק) ותמונות ממוזערות לבוררים. בסיסים וציפויים חולקים קנבס 600×600 – לא חותכים אותם. קישוט חדש = רשומה ב-`assets.json` (+ קובץ) והרצת הכלי.
+- **צבעים:** צבעי בצק (`doughColors` ב-assets.json) וצבעי ציפוי (`COATING_COLORS` ב-core.js; צבע שיש לו איור מקורי משתמש בו, האחרים נצבעים מחדש). קישוטים שמותר לצבוע: `TINTABLE` ב-core.js.
+- **פרטיות:** אין שמירה בשרת ואין שליחה. השם שמוקלד לתמונת המגש לא נשמר בשום מקום.
+- **גודל פיזי בדף הגזירה:** רוחבי הבצק במ"מ (`GEOM` ב-core.js: עגולה 53, לב 46, דונאטס 53, מיני 31) נמדדו מדפי ההדפסה. ההדפסה צריכה להיות ב-100% (מופיע סרגל 5 ס"מ לבדיקה).
+- **הרחבה עתידית – משחק ההזמנות:** לא מומש. נקודות החיבור: אותו `Editor` ואותה סכמה; `summarize(cat, state)` ב-core.js מחזיר תיאור יציב (צורה, בצק, ציפוי, ספירת קישוטים לפי מזהה וקטגוריה) לבדיקת התאמה להזמנה; בממשק אפשר להוסיף "מצב" נוסף לצד `editor`/`tray` (`setView`) ומודול נוסף בעמוד המאפייה, בלי לשנות את מבנה הסופגנייה.
+- **בדיקות:** `node tests/bakery-game.test.js`, `node tests/bakery-game.e2e.js`, `node tests/bakery-game.perf.js`.

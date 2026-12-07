@@ -1,0 +1,39 @@
+{
+  "page": {
+    "format": "A4",
+    "orientation": "landscape",
+    "width": 3508,
+    "height": 2480,
+    "dpi": 300
+  },
+  "background": "bakery-personal-print-template.png",
+  "title": {
+    "box": [
+      1030,
+      205,
+      1448,
+      285
+    ],
+    "center": [
+      1754,
+      348
+    ],
+    "default": "הסופגניות שלי",
+    "namedPrefix": "הסופגניות של ",
+    "color": "#833f55",
+    "fontSize": 106,
+    "minFontSize": 58,
+    "align": "center",
+    "direction": "rtl",
+    "optionalName": true
+  },
+  "servingArea": {
+    "x": 160,
+    "y": 560,
+    "width": 3188,
+    "height": 1640,
+    "fit": "contain",
+    "includeFrontOverlay": true
+  },
+  "note": "Use actual composed pastries and selected serving asset; dynamically fit entire composition including tall decorations into servingArea. No fixed example pastries. Cutout print is a separate layout with physical sizes."
+}

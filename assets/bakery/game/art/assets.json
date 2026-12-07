@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "canvas": [
+    600,
+    600
+  ],
+  "bases": {
+    "round": {
+      "file": "bases/round.png",
+      "label": "עגולה",
+      "bounds": [
+        44,
+        116,
+        556,
+        550
+      ],
+      "canvas": [
+        600,
+        600
+      ]
+    },
+    "heart": {
+      "file": "bases/heart.png",
+      "label": "לב",
+      "bounds": [
+        44,
+        128,
+        556,
+        550
+      ],
+      "canvas": [
+        600,
+        600
+      ]
+    },
+    "mini": {
+      "file": "bases/mini.png",
+      "label": "מיני",
+      "bounds": [
+        141,
+        264,
+        458,
+        550
+      ],
+      "canvas": [
+        600,
+        600
+      ]
+    },
+    "ring": {
+      "file": "bases/ring.png",
+      "label": "דונאטס",
+      "bounds": [
+        44,
+        63,
+        556,
+        550
+      ],
+      "canvas": [
+        600,
+        600
+      ]
+    }
+  },
+  "coatings": {
+    "round": [
+      {
+        "id": "caramel",
+        "label": "קרמל",
+        "file": "coatings/round-caramel.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "chocolate",
+        "label": "שוקולד",
+        "file": "coatings/round-chocolate.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "chocolate_nuts",
+        "label": "שוקולד ואגוזים",
+        "file": "coatings/round-chocolate_nuts.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "chocolate_sprinkles",
+        "label": "שוקולד וסוכריות",
+        "file": "coatings/round-chocolate_sprinkles.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "pink_pearls",
+        "label": "ורוד ופנינים",
+        "file": "coatings/round-pink_pearls.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "pistachio",
+        "label": "פיסטוק",
+        "file": "coatings/round-pistachio.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "purple",
+        "label": "סגול",
+        "file": "coatings/round-purple.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "strawberry",
+        "label": "תות",
+        "file": "coatings/round-strawberry.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla",
+        "label": "וניל",
+        "file": "coatings/round-vanilla.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla_candies",
+        "label": "וניל וסוכריות",
+        "file": "coatings/round-vanilla_candies.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "vanilla_drizzle",
+        "label": "וניל וזילוף שוקולד",
+        "file": "coatings/round-vanilla_drizzle.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "vanilla_pistachios",
+        "label": "וניל ופיסטוק",
+        "file": "coatings/round-vanilla_pistachios.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      }
+    ],
+    "heart": [
+      {
+        "id": "chocolate",
+        "label": "שוקולד",
+        "file": "coatings/heart-chocolate.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "chocolate_sprinkles",
+        "label": "שוקולד וסוכריות",
+        "file": "coatings/heart-chocolate_sprinkles.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "pistachio_nuts",
+        "label": "פיסטוק עם תוספות",
+        "file": "coatings/heart-pistachio_nuts.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "strawberry",
+        "label": "תות",
+        "file": "coatings/heart-strawberry.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla",
+        "label": "וניל",
+        "file": "coatings/heart-vanilla.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla_candies",
+        "label": "וניל וסוכריות",
+        "file": "coatings/heart-vanilla_candies.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      }
+    ],
+    "mini": [
+      {
+        "id": "caramel",
+        "label": "קרמל",
+        "file": "coatings/mini-caramel.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "chocolate",
+        "label": "שוקולד",
+        "file": "coatings/mini-chocolate.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "pistachio",
+        "label": "פיסטוק",
+        "file": "coatings/mini-pistachio.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "strawberry",
+        "label": "תות",
+        "file": "coatings/mini-strawberry.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla",
+        "label": "וניל",
+        "file": "coatings/mini-vanilla.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      }
+    ],
+    "ring": [
+      {
+        "id": "chocolate",
+        "label": "שוקולד",
+        "file": "coatings/ring-chocolate.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "chocolate_sprinkles",
+        "label": "שוקולד וסוכריות",
+        "file": "coatings/ring-chocolate_sprinkles.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "pistachio_nuts",
+        "label": "פיסטוק עם תוספות",
+        "file": "coatings/ring-pistachio_nuts.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      },
+      {
+        "id": "strawberry",
+        "label": "תות",
+        "file": "coatings/ring-strawberry.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla",
+        "label": "וניל",
+        "file": "coatings/ring-vanilla.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": false
+      },
+      {
+        "id": "vanilla_candies",
+        "label": "וניל וסוכריות",
+        "file": "coatings/ring-vanilla_candies.png",
+        "canvas": [
+          600,
+          600
+        ],
+        "predecorated": true
+      }
+    ]
+  },
+  "decorations": [
+    {
+      "id": "banana_slice",
+      "label": "פרוסת בננה",
+      "category": "fruit",
+      "file": "decorations/banana_slice.png",
+      "nativeSize": [
+        119,
+        117
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "candy_blue",
+      "label": "סוכרייה כחולה",
+      "category": "sweets",
+      "file": "decorations/candy_blue.png",
+      "nativeSize": [
+        48,
+        49
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "candy_green",
+      "label": "סוכרייה ירוקה",
+      "category": "sweets",
+      "file": "decorations/candy_green.png",
+      "nativeSize": [
+        48,
+        49
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "candy_orange",
+      "label": "סוכרייה כתומה",
+      "category": "sweets",
+      "file": "decorations/candy_orange.png",
+      "nativeSize": [
+        48,
+        49
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "candy_pink",
+      "label": "סוכרייה ורודה",
+      "category": "sweets",
+      "file": "decorations/candy_pink.png",
+      "nativeSize": [
+        48,
+        48
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "candy_purple",
+      "label": "סוכרייה סגולה",
+      "category": "sweets",
+      "file": "decorations/candy_purple.png",
+      "nativeSize": [
+        48,
+        48
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "candy_yellow",
+      "label": "סוכרייה צהובה",
+      "category": "sweets",
+      "file": "decorations/candy_yellow.png",
+      "nativeSize": [
+        49,
+        48
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "cherries",
+      "label": "זוג דובדבנים",
+      "category": "fruit",
+      "file": "decorations/cherries.png",
+      "nativeSize": [
+        177,
+        157
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "chocolate_drop",
+      "label": "טיפת שוקולד",
+      "category": "chocolate_cookies",
+      "file": "decorations/chocolate_drop.png",
+      "nativeSize": [
+        53,
+        50
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "chocolate_square",
+      "label": "קוביית שוקולד",
+      "category": "chocolate_cookies",
+      "file": "decorations/chocolate_square.png",
+      "nativeSize": [
+        93,
+        96
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "cookie",
+      "label": "עוגייה",
+      "category": "chocolate_cookies",
+      "file": "decorations/cookie.png",
+      "nativeSize": [
+        130,
+        120
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "cream_choc_chips",
+      "label": "קצפת עם שוקולד",
+      "category": "creams",
+      "file": "decorations/cream_choc_chips.png",
+      "nativeSize": [
+        396,
+        250
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "cream_chocolate",
+      "label": "קצפת שוקולד",
+      "category": "creams",
+      "file": "decorations/cream_chocolate.png",
+      "nativeSize": [
+        396,
+        250
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "cream_cocoa",
+      "label": "קרם קקאו",
+      "category": "creams",
+      "file": "decorations/cream_cocoa.png",
+      "nativeSize": [
+        416,
+        212
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "cream_pink",
+      "label": "קצפת ורודה",
+      "category": "creams",
+      "file": "decorations/cream_pink.png",
+      "nativeSize": [
+        396,
+        250
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "cream_vanilla",
+      "label": "קצפת וניל",
+      "category": "creams",
+      "file": "decorations/cream_vanilla.png",
+      "nativeSize": [
+        396,
+        250
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "custard",
+      "label": "קרם וניל",
+      "category": "creams",
+      "file": "decorations/custard.png",
+      "nativeSize": [
+        414,
+        213
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "drizzle_caramel",
+      "label": "זילוף קרמל",
+      "category": "drizzles",
+      "file": "decorations/drizzle_caramel.png",
+      "nativeSize": [
+        409,
+        163
+      ],
+      "suggestedWidthOn600Canvas": 220
+    },
+    {
+      "id": "drizzle_chocolate",
+      "label": "זילוף שוקולד",
+      "category": "drizzles",
+      "file": "decorations/drizzle_chocolate.png",
+      "nativeSize": [
+        409,
+        162
+      ],
+      "suggestedWidthOn600Canvas": 220
+    },
+    {
+      "id": "drizzle_pink",
+      "label": "זילוף ורוד",
+      "category": "drizzles",
+      "file": "decorations/drizzle_pink.png",
+      "nativeSize": [
+        409,
+        163
+      ],
+      "suggestedWidthOn600Canvas": 220
+    },
+    {
+      "id": "drizzle_vanilla",
+      "label": "זילוף וניל",
+      "category": "drizzles",
+      "file": "decorations/drizzle_vanilla.png",
+      "nativeSize": [
+        410,
+        163
+      ],
+      "suggestedWidthOn600Canvas": 220
+    },
+    {
+      "id": "heart_light_pink",
+      "label": "לב ורוד בהיר",
+      "category": "sweets",
+      "file": "decorations/heart_light_pink.png",
+      "nativeSize": [
+        91,
+        74
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "heart_pink",
+      "label": "לב ורוד",
+      "category": "sweets",
+      "file": "decorations/heart_pink.png",
+      "nativeSize": [
+        91,
+        75
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "heart_white",
+      "label": "לב לבן",
+      "category": "sweets",
+      "file": "decorations/heart_white.png",
+      "nativeSize": [
+        91,
+        74
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "jam_orange",
+      "label": "ריבה כתומה",
+      "category": "creams",
+      "file": "decorations/jam_orange.png",
+      "nativeSize": [
+        416,
+        213
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "jam_red",
+      "label": "ריבה אדומה",
+      "category": "creams",
+      "file": "decorations/jam_red.png",
+      "nativeSize": [
+        416,
+        213
+      ],
+      "suggestedWidthOn600Canvas": 170
+    },
+    {
+      "id": "marshmallow_pink",
+      "label": "מרשמלו ורוד",
+      "category": "sweets",
+      "file": "decorations/marshmallow_pink.png",
+      "nativeSize": [
+        74,
+        69
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "marshmallow_white",
+      "label": "מרשמלו לבן",
+      "category": "sweets",
+      "file": "decorations/marshmallow_white.png",
+      "nativeSize": [
+        74,
+        69
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "nut_piece",
+      "label": "חתיכת אגוז",
+      "category": "nuts",
+      "file": "decorations/nut_piece.png",
+      "nativeSize": [
+        43,
+        43
+      ],
+      "suggestedWidthOn600Canvas": 60
+    },
+    {
+      "id": "pistachio",
+      "label": "פיסטוק",
+      "category": "nuts",
+      "file": "decorations/pistachio.png",
+      "nativeSize": [
+        79,
+        56
+      ],
+      "suggestedWidthOn600Canvas": 60
+    },
+    {
+      "id": "sprinkle_01",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_01.png",
+      "nativeSize": [
+        48,
+        46
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_02",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_02.png",
+      "nativeSize": [
+        54,
+        41
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_03",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_03.png",
+      "nativeSize": [
+        51,
+        46
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_04",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_04.png",
+      "nativeSize": [
+        54,
+        27
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_05",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_05.png",
+      "nativeSize": [
+        52,
+        43
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_06",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_06.png",
+      "nativeSize": [
+        51,
+        36
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_07",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_07.png",
+      "nativeSize": [
+        53,
+        22
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_08",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_08.png",
+      "nativeSize": [
+        56,
+        47
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_09",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_09.png",
+      "nativeSize": [
+        51,
+        46
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "sprinkle_10",
+      "label": "סוכרייה צבעונית",
+      "category": "sprinkles",
+      "file": "decorations/sprinkle_10.png",
+      "nativeSize": [
+        52,
+        39
+      ],
+      "suggestedWidthOn600Canvas": 35
+    },
+    {
+      "id": "star_blue",
+      "label": "כוכב כחול",
+      "category": "sweets",
+      "file": "decorations/star_blue.png",
+      "nativeSize": [
+        91,
+        84
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "star_pink",
+      "label": "כוכב ורוד",
+      "category": "sweets",
+      "file": "decorations/star_pink.png",
+      "nativeSize": [
+        89,
+        82
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "star_yellow",
+      "label": "כוכב צהוב",
+      "category": "sweets",
+      "file": "decorations/star_yellow.png",
+      "nativeSize": [
+        94,
+        86
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "strawberry",
+      "label": "תות",
+      "category": "fruit",
+      "file": "decorations/strawberry.png",
+      "nativeSize": [
+        124,
+        146
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "strawberry_half",
+      "label": "חצי תות",
+      "category": "fruit",
+      "file": "decorations/strawberry_half.png",
+      "nativeSize": [
+        105,
+        119
+      ],
+      "suggestedWidthOn600Canvas": 105
+    },
+    {
+      "id": "sugar_heart_red",
+      "label": "לב אדום מסוכר",
+      "category": "sweets",
+      "file": "decorations/sugar_heart_red.png",
+      "nativeSize": [
+        96,
+        82
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "sugar_heart_yellow",
+      "label": "לב צהוב מסוכר",
+      "category": "sweets",
+      "file": "decorations/sugar_heart_yellow.png",
+      "nativeSize": [
+        89,
+        76
+      ],
+      "suggestedWidthOn600Canvas": 80
+    },
+    {
+      "id": "wafer",
+      "label": "גליל ופל",
+      "category": "chocolate_cookies",
+      "file": "decorations/wafer.png",
+      "nativeSize": [
+        111,
+        144
+      ],
+      "suggestedWidthOn600Canvas": 105
+    }
+  ],
+  "doughColors": [
+    {
+      "id": "classic",
+      "label": "קלאסי",
+      "targetColor": "#e8ab58"
+    },
+    {
+      "id": "chocolate",
+      "label": "שוקולד",
+      "targetColor": "#855038"
+    },
+    {
+      "id": "vanilla",
+      "label": "וניל",
+      "targetColor": "#f5dda0"
+    },
+    {
+      "id": "red_velvet",
+      "label": "רד ולווט",
+      "targetColor": "#b84b50"
+    },
+    {
+      "id": "pink",
+      "label": "ורוד",
+      "targetColor": "#eda0b7"
+    },
+    {
+      "id": "purple",
+      "label": "סגול",
+      "targetColor": "#b69ad8"
+    },
+    {
+      "id": "blue",
+      "label": "תכלת",
+      "targetColor": "#98cbdc"
+    },
+    {
+      "id": "pistachio",
+      "label": "פיסטוק",
+      "targetColor": "#b8cf82"
+    }
+  ]
+}

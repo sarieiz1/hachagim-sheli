@@ -43,7 +43,27 @@
     כרגע יש מודול אחד: "print" (דפים להדפסה). משחק המאפייה האינטראקטיבי יתווסף בהמשך כמודול נוסף
     (כרטיס כניסה מעל מודול ההדפסה + תיקייה craft/bakery/game/), בלי לשנות את נתיבי ההדפסה. ראו README.
   -->
-  <section class="bk-module" data-module="print" aria-label="דפים להדפסה">
+  <!-- מודול "game": כרטיס הכניסה למשחק היצירה החופשית (craft/bakery/game/) לצד הקיצור לדפי ההדפסה שלמטה. -->
+  <section class="bk-module bk-entry" data-module="game" aria-labelledby="entry-h">
+    <h2 id="entry-h" class="sr-only">איך מכינים סופגניות?</h2>
+    <div class="cards bk-paths">
+      <a class="card" href="game/" data-ic="play">
+        <span class="badge">חדש</span>
+        <span class="card-art"><img src="../../assets/bakery/game/backgrounds/game-cover.webp" width="1000" height="563" alt="סופגנייה עם ציפוי שוקולד, קצפת ותות על מעמד עוגות ורוד במאפייה חגיגית" decoding="async"></span>
+        <span class="ribbon">מעצבים סופגניות על המסך</span>
+        <span class="card-sub">בוחרים צורה, צבע, ציפוי וקישוטים, מסדרים במגש, שומרים ומדפיסים.</span>
+        <span class="btn btn--gold">למשחק</span>
+      </a>
+      <a class="card" href="#print" data-ic="print">
+        <span class="card-art"><img class="art-bakery" src="../../assets/bakery/cover-640.webp" srcset="../../assets/bakery/cover-640.webp 640w, ../../assets/bakery/cover.webp 1200w" sizes="(max-width:600px) 92vw, 360px" width="1200" height="900" alt="" decoding="async"></span>
+        <span class="ribbon">דפי יצירה להדפסה</span>
+        <span class="card-sub">עשרה דפים בגרסה צבעונית או לצביעה עצמית: גוזרים, מדביקים ומשחקים במאפייה.</span>
+        <span class="btn">לדפי ההדפסה</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="bk-module" data-module="print" id="print" aria-label="דפים להדפסה">
 
     <section class="panel cr-how" aria-labelledby="how-h">
       <h2 id="how-h">איך זה עובד?</h2>

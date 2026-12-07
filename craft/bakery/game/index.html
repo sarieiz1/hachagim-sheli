@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מעצבים סופגניות – מאפיית הסופגניות – החגים שלי</title>
+<meta name="description" content="משחק יצירה חופשית: בוחרים צורה, צבע בצק, ציפוי וקישוטים, מסדרים את הסופגניות במגש, שומרים ומדפיסים.">
+<meta name="theme-color" content="#06303a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מעצבים סופגניות – מאפיית הסופגניות – החגים שלי">
+<meta property="og:description" content="בוחרים צורה, צבע בצק, ציפוי וקישוטים, מסדרים במגש, שומרים ומדפיסים!">
+<meta property="og:image" content="https://sarieiz1.github.io/hachagim-sheli/assets/img/og.jpg">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/bakery/game/art/assets.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/site.css">
+<link rel="stylesheet" href="../../../assets/css/bakery-game.css">
+<script data-goatcounter="https://sarieiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="bg-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2 4H5z"/><circle cx="8" cy="10.5" r="2.6"/><circle cx="15.5" cy="10.5" r="2.6"/></g></symbol>
+    <symbol id="i-donut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.7"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V4h10v5"/><path d="M7 17H5.5A1.5 1.5 0 0 1 4 15.5V11a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v6H7z"/></g></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.4 20 17M8.2 15.6 20 7"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></g></symbol>
+    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 7M19 3v5h-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></g></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3" y="9" width="11" height="11" rx="2"/><rect x="10" y="4" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".25"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M19.5 3.5l1 1a1.4 1.4 0 0 1 0 2l-8.2 8.2-3-3 8.2-8.2a1.4 1.4 0 0 1 2 0zM9.3 11.7c-2.6 0-4 1.6-4 3.4 0 1.6-.8 2.8-2.3 3.5 3.8 1.3 8.6.5 9.4-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#bakery-game">דלגו למשחק</a>
+<header class="site-head site-head--compact">
+  <a class="brand" href="../../../" aria-label="החגים שלי – לעמוד הראשי"><img src="../../../assets/img/logo-640.webp" width="640" height="220" alt="החגים שלי"></a>
+</header>
+
+<main id="main" class="wrap bg-main">
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../../">חנוכה</a><span class="sep" aria-hidden="true">‹</span><a href="../../">פינת היצירה</a><span class="sep" aria-hidden="true">‹</span><a href="../">מאפיית הסופגניות</a><span class="sep" aria-hidden="true">‹</span><span>מעצבים סופגניות</span></nav>
+  <div class="page-title bg-title">
+    <h1>מעצבים סופגניות</h1>
+    <p>בוחרים צורה, צבע וקישוטים, מסדרים במגש, שומרים ומדפיסים.</p>
+  </div>
+
+  <!-- המשחק. מצבים (data-view): editor = עורך הסופגנייה, tray = המגש שלי. מצבים נוספים (למשל orders) יתווספו כאן כמודולים של game.js. -->
+  <section id="bakery-game" class="bg-app" data-view="editor" aria-label="משחק מעצבים סופגניות" tabindex="-1">
+    <div class="bg-stage" id="stage">
+      <div class="bg-topbar" role="toolbar" aria-label="כלים">
+        <div class="bg-views" role="group" aria-label="מסך">
+          <button type="button" class="bg-view-btn" data-view="editor" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-donut"/></svg><span>הסופגנייה</span></button>
+          <button type="button" class="bg-view-btn" data-view="tray" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-tray"/></svg><span>המגש שלי</span> <b class="bg-count" id="tray-count">0/6</b></button>
+        </div>
+        <div class="bg-tools">
+          <button type="button" class="bg-icon-btn" id="btn-undo" aria-label="ביטול הפעולה האחרונה" title="ביטול" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+          <button type="button" class="bg-icon-btn" id="btn-redo" aria-label="שחזור" title="שחזור" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+          <button type="button" class="bg-icon-btn" id="btn-new" aria-label="סופגנייה חדשה" title="סופגנייה חדשה"><svg aria-hidden="true"><use href="#i-new"/></svg></button>
+          <button type="button" class="bg-icon-btn" id="btn-sound" aria-pressed="true" aria-label="צלילים" title="צלילים"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+        </div>
+      </div>
+      <canvas id="stage-canvas" tabindex="0" role="img" aria-label="משטח העבודה: הסופגנייה שלכם"></canvas>
+      <div class="bg-start" id="start-hint" hidden><p><b>בואו נכין סופגנייה!</b><span>בוחרים צורה כדי להתחיל</span></p></div>
+      <div class="bg-busy" id="busy" hidden aria-hidden="true"><span></span></div>
+      <div class="bg-selbar" id="selbar" role="toolbar" aria-label="הקישוט שנבחר" hidden>
+        <button type="button" data-act="rot-l" aria-label="סיבוב שמאלה"><svg aria-hidden="true"><use href="#i-rot-l"/></svg></button>
+        <button type="button" data-act="rot-r" aria-label="סיבוב ימינה"><svg aria-hidden="true"><use href="#i-rot-r"/></svg></button>
+        <button type="button" data-act="smaller" aria-label="הקטנה"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <button type="button" data-act="bigger" aria-label="הגדלה"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <button type="button" data-act="front" aria-label="הבאה לחזית"><svg aria-hidden="true"><use href="#i-front"/></svg></button>
+        <button type="button" data-act="dup" aria-label="שכפול הקישוט"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <button type="button" data-act="color" aria-label="צבע הקישוט" aria-expanded="false"><svg aria-hidden="true"><use href="#i-brush"/></svg></button>
+        <button type="button" data-act="del" class="bg-danger" aria-label="מחיקת הקישוט"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+      </div>
+      <div class="bg-decocolors" id="deco-colors" role="group" aria-label="צבע לקישוט" hidden></div>
+      <div class="bg-actions" id="editor-actions">
+        <button type="button" class="btn btn--gold bg-big" id="btn-add-tray"><svg class="ic" aria-hidden="true"><use href="#i-tray"/></svg><span>הוספה למגש</span></button>
+        <button type="button" class="btn bg-big bg-secondary" id="btn-add-copy" hidden><span>הוספה כחדשה</span></button>
+        <button type="button" class="btn bg-big bg-secondary" id="btn-save-one"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>שמירה</span></button>
+      </div>
+      <div class="bg-toast" id="toast" role="status" aria-live="polite" hidden></div>
+      <div class="bg-fx" id="fx" aria-hidden="true"></div>
+    </div>
+
+    <div class="bg-panel" id="panel">
+      <!-- עורך: לשוניות בחירה -->
+      <div class="bg-editor-panel" id="editor-panel">
+        <div class="bg-tabs" role="tablist" aria-label="מה משנים?">
+          <button type="button" role="tab" id="tab-shape" aria-controls="pane-shape" aria-selected="true"><span class="bg-tab-ic bg-ic-shape" aria-hidden="true"></span><span>צורה</span></button>
+          <button type="button" role="tab" id="tab-dough" aria-controls="pane-dough" aria-selected="false" tabindex="-1"><span class="bg-tab-ic bg-ic-dough" aria-hidden="true"></span><span>בצק</span></button>
+          <button type="button" role="tab" id="tab-coat" aria-controls="pane-coat" aria-selected="false" tabindex="-1"><span class="bg-tab-ic bg-ic-coat" aria-hidden="true"></span><span>ציפוי</span></button>
+          <button type="button" role="tab" id="tab-deco" aria-controls="pane-deco" aria-selected="false" tabindex="-1"><span class="bg-tab-ic bg-ic-deco" aria-hidden="true"></span><span>קישוטים</span></button>
+        </div>
+        <div class="bg-pane" role="tabpanel" id="pane-shape" aria-labelledby="tab-shape">
+          <h2 class="bg-h">בוחרים צורה</h2>
+          <div class="bg-shapes" id="shapes" role="group" aria-label="צורת הסופגנייה"></div>
+        </div>
+        <div class="bg-pane" role="tabpanel" id="pane-dough" aria-labelledby="tab-dough" hidden>
+          <h2 class="bg-h">צבע הבצק</h2>
+          <div class="bg-swatches" id="dough-colors" role="group" aria-label="צבע הבצק"></div>
+        </div>
+        <div class="bg-pane" role="tabpanel" id="pane-coat" aria-labelledby="tab-coat" hidden>
+          <h2 class="bg-h">סוג הציפוי</h2>
+          <div class="bg-coats" id="coat-styles" role="group" aria-label="סוג הציפוי"></div>
+          <h2 class="bg-h" id="coat-color-h">צבע הציפוי</h2>
+          <div class="bg-swatches" id="coat-colors" role="group" aria-labelledby="coat-color-h"></div>
+        </div>
+        <div class="bg-pane bg-pane--deco" role="tabpanel" id="pane-deco" aria-labelledby="tab-deco" hidden>
+          <div class="bg-cats" id="deco-cats" role="group" aria-label="סוג הקישוט"></div>
+          <div class="bg-decos" id="deco-grid" role="group" aria-label="קישוטים: לוחצים כדי להוסיף, או גוררים אל הסופגנייה"></div>
+        </div>
+      </div>
+
+      <!-- המגש שלי -->
+      <div class="bg-tray-panel" id="tray-panel" hidden>
+        <h2 class="bg-h">כלי הגשה</h2>
+        <div class="bg-servings" id="servings" role="group" aria-label="כלי הגשה"></div>
+        <h2 class="bg-h">הסופגניות שלי <small id="tray-sub"></small></h2>
+        <p class="bg-full" id="tray-full" hidden></p>
+        <ol class="bg-items" id="tray-items"></ol>
+        <div class="bg-empty" id="tray-empty"><p>המגש עוד ריק. מכינים סופגנייה ולוחצים "הוספה למגש".</p><button type="button" class="btn" id="btn-go-editor">להכנת סופגנייה</button></div>
+        <h2 class="bg-h">שומרים ומדפיסים</h2>
+        <div class="bg-outputs">
+          <button type="button" class="btn btn--gold" data-out="image"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>תמונת המגש</span></button>
+          <button type="button" class="btn" data-out="print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span>הדפסת המגש</span></button>
+          <button type="button" class="btn" data-out="cut"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg><span>הדפסה לגזירה</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="bg-note">הכול נשאר במכשיר שלכם: אין הרשמה, השם לא נשמר, והיצירות לא נשלחות לשום מקום. רוצים לגזור ולהדביק על נייר? יש גם <a href="../#print">דפי יצירה להדפסה</a>.</p>
+</main>
+
+<!-- חלונות -->
+<dialog class="bg-dlg" id="dlg-confirm" aria-labelledby="confirm-h">
+  <form method="dialog">
+    <h2 id="confirm-h"></h2>
+    <p id="confirm-text"></p>
+    <div class="bg-dlg-acts" id="confirm-acts"></div>
+  </form>
+</dialog>
+<dialog class="bg-dlg bg-dlg--wide" id="dlg-out" aria-labelledby="out-h">
+  <div class="bg-dlg-head"><h2 id="out-h"></h2><button type="button" class="bg-dlg-x" id="out-close" aria-label="סגירה"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="bg-out-body">
+    <div class="bg-namebox" id="namebox">
+      <label for="out-name">שם לכותרת <small>(לא חובה)</small></label>
+      <input id="out-name" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="למשל: נועה">
+      <p class="bg-hint">הכותרת תהיה: <b id="out-title-preview">הסופגניות שלי</b></p>
+    </div>
+    <div class="bg-preview" id="out-preview" aria-live="polite"><p class="bg-loading">מכינים תצוגה…</p></div>
+    <p class="bg-hint" id="out-hint"></p>
+    <div class="bg-dlg-acts" id="out-acts"></div>
+  </div>
+</dialog>
+<div id="bg-print" class="bg-print" aria-hidden="true"></div>
+
+<div id="hg-connect"></div>
+<footer class="site-foot">
+  <p><a href="../">חזרה למאפיית הסופגניות</a> · <a href="../../">פינת היצירה</a> · <a href="../../../">לעמוד הראשי</a></p>
+  <p>חנוכה · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+</footer>
+<script src="../../../assets/js/site-config.js" defer></script>
+<script src="../../../assets/js/site-footer.js" defer></script>
+<script src="../../../assets/js/site-nav.js" defer></script>
+<script src="core.js" defer></script>
+<script src="render.js" defer></script>
+<script src="game.js" defer></script>
+</body>
+</html>

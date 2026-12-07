@@ -38,7 +38,9 @@
         ] },
         { label: 'פינת היצירה', icon: 'craft', href: 'craft/', children: [
           { label: 'דפי צביעה', icon: 'brush', href: 'craft/coloring/' },
-          { label: 'מאפיית הסופגניות', icon: 'donut', href: 'craft/bakery/' }
+          { label: 'מאפיית הסופגניות', icon: 'donut', href: 'craft/bakery/', children: [
+            { label: 'מעצבים סופגניות', icon: 'brush', href: 'craft/bakery/game/' }
+          ] }
         ] },
         { label: 'אוצרות החג', icon: 'book', href: 'treasures/hanukkah/', children: [
           { label: 'הידעת?', icon: 'search', href: 'treasures/hanukkah/hayadata/' }
