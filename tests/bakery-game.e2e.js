@@ -359,6 +359,7 @@ async function make(p, { shape = 'round', dough, coat, special, decos = [] } = {
     for (const s of ['.bg-cat[data-cat=sprinkles]', '.bg-scatter', '.bg-cat[data-cat=creams]', '.bg-deco[data-id=cream_pink]']) await p.click(s);
     await settle(p);
     const dk = await p.evaluate(() => { const B = window.__bakery, k = B.editor.state.decorations[0]; B.select(k.id); return B.a2s(k.x, k.y); });
+    await p.waitForTimeout(450);                                                  // הסרגל מסיים לזוז (מעבר CSS)
     const cb = await p.locator('#stage-canvas').boundingBox();
     const grab = () => p.evaluate(() => { const c = document.getElementById('stage-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 0; return { n }; });
     await p.mouse.move(cb.x + dk.x, cb.y + dk.y); await p.mouse.down(); await p.mouse.move(cb.x + dk.x + 30, cb.y + dk.y + 10, { steps: 5 }); await p.waitForTimeout(120);

@@ -153,13 +153,13 @@
   function paintDrag(r, st, b) {
     var idx = -1; for (var i = 0; i < st.decorations.length; i++) if (st.decorations[i].id === selId) { idx = i; break; }
     if (idx < 0) return false;
-    var key = [editor.gesture, selId, resKey, cv.width, cv.height, view2.s, view2.ox, view2.oy, !!plateImg].join('|');
-    if (!dragLayers || dragLayers.key !== key) {
+    var key = [selId, resKey, cv.width, cv.height, view2.s, view2.ox, view2.oy, !!plateImg].join('|');
+    if (!dragLayers || dragLayers.key !== key || dragLayers.g !== editor.gesture) {
       var lo = layerCanvas(); var keep = ctx; ctx = lo.x; drawPlate(b); ctx = keep;
       drawDonutShadow(b, lo.x); rd.drawDonut(lo.x, st, r, view2.s, view2.ox, view2.oy, { from: 0, to: idx });
       var hi = null;
       if (idx < st.decorations.length - 1) { hi = layerCanvas(); rd.drawDonut(hi.x, st, r, view2.s, view2.ox, view2.oy, { base: false, from: idx + 1 }); }
-      dragLayers = { key: key, lo: lo.c, hi: hi && hi.c };
+      dragLayers = { key: key, g: editor.gesture, lo: lo.c, hi: hi && hi.c };
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dragLayers.lo, 0, 0); ctx.setTransform(view2.dpr, 0, 0, view2.dpr, 0, 0);
     rd.drawDonut(ctx, st, r, view2.s, view2.ox, view2.oy, { base: false, from: idx, to: idx + 1 });
