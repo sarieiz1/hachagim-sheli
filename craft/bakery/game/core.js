@@ -43,6 +43,12 @@
 
   /* גאומטריה לכל צורה, בקואורדינטות הקנבס 600×600. top = אליפסת המשטח העליון (שם מניחים קישוטים),
      hole = החור בדונאטס, mm = רוחב הבצק בהדפסה (נמדד בדף 01-bases.pdf ב-300DPI: עגולה 53.3, לב 46.4, מיני 31.1, דונאטס 53). */
+  /* צלחת העבודה בעורך: החלק העליון של איור המעמד (serving/stand). הסופגנייה נחה עליה בנקודת המקום היחיד של המעמד
+     (serving.json → stand.slots["1"]), ולכן היחס בין הצלחת לסופגנייה זהה לזה שבמעמד. widthUnits = רוחב הצלחת ביחידות הקנבס
+     (גודל קבוע לכל הצורות, כך שמיני נראית קטנה יותר באופן טבעי); cropBottom = היכן מסתיימת הצלחת ומתחילה רגל המעמד. */
+  var PLATE = { serving: 'stand', widthUnits: 625, cropBottom: 0.735, fadeFrom: 0.70 };
+  /* התחום האנכי שהעורך מתאים למשטח (ביחידות הקנבס): מעט מעל ראש הבצק ועד תחתית הבצק / תחתית הצלחת. */
+  var STAGE_FIT = { top: 70, doughBottom: 565, plateBottom: 645, width: 560 };
   var GEOM = {
     round: { top: { cx: 300, cy: 238, rx: 200, ry: 92 }, mm: 53.3 },
     heart: { top: { cx: 300, cy: 262, rx: 178, ry: 96 }, mm: 46.4 },
@@ -427,19 +433,44 @@
 
   /* מיקום סופגנייה בכלי ההגשה. serving.json: x,y = אמצע-תחתית התחום הנראה של המאפה (יחסית לתמונת הכלי), width = רוחב יחסי.
      width מייצג רוחב בצק מלא (512 בקנבס) – כך מיני נשארת קטנה יותר באופן טבעי. vis = תחום נראה של הסופגנייה כולל קישוטים
-     (בקואורדינטות הקנבס); אם קישוט גבוה/רחב חורג הרבה מהמקום, הסופגנייה כולה מוקטנת מעט (עד 25%) כדי לא לגלוש. */
+     (בקואורדינטות הקנבס); אם קישוט גבוה/רחב חורג הרבה מהמקום, הסופגנייה כולה מוקטנת מעט (עד כ-13%) כדי לא לגלוש. */
   function slotPlacement(cat, donut, slot, servW, servH, vis) {
     var b = doughBounds(cat, donut.shape), s = slot.width * servW / FULL_DOUGH;
     var slotW = slot.width * servW;
     if (vis) {
       var over = Math.max((vis.x1 - vis.x0) * s / (slotW * 1.3), (b.y1 - vis.y0) * s / (slotW * 1.25));
-      if (over > 1) s = s / Math.min(over, 1.33);
+      if (over > 1) s = s / Math.min(over, 1.15);            // הקטנה מתונה בלבד, כדי לשמור על היחס בין סוגי הסופגניות
     }
     return { scale: s, dx: slot.x * servW - b.cx * s, dy: slot.y * servH - b.y1 * s };
   }
   function slotsFor(servingDef, n) {
     var k = clamp(n, 1, MAX_TRAY), list = (servingDef.slots[String(k)] || []).map(function (s, i) { return { x: s.x, y: s.y, width: s.width, index: i }; });
     return list;
+  }
+  /* הרמה לפי הסתרה: סופגנייה שחלק גדול ממנה מוסתר (על ידי דופן הקופסה או סופגנייה שלפניה) מורמת מעט – רק כל עוד
+     התחתית שלה נשארת מוסתרת, כך שאין "ריחוף" גלוי. rects: [{ x0, x1, top, bottom, slotY }] של הבצק בפיקסלי כלי ההגשה.
+     wallTop(x): ראש הדופן הקדמית בעמודה x (או null). מחזיר מערך הרמות (פיקסלים, חיובי = למעלה) באותו סדר. */
+  var OCCLUSION = { wall: 0.25, donut: 0.45, maxLift: 0.6, overlap: 0.3, edge: 0.15 };
+  function occlusionLift(rects, wallTop) {
+    var lift = rects.map(function () { return 0; }), done = [];
+    var order = rects.map(function (r, i) { return i; }).sort(function (a, b) { return rects[b].slotY - rects[a].slotY; });   // מלפנים לאחור
+    order.forEach(function (i) {
+      var r = rects[i], h = r.bottom - r.top, w = r.x1 - r.x0, need = 0;
+      if (h <= 0 || w <= 0) { done.push(i); return; }
+      if (wallTop) {
+        var cx = (r.x0 + r.x1) / 2, wt = wallTop(cx);
+        if (wt != null && r.bottom > wt) need = Math.max(need, r.bottom - (wt + OCCLUSION.wall * h));
+      }
+      done.forEach(function (j) {
+        var o = rects[j]; if (o.slotY <= r.slotY) return;
+        var ov = Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0); if (ov < OCCLUSION.overlap * w) return;
+        var oTop = o.top - lift[j] + OCCLUSION.edge * (o.bottom - o.top);       // ראש הבצק המעוגל: בשוליים הוא נמוך יותר
+        if (r.bottom > oTop) need = Math.max(need, r.bottom - (oTop + OCCLUSION.donut * h));
+      });
+      lift[i] = Math.max(0, Math.min(need, OCCLUSION.maxLift * h));
+      done.push(i);
+    });
+    return lift;
   }
   /* סדר ציור: מאחור (y קטן) לפנים */
   function drawOrder(slots) { return slots.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }); }
@@ -574,12 +605,12 @@
 
   return {
     SCHEMA: SCHEMA, MAX_TRAY: MAX_TRAY, MAX_DECOS: MAX_DECOS, HISTORY_LIMIT: HISTORY_LIMIT, ART: ART, FULL_DOUGH: FULL_DOUGH,
-    GEOM: GEOM, COATING_COLORS: COATING_COLORS, CATEGORIES: CATEGORIES,
+    GEOM: GEOM, PLATE: PLATE, STAGE_FIT: STAGE_FIT, COATING_COLORS: COATING_COLORS, CATEGORIES: CATEGORIES,
     buildCatalog: buildCatalog, doughBounds: doughBounds, specialCoatings: specialCoatings, plainCoatings: plainCoatings,
     coatingColor: coatingColor, doughColor: doughColor, isTintable: isTintable, decoSize: decoSize,
     newDonut: newDonut, resolveCoating: resolveCoating, plainFromSpecial: plainFromSpecial,
     mapPoint: mapPoint, inHole: inHole, inTop: inTop, ops: ops, Editor: Editor,
-    newTray: newTray, tray: tray, slotPlacement: slotPlacement, slotsFor: slotsFor, drawOrder: drawOrder,
+    newTray: newTray, tray: tray, slotPlacement: slotPlacement, slotsFor: slotsFor, drawOrder: drawOrder, occlusionLift: occlusionLift,
     cleanName: cleanName, titleFor: titleFor, fitFont: fitFont, mmPerUnit: mmPerUnit, packPages: packPages,
     lumaAnchor: lumaAnchor, makeMapper: makeMapper, recolorPixels: recolorPixels, hexToRgb: hexToRgb, luma: luma,
     validateDonut: validateDonut, summarize: summarize, rng: rng, clone: clone

@@ -271,5 +271,39 @@ test('צביעה: שומרת alpha ומרקם, צבע מקור לא משתנה �
   assert.deepStrictEqual([m2[0], m2[1], m2[2]], [200, 150, 100], 'בצק קלאסי: פס הבצק נשאר מקורי');
 });
 
+test('כלי הגשה: הרמה לפי הסתרה – רק כשהתחתית נשארת מוסתרת (בלי ריחוף), והיחס בין הסוגים נשמר', () => {
+  /* סופגנייה קדמית שרובה מאחורי הדופן מורמת, ותחתיתה עדיין מתחת לראש הדופן */
+  const wall = x => 100;
+  const front = { x0: 0, x1: 100, top: 60, bottom: 160, slotY: 0.8 };
+  let L = C.occlusionLift([front], wall);
+  assert.ok(L[0] > 0, 'מורמת'); assert.ok(front.bottom - L[0] > 100, 'התחתית עדיין מוסתרת');
+  assert.ok((front.bottom - L[0] - 100) / (front.bottom - front.top) <= 0.2501, 'לכל היותר רבע מוסתר');
+  /* סופגנייה שתחתיתה מעל הדופן (על הרצפה) לא זזה */
+  assert.deepStrictEqual(C.occlusionLift([{ x0: 0, x1: 100, top: 0, bottom: 90, slotY: 0.8 }], wall), [0]);
+  /* מיני בשורה האחורית מאחורי סופגנייה גדולה: מורמת עד חצי גלוי, והתחתית נשארת מאחורי הגדולה */
+  const big = { x0: 0, x1: 120, top: 40, bottom: 160, slotY: 0.8 }, mini = { x0: 20, x1: 80, top: 60, bottom: 100, slotY: 0.5 };
+  L = C.occlusionLift([mini, big], null);
+  const oTop = big.top + 0.15 * (big.bottom - big.top);
+  assert.ok(L[0] > 0 && L[1] === 0);
+  assert.ok(mini.bottom - L[0] > oTop, 'תחתית המיני עדיין מוסתרת');
+  /* בלי חפיפה אופקית – אין הרמה */
+  assert.deepStrictEqual(C.occlusionLift([{ x0: 300, x1: 360, top: 60, bottom: 100, slotY: 0.5 }, big], null), [0, 0]);
+  /* הרמה מוגבלת */
+  L = C.occlusionLift([{ x0: 0, x1: 100, top: 300, bottom: 400, slotY: 0.9 }], x => 0);
+  assert.ok(L[0] <= 60.0001);
+  /* הקטנת קישוט גבוה מתונה: היחס מיני/גדולה נשאר קרוב ל-31/53 */
+  const cat = C.buildCatalog(manifest), slot = { x: 0.5, y: 0.6, width: 0.2 };
+  const r = C.slotPlacement(cat, C.newDonut(cat, { shape: 'round' }), slot, 1000, 800, { x0: 44, y0: -400, x1: 556, y1: 550 });
+  const plain = C.slotPlacement(cat, C.newDonut(cat, { shape: 'round' }), slot, 1000, 800, null);
+  assert.ok(r.scale >= plain.scale / 1.1501, 'לכל היותר 15%');
+});
+
+test('צלחת העבודה והתאמת המשטח: קבועים תקינים', () => {
+  assert.ok(C.PLATE.widthUnits > C.FULL_DOUGH && C.PLATE.cropBottom > C.PLATE.fadeFrom && C.PLATE.cropBottom < 1);
+  const cat = C.buildCatalog(manifest);
+  cat.shapes.forEach(s => { const b = C.doughBounds(cat, s); assert.ok(b.y1 <= C.STAGE_FIT.doughBottom && b.y0 >= C.STAGE_FIT.top - 10, s); });
+  assert.ok(C.STAGE_FIT.plateBottom > C.STAGE_FIT.doughBottom);
+});
+
 console.log('\n' + (n - failed) + '/' + n + ' בדיקות עברו');
 if (failed) process.exit(1);

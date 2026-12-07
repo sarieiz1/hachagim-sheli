@@ -40,6 +40,7 @@
     this.masks = new Map();                      // path -> Uint8Array
     this.composed = new LRU(30, 14e6);           // סופגניות מורכבות קטנות (תמונות ממוזערות)
     this.stats = { recolorMs: 0, recolorCount: 0 };
+    this.walls = {};                             // serving id -> wallTop(x)
   }
   var P = Renderer.prototype;
 
@@ -139,12 +140,15 @@
   P.preloadDecorations = function (ids) { var self = this; return Promise.all(ids.map(function (id) { return self.loadImage(self.artUrl(self.cat.decorations[id].file)).catch(function () {}); })); };
 
   /* ציור סינכרוני: נקודת קנבס (u,v) → (ox + u*s, oy + v*s). שכבות: בסיס, ציפוי, קישוטים לפי הסדר. */
-  P.drawDonut = function (x, d, res, s, ox, oy) {
+  /* part (לא חובה): { base: false } בלי בצק וציפוי; from/to – רק טווח מהקישוטים (לשכבות המטמון בזמן גרירה) */
+  P.drawDonut = function (x, d, res, s, ox, oy, part) {
     x.save(); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-    x.drawImage(res.base, ox, oy, C.ART * s, C.ART * s);
-    if (res.coat) x.drawImage(res.coat, ox, oy, C.ART * s, C.ART * s);
-    var cat = this.cat;
-    d.decorations.forEach(function (k) {
+    if (!part || part.base !== false) {
+      x.drawImage(res.base, ox, oy, C.ART * s, C.ART * s);
+      if (res.coat) x.drawImage(res.coat, ox, oy, C.ART * s, C.ART * s);
+    }
+    var cat = this.cat, list = part ? d.decorations.slice(part.from || 0, part.to == null ? d.decorations.length : part.to) : d.decorations;
+    list.forEach(function (k) {
       var im = res.decos[k.id]; if (!im) return;
       var sz = C.decoSize(cat, k);
       x.save(); x.translate(ox + k.x * C.ART * s, oy + k.y * C.ART * s); x.rotate(k.rotation * Math.PI / 180);
@@ -196,34 +200,80 @@
     var s = this.serving[id], self = this;
     return Promise.all([this.loadImage(this.url('serving/' + s.file), true), s.frontOverlay ? this.loadImage(this.url('serving/' + s.frontOverlay), true) : null]);
   };
-  /* הסצנה ביחידות התמונה של הכלי: מיקום כל סופגנייה ותחום כולל (כולל קישוטים שבולטים מעל הכלי) */
-  P.sceneLayout = function (t) {
+  /* ראש הדופן הקדמית (שכבה שמצוירת מעל הסופגניות, למשל בקופסה) לכל עמודה בתמונת הכלי – מחושב פעם אחת מה-alpha */
+  P.wallProfile = function (id, img) {
+    if (!img) return null;
+    if (this.walls[id]) return this.walls[id];
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, c = canvas(w, h), x = ctx2d(c, true);
+    x.drawImage(img, 0, 0); var d = x.getImageData(0, 0, w, h).data, top = new Float32Array(w);
+    for (var i = 0; i < w; i++) { top[i] = -1; for (var y = 0; y < h; y++) if (d[(y * w + i) * 4 + 3] > 128) { top[i] = y; break; } }
+    var s = this.serving[id], kx = s.size[0] / w, ky = s.size[1] / h;
+    var fn = function (X) { var i = Math.round(X / kx); if (i < 0 || i >= w || top[i] < 0) return null; return top[i] * ky; };
+    this.walls[id] = fn; return fn;
+  };
+  /* הסצנה ביחידות התמונה של הכלי: מיקום כל סופגנייה ותחום כולל (כולל קישוטים שבולטים מעל הכלי).
+     wallTop (לא חובה): ראש הדופן הקדמית; משמש להרמה לפי הסתרה (core.occlusionLift) – בלי ריחוף גלוי. */
+  P.sceneLayout = function (t, wallTop) {
     var s = this.serving[t.serving], W = s.size[0], H = s.size[1], cat = this.cat, self = this;
     var slots = C.slotsFor(s, t.items.length), box = { x0: 0, y0: 0, x1: W, y1: H };
     var placed = t.items.map(function (d, i) {
-      var vis = self.bounds(d), p = C.slotPlacement(cat, d, slots[i], W, H, vis);
-      /* קופסה: הרמה קלה (7% מרוחב המקום) כדי שהסופגניות בשורה הקדמית לא ייבלעו מאחורי הדופן הקדמית */
-      if (s.frontOverlay) p.dy -= slots[i].width * W * 0.07;
-      box.x0 = Math.min(box.x0, p.dx + vis.x0 * p.scale); box.y0 = Math.min(box.y0, p.dy + vis.y0 * p.scale);
-      box.x1 = Math.max(box.x1, p.dx + vis.x1 * p.scale); box.y1 = Math.max(box.y1, p.dy + vis.y1 * p.scale);
-      return { d: d, slot: slots[i], p: p };
+      var vis = self.bounds(d), p = C.slotPlacement(cat, d, slots[i], W, H, vis), b = C.doughBounds(cat, d.shape);
+      return { d: d, slot: slots[i], p: p, vis: vis, rect: { x0: p.dx + b.x0 * p.scale, x1: p.dx + b.x1 * p.scale, top: p.dy + b.y0 * p.scale, bottom: p.dy + b.y1 * p.scale, slotY: slots[i].y } };
+    });
+    var lifts = C.occlusionLift(placed.map(function (q) { return q.rect; }), wallTop || null);
+    placed.forEach(function (q, i) {
+      q.p.dy -= lifts[i]; q.lift = lifts[i];
+      box.x0 = Math.min(box.x0, q.p.dx + q.vis.x0 * q.p.scale); box.y0 = Math.min(box.y0, q.p.dy + q.vis.y0 * q.p.scale);
+      box.x1 = Math.max(box.x1, q.p.dx + q.vis.x1 * q.p.scale); box.y1 = Math.max(box.y1, q.p.dy + q.vis.y1 * q.p.scale);
     });
     placed.sort(function (a, b) { return a.slot.y - b.slot.y || a.slot.x - b.slot.x; });
     return { W: W, H: H, placed: placed, box: box };
   };
+  /* צל מגע רך מתחת לסופגנייה (cx, y = אמצע תחתית הבצק בפיקסלי היעד, w = רוחב הבצק) – מעגן אותה למשטח */
+  function contactShadow(x, cx, y, w, alpha) {
+    var rx = w * 0.5, ry = Math.max(2, w * 0.085), g = x.createRadialGradient(cx, y, 0, cx, y, rx);
+    g.addColorStop(0, 'rgba(90,40,25,' + (alpha || 0.4) + ')'); g.addColorStop(0.55, 'rgba(90,40,25,' + ((alpha || 0.4) * 0.45) + ')'); g.addColorStop(1, 'rgba(90,40,25,0)');
+    x.save(); x.translate(cx, y); x.scale(1, ry / rx); x.translate(-cx, -y); x.fillStyle = g; x.beginPath(); x.arc(cx, y, rx, 0, Math.PI * 2); x.fill(); x.restore();
+  }
+  P.contactShadow = contactShadow;
   /* ציור הסצנה כך שכל התחום נכנס ל-rect (contain, ממורכז) */
   P.drawServing = function (x, t, rect) {
-    var self = this, L = this.sceneLayout(t);
-    return Promise.all([this.servingImages(t.serving), Promise.all(L.placed.map(function (q) { return self.prepare(q.d); }))]).then(function (a) {
-      var bw = L.box.x1 - L.box.x0, bh = L.box.y1 - L.box.y0, k = Math.min(rect.w / bw, rect.h / bh);
-      var ox = rect.x + (rect.w - bw * k) / 2 - L.box.x0 * k, oy = rect.y + (rect.h - bh * k) / 2 - L.box.y0 * k;
-      x.save(); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-      x.drawImage(a[0][0], ox, oy, L.W * k, L.H * k);
-      L.placed.forEach(function (q, i) { self.drawDonut(x, q.d, a[1][i], q.p.scale * k, ox + q.p.dx * k, oy + q.p.dy * k); });
-      if (a[0][1]) x.drawImage(a[0][1], ox, oy, L.W * k, L.H * k);          // דופן הקופסה מעל הסופגניות
-      x.restore();
-      return { k: k, ox: ox, oy: oy, layout: L };
+    var self = this;
+    return this.servingImages(t.serving).then(function (imgs) {
+      var L = self.sceneLayout(t, self.wallProfile(t.serving, imgs[1]));
+      return Promise.all(L.placed.map(function (q) { return self.prepare(q.d); })).then(function (res) {
+        var bw = L.box.x1 - L.box.x0, bh = L.box.y1 - L.box.y0, k = Math.min(rect.w / bw, rect.h / bh);
+        var ox = rect.x + (rect.w - bw * k) / 2 - L.box.x0 * k, oy = rect.y + (rect.h - bh * k) / 2 - L.box.y0 * k;
+        x.save(); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+        x.drawImage(imgs[0], ox, oy, L.W * k, L.H * k);
+        L.placed.forEach(function (q, i) {
+          var b = C.doughBounds(self.cat, q.d.shape), s = q.p.scale * k, dx = ox + q.p.dx * k, dy = oy + q.p.dy * k;
+          /* הצל נשאר על רצפת הכלי גם כשהסופגנייה הורמה (הוא ממילא מוסתר מאחורי מה שלפניה) */
+          contactShadow(x, dx + b.cx * s, dy + (b.y1 - 4) * s + q.lift * k, b.w * s * 0.92);
+          self.drawDonut(x, q.d, res[i], s, dx, dy);
+        });
+        if (imgs[1]) x.drawImage(imgs[1], ox, oy, L.W * k, L.H * k);          // דופן הקופסה מעל הסופגניות
+        x.restore();
+        return { k: k, ox: ox, oy: oy, layout: L };
+      });
     });
+  };
+  /* צלחת העבודה של העורך: החלק העליון של איור המעמד, עם מעבר רך במקום שבו מתחילה הרגל.
+     מחזיר { canvas, ax, ay (נקודת העיגון של הסופגנייה בפיקסלי הקנבס), units (רוחב ביחידות הקנבס של האיור) } */
+  P.plate = function () {
+    if (this._plate) return this._plate;
+    var self = this, PL = C.PLATE, s = this.serving[PL.serving], slot = s && s.slots && s.slots['1'] && s.slots['1'][0];
+    if (!s || !slot) return (this._plate = Promise.resolve(null));
+    this._plate = this.loadImage(this.url('serving/' + s.file)).then(function (img) {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, ch = Math.round(h * PL.cropBottom);
+      var c = canvas(w, ch), x = ctx2d(c); x.drawImage(img, 0, 0);
+      x.globalCompositeOperation = 'destination-in';
+      /* מילוי אחד לכל הקנבס: ב-destination-in כל מה שמחוץ למילוי נמחק */
+      var g = x.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#000'); g.addColorStop(h * PL.fadeFrom / ch, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, ch);
+      return { canvas: c, ax: slot.x * w, ay: slot.y * h, units: PL.widthUnits, pxW: w };
+    }).catch(function () { return null; });
+    return this._plate;
   };
 
   /* ---------- תוצר אישי: התבנית A4 לרוחב 3508×2480 ---------- */

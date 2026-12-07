@@ -78,11 +78,20 @@
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
     cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
     stage.classList.toggle('is-wide', r.width / Math.max(1, r.height) > 1.05);
-    var top = 58, bottom = view === 'editor' ? ($('editor-actions').offsetHeight + 18) : 12;
-    var areaH = Math.max(120, r.height - top - bottom), areaW = r.width - 16;
+    /* משטח רחב (מחשב): כפתורי הפעולה בפינות התחתונות, כך שכל הגובה משמש לסופגנייה ולצלחת */
+    var corners = r.width / Math.max(1, r.height) >= 1.3 && r.width >= 640;
+    stage.classList.toggle('is-corners', corners);
     if (view === 'editor') {
-      var size = Math.min(areaW * 0.94, areaH * 1.02, 640);         // ריבוע האיור 600: הבצק תופס כ-85% מרוחבו, והחלק העליון נשאר לקישוטים גבוהים
-      view2.s = size / C.ART; view2.ox = (r.width - size) / 2; view2.oy = top + (areaH - size) / 2 + size * 0.02;
+      /* מתאימים את התחום האנכי של הבצק (וגם הצלחת) לשטח שבין סרגל הכלים לכפתורי הפעולה. ראש הקנבס הריק (מעל הבצק)
+         יכול לשבת מתחת לסרגל הכלים (במשטח רחב הסרגל בצדדים, ולכן כמעט כל הגובה זמין); במסך צר הצלחת יכולה לעבור
+         מאחורי כפתורי הפעולה, אבל לא הבצק. */
+      var F = C.STAGE_FIT, top = corners ? 18 : 56, actH = corners ? 0 : $('editor-actions').offsetHeight + 14, bottom = corners ? 10 : actH;
+      var s = Math.min((r.width - 16) / F.width, 640 / C.ART,
+        (r.height - top - bottom) / (F.doughBottom - F.top), (r.height - top - 6) / (F.plateBottom - F.top));
+      if (corners) s = Math.min(s, (r.height - top - bottom) / (F.plateBottom - F.top));
+      var used = ((corners ? F.plateBottom : F.doughBottom) - F.top) * s, slack = Math.max(0, r.height - top - bottom - used);
+      view2.s = s; view2.ox = (r.width - C.ART * s) / 2; view2.oy = top + slack * 0.45 - F.top * s;
+      if (view2.oy + F.plateBottom * s > r.height - 4) view2.oy = r.height - 4 - F.plateBottom * s;     // הצלחת לא נחתכת בתחתית
     }
     requestDraw();
   }
@@ -105,12 +114,14 @@
   function layerKey(st) { return st.shape + '|' + st.dough.color + '|' + JSON.stringify(st.coating) + '|' + st.decorations.map(function (d) { return d.id + ':' + d.assetId + ':' + d.color; }).join(','); }
   function paint(r, now) {
     var d = view2.dpr; ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, view2.w, view2.h);
-    if (!r) return;
+    if (!r) { if (!started && cat) drawPlate(C.doughBounds(cat, 'round')); placeSelbar(); return; }      // לפני ההתחלה: הצלחת הריקה מחכה
     var st = editor.state, b = C.doughBounds(cat, st.shape), more = false;
-    /* צל רך מתחת לסופגנייה */
-    var c0 = a2s(b.cx / C.ART, (b.y1 - 6) / C.ART), rx = b.w * view2.s * 0.5, g = ctx.createRadialGradient(c0.x, c0.y, 1, c0.x, c0.y, rx);
-    g.addColorStop(0, 'rgba(110,50,20,.34)'); g.addColorStop(1, 'rgba(110,50,20,0)');
-    ctx.save(); ctx.translate(c0.x, c0.y); ctx.scale(1, 0.2); ctx.translate(-c0.x, -c0.y); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c0.x, c0.y, rx, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    /* בזמן גרירה/סיבוב של קישוט: כל מה שלא זז (צלחת, בצק, ציפוי ושאר הקישוטים) מצויר פעם אחת לשכבות מוכנות,
+       ובכל פריים מעתיקים אותן ומציירים רק את הקישוט שזז */
+    if (editor.gesture && selId && !anim.wobble && !anim.popId && paintDrag(r, st, b)) { drawSelection(); return; }
+    dragLayers = null;
+    drawPlate(b);
+    drawDonutShadow(b);
     /* אנימציית "נענוע" עדינה בעת החלפת ציפוי/בצק/צורה */
     var s = view2.s, ox = view2.ox, oy = view2.oy;
     if (anim.wobble) {
@@ -125,14 +136,76 @@
       rd.drawDonut(ctx, d2, r, s, ox, oy);
     } else rd.drawDonut(ctx, st, r, s, ox, oy);
     drawSelection();
+    if (!editor.gesture) placeSelbar();                                          // בזמן גרירה הסרגל נשאר במקומו (לא "קופץ")
     if (more) requestDraw();
+  }
+  /* צלחת העבודה (מתוך איור המעמד): הסופגנייה נחה עליה בנקודת העיגון של המעמד; הצלחת לא "מתנדנדת" עם הסופגנייה */
+  /* צל רך מתחת לסופגנייה (על הצלחת) */
+  function drawDonutShadow(b, x) {
+    x = x || ctx;
+    var c0 = a2s(b.cx / C.ART, (b.y1 - 6) / C.ART), rx = b.w * view2.s * 0.5, g = x.createRadialGradient(c0.x, c0.y, 1, c0.x, c0.y, rx);
+    g.addColorStop(0, 'rgba(110,50,20,.34)'); g.addColorStop(1, 'rgba(110,50,20,0)');
+    x.save(); x.translate(c0.x, c0.y); x.scale(1, 0.2); x.translate(-c0.x, -c0.y); x.fillStyle = g; x.beginPath(); x.arc(c0.x, c0.y, rx, 0, Math.PI * 2); x.fill(); x.restore();
+  }
+  /* שכבות מוכנות לגרירה: below = צלחת + בצק + ציפוי + הקישוטים שמתחת לקישוט שזז; above = הקישוטים שמעליו */
+  var dragLayers = null;
+  function layerCanvas() { var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; var x = c.getContext('2d'); x.setTransform(view2.dpr, 0, 0, view2.dpr, 0, 0); return { c: c, x: x }; }
+  function paintDrag(r, st, b) {
+    var idx = -1; for (var i = 0; i < st.decorations.length; i++) if (st.decorations[i].id === selId) { idx = i; break; }
+    if (idx < 0) return false;
+    var key = [editor.gesture, selId, resKey, cv.width, cv.height, view2.s, view2.ox, view2.oy, !!plateImg].join('|');
+    if (!dragLayers || dragLayers.key !== key) {
+      var lo = layerCanvas(); var keep = ctx; ctx = lo.x; drawPlate(b); ctx = keep;
+      drawDonutShadow(b, lo.x); rd.drawDonut(lo.x, st, r, view2.s, view2.ox, view2.oy, { from: 0, to: idx });
+      var hi = null;
+      if (idx < st.decorations.length - 1) { hi = layerCanvas(); rd.drawDonut(hi.x, st, r, view2.s, view2.ox, view2.oy, { base: false, from: idx + 1 }); }
+      dragLayers = { key: key, lo: lo.c, hi: hi && hi.c };
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dragLayers.lo, 0, 0); ctx.setTransform(view2.dpr, 0, 0, view2.dpr, 0, 0);
+    rd.drawDonut(ctx, st, r, view2.s, view2.ox, view2.oy, { base: false, from: idx, to: idx + 1 });
+    if (dragLayers.hi) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dragLayers.hi, 0, 0); ctx.setTransform(view2.dpr, 0, 0, view2.dpr, 0, 0); }
+    return true;
+  }
+  var plateImg = null, plateCache = null;
+  /* הצלחת מוכנה מראש בגודל התצוגה המדויק (כולל הצל), כך שבכל פריים יש רק העתקה אחת בלי הקטנה */
+  function drawPlate(b) {
+    if (!plateImg) return;
+    var s = view2.s, dpr = view2.dpr, units = Math.min(plateImg.units, (view2.w - 6) / s), k = units * s / plateImg.pxW;
+    var w = plateImg.canvas.width * k, h = plateImg.canvas.height * k, pad = Math.ceil(h * 0.08), key = [w, h, dpr].join('|');
+    if (!plateCache || plateCache.key !== key) {
+      var c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil((h + pad) * dpr);
+      var x = c.getContext('2d'); x.scale(dpr, dpr); x.imageSmoothingQuality = 'high';
+      rd.contactShadow(x, w / 2, h * 0.93, w * 0.78, 0.22);                              // צל הצלחת על השולחן
+      x.drawImage(plateImg.canvas, 0, 0, w, h);
+      plateCache = { key: key, canvas: c };
+    }
+    var a = a2s(b.cx / C.ART, b.y1 / C.ART), x0 = a.x - plateImg.ax * k, y0 = a.y - plateImg.ay * k;
+    ctx.drawImage(plateCache.canvas, x0, y0, plateCache.canvas.width / dpr, plateCache.canvas.height / dpr);
+  }
+  /* סרגל הקישוט שנבחר: בתחתית המשטח כברירת מחדל (מעל צד הבצק / שפת הצלחת – לא מעל משטח הקישוט); אם הוא מסתיר את
+     הקישוט שנבחר – עובר לראש המשטח, כדי שהילדים יראו מה הם משנים */
+  var selbarTop = -1;
+  function placeSelbar() {
+    var bar = $('selbar'), k = selected();
+    if (!k || bar.hidden) return;
+    var corners = stage.classList.contains('is-corners'), h = bar.offsetHeight, bw = bar.offsetWidth;
+    var low = corners ? view2.h - h - 14 : $('editor-actions').offsetTop - h - 8, high = 62;
+    var f = decoFrame(k), ext = Math.max(f.w, f.h) * 0.6 + 16, bx0 = (view2.w - bw) / 2, bx1 = bx0 + bw;
+    var hits = function (top) { return f.cx + ext > bx0 && f.cx - ext < bx1 && f.cy + ext > top && f.cy - ext < top + h; };
+    var top = Math.max(high, low);
+    if (hits(top) && !hits(high)) top = high;
+    top = Math.round(top);
+    if (top !== selbarTop) {
+      selbarTop = top; bar.style.top = top + 'px';
+      var dc = $('deco-colors'); dc.style.top = top > view2.h / 2 ? 'auto' : (top + h + 6) + 'px'; dc.style.bottom = top > view2.h / 2 ? (view2.h - top + 6) + 'px' : 'auto';
+    }
   }
   function decoFrame(k) {
     var sz = C.decoSize(cat, k), c = a2s(k.x, k.y);
     return { cx: c.x, cy: c.y, w: sz.w * view2.s, h: sz.h * view2.s, a: k.rotation * Math.PI / 180 };
   }
   function handlePos(f) {
-    var hx = f.w / 2 + 10, hy = -f.h / 2 - 10, ca = Math.cos(f.a), sa = Math.sin(f.a);
+    var hx = f.w / 2 + 12, hy = -f.h / 2 - 12, ca = Math.cos(f.a), sa = Math.sin(f.a);
     return { x: f.cx + hx * ca - hy * sa, y: f.cy + hx * sa + hy * ca };
   }
   function drawSelection() {
@@ -143,7 +216,7 @@
     ctx.lineDashOffset = 6; ctx.strokeStyle = '#891838'; ctx.strokeRect(-f.w / 2 - pad, -f.h / 2 - pad, f.w + pad * 2, f.h + pad * 2);
     ctx.restore();
     var h = handlePos(f); ctx.save(); ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(h.x, h.y, 15, 0, Math.PI * 2); ctx.fillStyle = '#891838'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(h.x, h.y, 18, 0, Math.PI * 2); ctx.fillStyle = '#891838'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(h.x, h.y, 7, -2.6, 1.4); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(h.x + 1, h.y + 7.8); ctx.lineTo(h.x + 5.5, h.y + 4.2); ctx.lineTo(h.x + 1.4, h.y + 2.6); ctx.stroke();
     ctx.restore();
@@ -193,7 +266,7 @@
     var k = selected();
     if (k) {                                                                     // ידית סיבוב/הגדלה
       var h = handlePos(decoFrame(k)), dx = p.x - h.x, dy = p.y - h.y;
-      if (dx * dx + dy * dy < 26 * 26) {
+      if (dx * dx + dy * dy < 30 * 30) {
         var f = decoFrame(k);
         drag = { mode: 'handle', id: k.id, a0: Math.atan2(p.y - f.cy, p.x - f.cx), d0: Math.hypot(p.x - f.cx, p.y - f.cy), rot0: k.rotation, sc0: k.scale };
         editor.begin(); e.preventDefault(); return;
@@ -691,12 +764,24 @@
   document.querySelector('.bg-outputs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && trayState.items.length) openOut(b.dataset.out); });
   $('btn-save-one').onclick = function () { if (started) openOut('single'); };
 
-  /* בטלפון: בנגיעה הראשונה במשחק מביאים אותו למלוא המסך (בלי לחסום את גלילת העמוד אחר כך) */
+  /* ניצול גובה המסך: במחשב, אם יש מקום מתחת לכותרת המשחק נכנס כולו לחלון בלי גלילה. אחרת (טלפון, מסך נמוך)
+     המשחק בגובה החלון כולו ומיושר לראש החלון בטעינה (רק אם הדף לא נגלל ואין קישור לעוגן) ובנגיעה הראשונה. */
+  var FIT_MIN = 620, needsAlign = true;
+  function fitApp() {
+    var desk = window.matchMedia('(min-width:860px) and (min-aspect-ratio:1/1)').matches;
+    var topDoc = app.getBoundingClientRect().top + window.scrollY, avail = Math.floor(window.innerHeight - topDoc - 12);
+    if (desk && avail >= FIT_MIN) { app.style.height = Math.min(avail, 860) + 'px'; needsAlign = false; }
+    else { app.style.height = ''; needsAlign = true; }
+  }
+  function alignApp(smooth) {
+    if (!needsAlign) return;
+    var t = app.getBoundingClientRect().top; if (Math.abs(t) > 8) app.scrollIntoView({ block: 'start', behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+  }
+  fitApp();
+  window.addEventListener('resize', function () { fitApp(); });
   var fitted = false;
-  app.addEventListener('pointerdown', function () {
-    if (fitted || window.innerWidth > 859) return; fitted = true;
-    var t = app.getBoundingClientRect().top; if (Math.abs(t) > 24) app.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, true);
+  app.addEventListener('pointerdown', function () { if (fitted) return; fitted = true; alignApp(true); }, true);
+  window.addEventListener('load', function () { if (window.scrollY < 4 && !location.hash) { alignApp(false); fitted = needsAlign; } });
 
   window.addEventListener('beforeunload', function (e) { if (trayState.items.length || hasWork()) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -704,6 +789,7 @@
   function getJSON(p) { return fetch(BASE + p).then(function (r) { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }); }
   Promise.all([getJSON('art/assets.json'), getJSON('serving/serving.json'), getJSON('print/bakery-personal-print-layout.json')]).then(function (a) {
     rd = new R(BASE, a[0], a[1], a[2]); cat = rd.cat;
+    rd.plate().then(function (p) { plateImg = p; requestDraw(); });
     editor = new C.Editor(cat, C.newDonut(cat)); editor.markSaved();
     editor.onChange(function (ed, label) {
       /* בזמן גרירה/סיבוב/צביטה רק מציירים מחדש; עדכון הממשק המלא קורה בסוף המחווה ('gesture') */

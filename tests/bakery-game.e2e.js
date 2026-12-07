@@ -326,6 +326,88 @@ async function make(p, { shape = 'round', dough, coat, special, decos = [] } = {
     await p.close();
   }
 
+  /* ---------- ליטוש: גובה המסך, צלחת העבודה, סרגל הקישוט, סידור בקופסה ---------- */
+  {
+    /* הדף נפתח כמו אצל משתמש (בלי גלילה של הבדיקה) */
+    const fresh = async (opts, label) => { const p = await open(browser, opts, label, errors, GAME); await p.waitForFunction(() => window.__bakery); await p.waitForTimeout(400); return p; };
+    const inView = (p, sel) => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.height > 0; }, sel);
+    /* מחשב 1366×850: כל המשחק בחלון בלי גלילה */
+    let p = await fresh({ viewport: { width: 1366, height: 850 } }, 'fit-desktop');
+    const fit = await p.evaluate(() => { const a = document.getElementById('bakery-game').getBoundingClientRect(); return { top: a.top, bottom: a.bottom, sy: scrollY, vh: innerHeight }; });
+    ok(fit.sy === 0 && fit.top > 100 && fit.bottom <= fit.vh, 'fit desktop: whole game visible under the title without scrolling ' + JSON.stringify(fit));
+    ok(await inView(p, '#shapes [data-shape=round]') && await inView(p, '#btn-add-tray'), 'fit desktop: pickers and main actions in view');
+    await p.click('#shapes [data-shape=round]'); await settle(p);
+    const plate = await p.evaluate(() => { const B = window.__bakery, cv = document.getElementById('stage-canvas'), x = cv.getContext('2d'), d = cv.width / cv.clientWidth;
+      const at = (u, v) => { const q = B.a2s(u, v); return x.getImageData(Math.round(q.x * d), Math.round(q.y * d), 1, 1).data[3]; };
+      return { rim: at(0.5, 0.95), side: at(0.03, 0.8), size: B.a2s(1, 0).x - B.a2s(0, 0).x }; });
+    ok(plate.rim > 200 && plate.side > 200, 'plate: work plate drawn under and beside the donut ' + JSON.stringify(plate));
+    ok(plate.size >= 600, 'plate: donut keeps its large size on desktop (' + Math.round(plate.size) + 'px canvas)');
+    ok(await p.locator('#stage.is-corners').count() === 1, 'fit desktop: actions moved to the corner on a wide stage');
+    await p.click('#tab-deco'); await p.click('.bg-cat[data-cat=fruit]'); await p.click('.bg-deco[data-id=strawberry]'); await settle(p);
+    const sb = await p.evaluate(() => { const B = window.__bakery, k = B.editor.state.decorations[0], st = document.getElementById('stage').getBoundingClientRect(), bar = document.getElementById('selbar').getBoundingClientRect(), c = B.a2s(k.x, k.y);
+      const labels = [...document.querySelectorAll('#selbar button:not([hidden]) span')].filter(s => s.offsetWidth > 0 && s.textContent.trim()).length;
+      return { over: c.x + st.left > bar.left && c.x + st.left < bar.right && c.y + st.top > bar.top && c.y + st.top < bar.bottom, labels, h: bar.height }; });
+    ok(!sb.over, 'selbar: does not cover the selected decoration');
+    ok(sb.labels >= 6, 'selbar: buttons have visible labels for young kids (' + sb.labels + ')');
+    /* הקישוט למטה – הסרגל עובר למעלה */
+    await p.evaluate(() => { const B = window.__bakery, k = B.editor.state.decorations[0]; B.editor.run('moveDecoration', k.id, 0.5, 0.9); B.select(k.id); }); await settle(p);
+    const sb2 = await p.evaluate(() => { const B = window.__bakery, k = B.editor.state.decorations[0], st = document.getElementById('stage').getBoundingClientRect(), bar = document.getElementById('selbar').getBoundingClientRect(), c = B.a2s(k.x, k.y);
+      return !(c.x + st.left > bar.left && c.x + st.left < bar.right && c.y + st.top > bar.top - 10 && c.y + st.top < bar.bottom + 10); });
+    ok(sb2, 'selbar: moves away when the decoration is low on the donut');
+    await shot(p, 'bg-19-desktop-plate-fit');
+    /* גרירה עם שכבות מוכנות: פריים באמצע גרירה זהה לציור רגיל של אותו מצב */
+    for (const s of ['.bg-cat[data-cat=sprinkles]', '.bg-scatter', '.bg-cat[data-cat=creams]', '.bg-deco[data-id=cream_pink]']) await p.click(s);
+    await settle(p);
+    const dk = await p.evaluate(() => { const B = window.__bakery, k = B.editor.state.decorations[0]; B.select(k.id); return B.a2s(k.x, k.y); });
+    const cb = await p.locator('#stage-canvas').boundingBox();
+    const grab = () => p.evaluate(() => { const c = document.getElementById('stage-canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i] > 0; return { n }; });
+    await p.mouse.move(cb.x + dk.x, cb.y + dk.y); await p.mouse.down(); await p.mouse.move(cb.x + dk.x + 30, cb.y + dk.y + 10, { steps: 5 }); await p.waitForTimeout(120);
+    const mid = await grab(), inGesture = await p.evaluate(() => !!window.__bakery.editor.gesture);
+    await p.mouse.up(); await p.waitForTimeout(120); const after = await grab();
+    ok(inGesture && Math.abs(mid.n - after.n) < 50, 'drag: cached-layer frame matches the normal paint (' + mid.n + ' vs ' + after.n + ' px)');
+    /* קופסה עם מיני מלפנים ומאחור: שום סופגנייה לא "מרחפת", והקטנות גלויות */
+    const box = await p.evaluate(async () => {
+      const B = window.__bakery, C = B.core, rd = B.renderer, cat = rd.cat, mk = sh => { const e = new C.Editor(cat, C.newDonut(cat, { shape: sh })); e.run('setCoatingPlain', 'blue'); return e.state; };
+      const t = { v: 1, serving: 'box', items: ['mini', 'round', 'mini', 'round', 'mini', 'mini'].map(mk) };
+      const c = document.createElement('canvas'); c.width = 900; c.height = 800; const r = await rd.drawServing(c.getContext('2d'), t, { x: 0, y: 0, w: 900, h: 800 });
+      const wall = rd.walls.box, out = [];
+      r.layout.placed.forEach(q => { const b = C.doughBounds(cat, q.d.shape), s = q.p.scale, cx = q.p.dx + b.cx * s, bot = q.p.dy + b.y1 * s, top = q.p.dy + b.y0 * s, wt = wall(cx);
+        out.push({ shape: q.d.shape, lift: q.lift, hiddenByWall: wt != null && bot > wt ? (bot - wt) / (bot - top) : 0, bottomHidden: q.lift === 0 || (wt != null && bot > wt) || r.layout.placed.some(o => { if (o.slot.y <= q.slot.y) return false;
+          const ob = C.doughBounds(cat, o.d.shape), os = o.p.scale, ox0 = o.p.dx + ob.x0 * os, ox1 = o.p.dx + ob.x1 * os, otop = o.p.dy + ob.y0 * os;
+          return Math.min(ox1, q.p.dx + b.x1 * s) > Math.max(ox0, q.p.dx + b.x0 * s) && bot > otop; }) }); });
+      return out; });
+    ok(box.every(b => b.hiddenByWall <= 0.26), 'box: front wall hides at most ~25% of any donut ' + JSON.stringify(box.map(b => +b.hiddenByWall.toFixed(2))));
+    ok(box.every(b => b.bottomHidden), 'box: lifted donuts keep their bottom hidden (no floating)');
+    await p.close();
+    /* טלפון 390×844: המשחק מיושר לחלון בטעינה, הבחירה גלויה בלי גלילה */
+    p = await fresh({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, 'fit-phone');
+    ok(Math.abs(await p.evaluate(() => document.getElementById('bakery-game').getBoundingClientRect().top)) < 3, 'fit phone: game aligned to the screen on load');
+    ok(await inView(p, '#shapes [data-shape=mini]') && await inView(p, '#tab-deco'), 'fit phone: shape picker and tabs visible without scrolling');
+    await p.tap('#shapes [data-shape=heart]'); await p.tap('#tab-deco'); await settle(p);
+    ok(await inView(p, '#deco-grid') && await inView(p, '#btn-add-tray'), 'fit phone: decoration grid and add-to-tray in view');
+    ok(await p.evaluate(() => window.__bakery.a2s(1, 0).x - window.__bakery.a2s(0, 0).x) >= 390, 'fit phone: donut larger than before (canvas ≥ 390px)');
+    await shot(p, 'bg-20-phone-plate-fit');
+    await p.close();
+    /* טלפונים קטנים */
+    for (const [w, h] of [[360, 640], [320, 568]]) {
+      p = await fresh({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, 'fit-' + w);
+      await p.tap('#shapes [data-shape=round]'); await p.tap('#tab-deco'); await settle(p);
+      ok(await inView(p, '#deco-grid') && await inView(p, '#tab-coat') && await inView(p, '#btn-add-tray'), `fit ${w}×${h}: tabs, decorations and actions all in view`);
+      ok(await noHScroll(p), `fit ${w}×${h}: no horizontal scroll`);
+      await p.tap('.bg-cat[data-cat=fruit]'); await p.tap('.bg-deco[data-id=cherries]'); await settle(p);
+      const bar = await p.evaluate(() => { const r = document.getElementById('selbar').getBoundingClientRect(); return { h: r.height, w: r.width, vw: innerWidth }; });
+      ok(bar.h < 70 && bar.w <= bar.vw, `fit ${w}×${h}: selection toolbar on one row`);
+      await shot(p, `bg-21-phone-${w}x${h}`);
+      await p.close();
+    }
+    /* מחשב נמוך 1280×720: אין מקום מתחת לכותרת – המשחק מיושר לחלון בטעינה ובגודל מלא */
+    p = await fresh({ viewport: { width: 1280, height: 720 } }, 'fit-laptop');
+    const lp = await p.evaluate(() => ({ top: document.getElementById('bakery-game').getBoundingClientRect().top, size: window.__bakery.a2s(1, 0).x - window.__bakery.a2s(0, 0).x }));
+    ok(Math.abs(lp.top) < 8, 'fit 1280×720: game aligned to the window on load');
+    ok(await inView(p, '#bakery-game'), 'fit 1280×720: whole game in view');
+    await p.close();
+  }
+
   ok(errors.length === 0, 'no console errors / failed requests' + (errors.length ? ':\n  ' + errors.join('\n  ') : ''));
   await browser.close(); if (srv) srv.close();
   console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);

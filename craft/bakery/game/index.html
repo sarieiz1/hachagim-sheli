@@ -79,14 +79,14 @@
       <div class="bg-start" id="start-hint" hidden><p><b>בואו נכין סופגנייה!</b><span>בוחרים צורה כדי להתחיל</span></p></div>
       <div class="bg-busy" id="busy" hidden aria-hidden="true"><span></span></div>
       <div class="bg-selbar" id="selbar" role="toolbar" aria-label="הקישוט שנבחר" hidden>
-        <button type="button" data-act="rot-l" aria-label="סיבוב שמאלה"><svg aria-hidden="true"><use href="#i-rot-l"/></svg></button>
-        <button type="button" data-act="rot-r" aria-label="סיבוב ימינה"><svg aria-hidden="true"><use href="#i-rot-r"/></svg></button>
-        <button type="button" data-act="smaller" aria-label="הקטנה"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
-        <button type="button" data-act="bigger" aria-label="הגדלה"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-        <button type="button" data-act="front" aria-label="הבאה לחזית"><svg aria-hidden="true"><use href="#i-front"/></svg></button>
-        <button type="button" data-act="dup" aria-label="שכפול הקישוט"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <button type="button" data-act="color" aria-label="צבע הקישוט" aria-expanded="false"><svg aria-hidden="true"><use href="#i-brush"/></svg></button>
-        <button type="button" data-act="del" class="bg-danger" aria-label="מחיקת הקישוט"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+        <button type="button" data-act="rot-l" aria-label="סיבוב שמאלה"><svg aria-hidden="true"><use href="#i-rot-l"/></svg><span aria-hidden="true">סיבוב</span></button>
+        <button type="button" data-act="rot-r" aria-label="סיבוב ימינה"><svg aria-hidden="true"><use href="#i-rot-r"/></svg><span aria-hidden="true">סיבוב</span></button>
+        <button type="button" data-act="smaller" aria-label="הקטנה"><svg aria-hidden="true"><use href="#i-minus"/></svg><span aria-hidden="true">קטן</span></button>
+        <button type="button" data-act="bigger" aria-label="הגדלה"><svg aria-hidden="true"><use href="#i-plus"/></svg><span aria-hidden="true">גדול</span></button>
+        <button type="button" data-act="front" aria-label="הבאה לחזית"><svg aria-hidden="true"><use href="#i-front"/></svg><span aria-hidden="true">קדימה</span></button>
+        <button type="button" data-act="dup" aria-label="שכפול הקישוט"><svg aria-hidden="true"><use href="#i-copy"/></svg><span aria-hidden="true">עוד אחד</span></button>
+        <button type="button" data-act="color" aria-label="צבע הקישוט" aria-expanded="false"><svg aria-hidden="true"><use href="#i-brush"/></svg><span aria-hidden="true">צבע</span></button>
+        <button type="button" data-act="del" class="bg-danger" aria-label="מחיקת הקישוט"><svg aria-hidden="true"><use href="#i-trash"/></svg><span aria-hidden="true">מחיקה</span></button>
       </div>
       <div class="bg-decocolors" id="deco-colors" role="group" aria-label="צבע לקישוט" hidden></div>
       <div class="bg-actions" id="editor-actions">
@@ -135,11 +135,13 @@
         <p class="bg-full" id="tray-full" hidden></p>
         <ol class="bg-items" id="tray-items"></ol>
         <div class="bg-empty" id="tray-empty"><p>המגש עוד ריק. מכינים סופגנייה ולוחצים "הוספה למגש".</p><button type="button" class="btn" id="btn-go-editor">להכנת סופגנייה</button></div>
+        <div class="bg-outblock">
         <h2 class="bg-h">שומרים ומדפיסים</h2>
         <div class="bg-outputs">
           <button type="button" class="btn btn--gold" data-out="image"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>תמונת המגש</span></button>
           <button type="button" class="btn" data-out="print"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span>הדפסת המגש</span></button>
           <button type="button" class="btn" data-out="cut"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg><span>הדפסה לגזירה</span></button>
+        </div>
         </div>
       </div>
     </div>
