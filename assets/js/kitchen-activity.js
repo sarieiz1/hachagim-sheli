@@ -97,7 +97,7 @@
 
     // בטיחות: לפני השלבים
     if (str(d.safety)) {
-      var ss = section('kc-safety', 'בטיחות: חשוב לקרוא לפני שמתחילים', 'kc-safety');
+      var ss = section('kc-safety', 'בטיחות', 'kc-safety');   // השדה safety ב-JSON: הנחיה ענינית ותמציתית (משפט או שניים), בלי רשימות הסתייגויות ארוכות
       ss.node.setAttribute('role', 'note');
       ss.node.insertBefore(el('span', { class: 'kc-safety__icon', 'aria-hidden': 'true', text: '!' }), ss.heading);
       ss.node.appendChild(el('p', { class: 'kc-safety__text', text: d.safety }));

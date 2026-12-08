@@ -107,7 +107,10 @@ function pngSize(f) { const b = fs.readFileSync(path.join(ROOT, f)); return [b.r
     // בטיחות לפני השלבים
     const safety = await p.locator('.kc-safety__text').textContent();
     ok(safety === DATA.safety, L('נוסח הבטיחות זהה ל-JSON'));
-    ok(/בידי מבוגר/.test(safety) && /לא יהיה חם למגע/.test(safety) && /אינה מיועדת לפעוטות/.test(safety) && /חנק/.test(safety) && /כשרות ואלרגנים/.test(safety) && /פרווה/.test(safety), L('בטיחות: מבוגר ממיס, שוקולד לא חם, לא לפעוטות (חנק), כשרות ואלרגנים, פרווה'));
+    ok(safety === 'שימו לב: המסת השוקולד תיעשה בידי מבוגר. הפעילות אינה מתאימה לפעוטות בשל סכנת חנק.' && /בידי מבוגר/.test(safety) && /אינה מתאימה לפעוטות/.test(safety) && /חנק/.test(safety), L('בטיחות: מבוגר ממיס, לא לפעוטות (חנק)'));
+    ok(!/כשרות|אלרגנ|פרווה/.test(await p.locator('#kc-safety').textContent()), L('בתיבת הבטיחות אין הערות כשרות, אלרגנים או פרווה'));
+    const sb = await p.locator('#kc-safety').evaluate(e => { const c = getComputedStyle(e), t = getComputedStyle(e.querySelector('.kc-safety__text')), i = e.querySelector('.kc-safety__icon').getBoundingClientRect(); return { border: parseFloat(c.borderTopWidth), h: e.getBoundingClientRect().height, font: parseFloat(t.fontSize), weight: +t.fontWeight, icon: i.width, shadow: c.boxShadow }; });
+    ok(sb.border <= 1.5 && sb.icon <= 24 && sb.font <= 17 && sb.font >= 15 && sb.weight <= 500 && sb.shadow === 'none', L(`בטיחות: תיבה קומפקטית (מסגרת ${sb.border}px, סימן ${sb.icon}px, גופן ${sb.font}px, גובה ${Math.round(sb.h)}px)`));
     ok(!/מתאים ל(אלרגי|חולי)|ללא אלרגנ|בטוח לאלרגי/.test(await p.locator('main').textContent()), L('אין הבטחת התאמה לאלרגיה'));
     ok(await p.evaluate(() => { const s = document.getElementById('kc-safety'), t = document.getElementById('kc-steps'); return !!(s.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); }), L('הנחיית הבטיחות מופיעה לפני השלבים'));
     ok(await p.locator('#kc-safety').isVisible() && await p.locator('#kc-safety').getAttribute('role') === 'note', L('בטיחות מוצגת בבירור (role=note)'));
