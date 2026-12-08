@@ -75,7 +75,7 @@
     var ings = (d.ingredients || []).filter(function (i) { return i && str(i.name); });
     if (ings.length) {
       var y = str(d.yield);
-      var si = section('kc-ingredients', y ? 'מצרכים ל' + (/^\d/.test(y) ? '-' : '') + y : 'מצרכים', 'kc-panel panel');   // "ל-6 סביבונים", "לחנוכייה אחת"
+      var si = section('kc-ingredients', y ? 'מצרכים ' + (/^לפי(\s|$)/.test(y) ? '' : 'ל' + (/^\d/.test(y) ? '-' : '')) + y : 'מצרכים', 'kc-panel panel');   // "ל-6 סביבונים", "לחנוכייה אחת", "לפי כמות העיסה"
       var ul = el('ul', { class: 'kc-ings', role: 'list' });
       ings.forEach(function (i, idx) {
         var n = idx + 1, idN = 'kc-ing-' + n + '-n', idA = 'kc-ing-' + n + '-a';

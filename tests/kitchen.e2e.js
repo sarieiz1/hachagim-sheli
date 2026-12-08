@@ -11,6 +11,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 
 const HUB = 'kitchen/hanukkah/', SUB = HUB + 'creative-kitchen/', ACT = SUB + 'sweet-dreidels/';
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, ACT, 'activity-he.json'), 'utf8'));
+const CACT = SUB + 'chocolate-jugs/', CHOC = JSON.parse(fs.readFileSync(path.join(ROOT, CACT, 'activity-he.json'), 'utf8'));
 const VACT = SUB + 'vegetable-menorah/', VEG = JSON.parse(fs.readFileSync(path.join(ROOT, VACT, 'activity-he.json'), 'utf8'));
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
@@ -39,7 +40,7 @@ function pngSize(f) { const b = fs.readFileSync(path.join(ROOT, f)); return [b.r
   ok(pages === 1, 'ה-PDF הוא עמוד אחד');
   ok(pw > ph && Math.abs(pw - 841.89) < 1 && Math.abs(ph - 595.28) < 1, `ה-PDF הוא A4 לרוחב (${pw} x ${ph} נקודות)`);
   ok(fs.readFileSync(path.join(ROOT, DATA.printPdf)).slice(0, 5).toString() === '%PDF-', 'הקובץ הוא PDF אמיתי');
-  for (const f of [HUB, SUB, ACT, VACT]) {
+  for (const f of [HUB, SUB, ACT, VACT, CACT]) {
     const h = read(f + 'index.html');
     ok(!/(href|src)=["']\/(?!\/)/.test(h), `${f}: אין נתיבים מוחלטים שמתחילים ב-/`);
     ok(/<html lang="he" dir="rtl">/.test(h) && /site-config\.js" defer/.test(h) && /site-footer\.js" defer/.test(h) && /site-nav\.js" defer/.test(h) && /id="hg-connect"/.test(h), `${f}: RTL, תפריט משותף ופוטר`);
@@ -77,13 +78,13 @@ function pngSize(f) { const b = fs.readFileSync(path.join(ROOT, f)); return [b.r
     await noHScroll('מדור ראשי'); await p.screenshot({ path: path.join(S, `kitchen_${name}_hub.png`), fullPage: true });
     await p.locator('.cards a.card[href="creative-kitchen/"]').click(); await p.waitForLoadState('load');
     ok(p.url() === B + SUB, L('מהמדור הראשי לתת-המדור: ' + p.url()));
-    ok(await p.locator('h1').textContent() === 'יוצרים במטבח' && JSON.stringify(await p.$$eval('.cards a.card .ribbon', a => a.map(x => x.textContent))) === JSON.stringify(['סביבונים מתוקים', 'חנוכיית ירקות']), L('תת-מדור: כותרת ושני כרטיסים בלבד: סביבונים מתוקים, חנוכיית ירקות (סביבונים לא הוסרו)'));
-    ok(await p.locator('.cards').evaluate(c => c.classList.contains('cards--pair') && !c.classList.contains('cards--solo')), L('תת-מדור: פריסת הכרטיסים היא cards--pair (לא solo)'));
+    ok(await p.locator('h1').textContent() === 'יוצרים במטבח' && JSON.stringify(await p.$$eval('.cards a.card .ribbon', a => a.map(x => x.textContent))) === JSON.stringify(['סביבונים מתוקים', 'חנוכיית ירקות', 'כדי שמן משוקולד']), L('תת-מדור: כותרת ושלושה כרטיסים בלבד: סביבונים מתוקים, חנוכיית ירקות, כדי שמן משוקולד'));
+    ok(await p.locator('.cards').evaluate(c => !c.classList.contains('cards--solo') && !c.classList.contains('cards--pair')), L('תת-מדור: פריסת רב-כרטיסים רגילה (לא solo ולא pair)'));
     const cardBoxes = await p.$$eval('.cards a.card', a => a.map(x => { const r = x.getBoundingClientRect(), i = x.querySelector('.card-art').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(i.height)]; }));
-    ok(cardBoxes.length === 2 && cardBoxes[0][0] === cardBoxes[1][0] && cardBoxes[0][2] === cardBoxes[1][2] && Math.abs(cardBoxes[0][1] - cardBoxes[1][1]) <= 40, L('תת-מדור: שני הכרטיסים באותו רוחב ובאותה תמונה ' + JSON.stringify(cardBoxes)));
-    ok(JSON.stringify(await p.$$eval('.cards a.card img', a => a.map(i => [i.getAttribute('alt'), i.getAttribute('aria-hidden')]))) === JSON.stringify([['', 'true'], ['', 'true']]), L('תת-מדור: תמונות הכרטיסים ללא כיתוב, הכותרות ב-HTML'));
+    ok(cardBoxes.length === 3 && cardBoxes.every(c => c[0] === cardBoxes[0][0] && c[2] === cardBoxes[0][2]) && cardBoxes.every(c => Math.abs(c[1] - cardBoxes[0][1]) <= 40), L('תת-מדור: שלושת הכרטיסים באותו רוחב ובאותה תמונה ' + JSON.stringify(cardBoxes)));
+    ok(JSON.stringify(await p.$$eval('.cards a.card img', a => a.map(i => [i.getAttribute('alt'), i.getAttribute('aria-hidden')]))) === JSON.stringify([['', 'true'], ['', 'true'], ['', 'true']]), L('תת-מדור: תמונות הכרטיסים ללא כיתוב, הכותרות ב-HTML'));
     ok(await p.locator('.badge').count() === 0, L('אין תגיות "חדש" בכרטיסים'));
-    ok(await p.locator('.cards a.card[href="sweet-dreidels/"] .card-sub').textContent() === DATA.description && await p.locator('.cards a.card[href="vegetable-menorah/"] .card-sub').textContent() === VEG.description, L('תת-מדור: תיאורי שני הכרטיסים זהים ל-JSON'));
+    ok(await p.locator('.cards a.card[href="sweet-dreidels/"] .card-sub').textContent() === DATA.description && await p.locator('.cards a.card[href="vegetable-menorah/"] .card-sub').textContent() === VEG.description && await p.locator('.cards a.card[href="chocolate-jugs/"] .card-sub').textContent() === CHOC.description, L('תת-מדור: תיאורי שלושת הכרטיסים זהים ל-JSON'));
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('.hg-section-banner')).backgroundImage.includes('creative-kitchen.webp')), L('תת-מדור: תמונת הבאנר נטענה'));
     await noHScroll('תת-מדור'); await p.screenshot({ path: path.join(S, `kitchen_${name}_sub.png`), fullPage: true });
     // פירורי לחם בתת-מדור
@@ -227,7 +228,8 @@ function pngSize(f) { const b = fs.readFileSync(path.join(ROOT, f)); return [b.r
 
   /* ---------- שתי הפעילויות: קבצים, OG, שמות הורדה וסימונים (בדיקות משותפות) ---------- */
   const ACTS = [['sweet-dreidels', ACT, DATA, { ings: 5, steps: 5, safety: true, dl: 'hachagim-sheli-sweet-dreidels-a4.pdf', yieldHead: 'מצרכים ל-6 סביבונים' }],
-                ['vegetable-menorah', VACT, VEG, { ings: 6, steps: 5, safety: false, dl: 'hachagim-sheli-vegetable-menorah-a4.pdf', yieldHead: 'מצרכים לחנוכייה אחת' }]];
+                ['vegetable-menorah', VACT, VEG, { ings: 6, steps: 5, safety: false, dl: 'hachagim-sheli-vegetable-menorah-a4.pdf', yieldHead: 'מצרכים לחנוכייה אחת' }],
+                ['chocolate-jugs', CACT, CHOC, { ings: 3, steps: 5, safety: false, dl: 'hachagim-sheli-chocolate-jugs-a4.pdf', yieldHead: 'מצרכים לפי כמות העיסה' }]];
   for (const [slug, dir, D, X] of ACTS) {
     const H = read(dir + 'index.html'), M = n => (new RegExp('<meta (?:property|name)="' + n + '" content="([^"]*)"').exec(H) || [])[1];
     const ABS = 'https://sarieiz1.github.io/hachagim-sheli/';
@@ -244,7 +246,14 @@ function pngSize(f) { const b = fs.readFileSync(path.join(ROOT, f)); return [b.r
   ok(VEG.safety === '' && /אחד ארוך יותר לשמש/.test(VEG.ingredients[1].amount) && /קיסמים/.test(VEG.steps[1].text) && /קיסם/.test(VEG.steps[2].text) && /קיסמים/.test(VEG.steps[3].text) && /מוציאים את כל הקיסמים לפני האכילה/.test(VEG.steps[4].text), 'חנוכיית ירקות: safety ריק, ההרכבה בקיסמים בשלבים 2–4 והוצאתם לפני האכילה בשלב 5');
   ok(!/כשרות|אלרגנ|פרווה/.test(JSON.stringify(VEG)) && !/ילדים לא|אסור.*חיתוך/.test(JSON.stringify(VEG)), 'חנוכיית ירקות: אין הערות כשרות/אלרגנים/פרווה או איסור חיתוך');
   { const vi = pdfinfoOf(VEG.printPdf); ok(vi.pages === 1 && vi.w > vi.h && Math.abs(vi.w - 841.89) < 1 && Math.abs(vi.h - 595.28) < 1, `חנוכיית ירקות: ה-PDF עמוד A4 יחיד לרוחב (${vi.pages}, ${vi.w}x${vi.h})`); }
-  ok(VEG.printDownloadName === 'hachagim-sheli-vegetable-menorah-a4.pdf' && DATA.printDownloadName === 'hachagim-sheli-sweet-dreidels-a4.pdf', 'שמות ההורדה מוגדרים ב-JSON בשתי הפעילויות');
+  ok(CHOC.safety === '' && CHOC.ingredients.length === 3 && CHOC.steps.length === 5 && /לא כולל הכנת העיסה וקירור/.test(CHOC.duration) && CHOC.yield === 'לפי כמות העיסה' && /דומה לפלסטלינה/.test(CHOC.tip) && /לפי המתכון האהוב עליכם/.test(CHOC.steps[0].text), 'כדי שמן: safety ריק, 3 מצרכים, 5 שלבים, זמן בלי העיסה והקירור, כמות לפי העיסה, טיפ ומתכון חיצוני');
+  ok(!/\d+\s*(גרם|ג׳|כוס|כפות|כפית|מ"ל|ק"ג)/.test(JSON.stringify(CHOC.ingredients)) && !/כשרות|אלרגנ|פרווה|אזהרה|סכנה/.test(JSON.stringify(CHOC)) && !/ניסינו|נוסה|בדקנו/.test(JSON.stringify(CHOC)), 'כדי שמן: אין כמויות/מתכון לעיסה, אין הערות כשרות/אלרגנים/אזהרות, ואין טענה שהפיסול נוסה');
+  { const ci = pdfinfoOf(CHOC.printPdf); ok(ci.pages === 1 && ci.w > ci.h && Math.abs(ci.w - 841.89) < 1 && Math.abs(ci.h - 595.28) < 1, `כדי שמן: ה-PDF עמוד A4 יחיד לרוחב`);
+    const cd = [[CHOC.hero, CHOC.heroWidth, CHOC.heroHeight], ...CHOC.ingredients.map(i => [i.image, i.width, i.height]), ...CHOC.steps.map(i => [i.image, i.width, i.height])].every(([f, w, h]) => { const z = webpSize(f); return z[0] === w && z[1] === h; });
+    ok(cd, 'כדי שמן: מידות התמונות ב-JSON זהות לקבצים'); const cz = pngSize(CHOC.printPreview); ok(cz[0] === CHOC.printPreviewWidth && cz[1] === CHOC.printPreviewHeight, 'כדי שמן: מידות התצוגה המקדימה תואמות');
+    ok([CHOC.heroAlt, CHOC.printPreviewAlt, ...CHOC.ingredients.map(i => i.alt), ...CHOC.steps.map(s => s.alt)].every(a => typeof a === 'string' && a.length > 8), 'כדי שמן: טקסט חלופי לכל תמונה');
+    ok(!['biscuits', 'spread', 'cocoa'].some(n => fs.existsSync(path.join(ROOT, 'assets/img/kitchen/chocolate-jugs', n + '.webp'))), 'כדי שמן: אין תמונות מצרכים ישנות'); }
+  ok(VEG.printDownloadName === 'hachagim-sheli-vegetable-menorah-a4.pdf' && DATA.printDownloadName === 'hachagim-sheli-sweet-dreidels-a4.pdf' && CHOC.printDownloadName === 'hachagim-sheli-chocolate-jugs-a4.pdf' && new Set([VEG.printDownloadName, DATA.printDownloadName, CHOC.printDownloadName]).size === 3, 'שמות ההורדה מוגדרים ב-JSON ושונים בשלוש הפעילויות');
   { const vd = [[VEG.hero, VEG.heroWidth, VEG.heroHeight], ...VEG.ingredients.map(i => [i.image, i.width, i.height]), ...VEG.steps.map(i => [i.image, i.width, i.height])].every(([f, w, h]) => { const z = webpSize(f); return z[0] === w && z[1] === h; });
     ok(vd, 'חנוכיית ירקות: מידות התמונות ב-JSON זהות לקבצים'); const pz = pngSize(VEG.printPreview); ok(pz[0] === VEG.printPreviewWidth && pz[1] === VEG.printPreviewHeight, 'חנוכיית ירקות: מידות התצוגה המקדימה תואמות');
     ok([VEG.heroAlt, VEG.printPreviewAlt, ...VEG.ingredients.map(i => i.alt), ...VEG.steps.map(s => s.alt)].every(a => typeof a === 'string' && a.length > 8), 'חנוכיית ירקות: טקסט חלופי לכל תמונה'); }

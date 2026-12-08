@@ -48,7 +48,8 @@
         { label: 'חוויות במטבח', icon: 'kitchen', href: 'kitchen/hanukkah/', children: [
           { label: 'יוצרים במטבח', icon: 'craft', href: 'kitchen/hanukkah/creative-kitchen/', children: [
             { label: 'סביבונים מתוקים', icon: 'dreidel', href: 'kitchen/hanukkah/creative-kitchen/sweet-dreidels/' },
-            { label: 'חנוכיית ירקות', icon: 'chanukiah', href: 'kitchen/hanukkah/creative-kitchen/vegetable-menorah/' }
+            { label: 'חנוכיית ירקות', icon: 'chanukiah', href: 'kitchen/hanukkah/creative-kitchen/vegetable-menorah/' },
+            { label: 'כדי שמן משוקולד', icon: 'craft', href: 'kitchen/hanukkah/creative-kitchen/chocolate-jugs/' }
           ] }
         ] }
       ] }

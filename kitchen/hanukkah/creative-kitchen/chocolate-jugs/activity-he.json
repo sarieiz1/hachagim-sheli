@@ -1,0 +1,89 @@
+{
+  "id": "chocolate-jugs",
+  "title": "כדי שמן משוקולד",
+  "description": "מפסלים כדי שמן קטנים וטעימים מעיסת שוקולד, בהשראת פך השמן של חנוכה.",
+  "hero": "assets/img/kitchen/chocolate-jugs/hero.webp",
+  "heroAlt": "כדי שוקולד קטנים עם ידיות, מקושטים בקוקוס ובסוכריות",
+  "heroWidth": 1400,
+  "heroHeight": 1050,
+  "duration": "כ־20 דקות (לא כולל הכנת העיסה וקירור)",
+  "difficulty": "קל להכנה",
+  "type": "פעילות משפחתית ללא אפייה",
+  "yield": "לפי כמות העיסה",
+  "ingredients": [
+    {
+      "name": "עיסת כדורי שוקולד מוכנה",
+      "amount": "לפי מספר הכדים",
+      "image": "assets/img/kitchen/chocolate-jugs/dough.webp",
+      "alt": "קערה עם עיסת כדורי שוקולד מוכנה",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "name": "קוקוס טחון",
+      "amount": "לקישוט, לפי בחירה",
+      "image": "assets/img/kitchen/chocolate-jugs/coconut.webp",
+      "alt": "קערית קוקוס טחון",
+      "width": 121,
+      "height": 81
+    },
+    {
+      "name": "סוכריות לקישוט",
+      "amount": "לפי בחירה",
+      "image": "assets/img/kitchen/chocolate-jugs/sprinkles.webp",
+      "alt": "קערית סוכריות צבעוניות",
+      "width": 117,
+      "height": 80
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "text": "מכינים עיסת כדורי שוקולד לפי המתכון האהוב עליכם.",
+      "image": "assets/img/kitchen/chocolate-jugs/step-1.webp",
+      "alt": "קערה עם עיסת כדורי שוקולד מוכנה",
+      "width": 950,
+      "height": 713
+    },
+    {
+      "number": 2,
+      "text": "שומרים מעט עיסה לידיות, מגלגלים את היתר לכדורים ומשטחים מעט את תחתיתם כדי שהכדים יוכלו לעמוד.",
+      "image": "assets/img/kitchen/chocolate-jugs/step-2.webp",
+      "alt": "כדור מעיסת שוקולד",
+      "width": 234,
+      "height": 171
+    },
+    {
+      "number": 3,
+      "text": "מושכים וצובטים את החלק העליון של כל כדור ליצירת צוואר הכד. יוצרים שקע קטן בעזרת קצה ידית של כפית.",
+      "image": "assets/img/kitchen/chocolate-jugs/step-3.webp",
+      "alt": "גוף כד עם צוואר ופתח",
+      "width": 233,
+      "height": 171
+    },
+    {
+      "number": 4,
+      "text": "מגלגלים מעט עיסה לגליל קצר, מכופפים לצורת ידית ומצמידים היטב בשני הקצוות לגוף הכד.",
+      "image": "assets/img/kitchen/chocolate-jugs/step-4.webp",
+      "alt": "כד שוקולד עם ידית מעוגלת",
+      "width": 243,
+      "height": 171
+    },
+    {
+      "number": 5,
+      "text": "מקשטים בקוקוס ובסוכריות, בלחיצה עדינה על העיסה. מניחים במקרר כ־20 דקות להתייצבות.",
+      "image": "assets/img/kitchen/chocolate-jugs/step-5.webp",
+      "alt": "כדי שוקולד מקושטים בקוקוס ובסוכריות",
+      "width": 1400,
+      "height": 1050
+    }
+  ],
+  "tip": "מומלץ להשתמש בעיסה יציבה ונוחה לפיסול, במרקם הדומה לפלסטלינה. אם העיסה רכה מדי, מקררים אותה מעט לפני תחילת העבודה.",
+  "safety": "",
+  "printPdf": "assets/print/kitchen/chocolate-jugs-a4.pdf",
+  "printPreview": "assets/print/kitchen/chocolate-jugs-a4.png",
+  "printDownloadName": "hachagim-sheli-chocolate-jugs-a4.pdf",
+  "printPreviewAlt": "כרטיס פעילות כדי שמן משוקולד עם מצרכים ושלבי הכנה, להדפסה על A4 לרוחב",
+  "printPreviewWidth": 2100,
+  "printPreviewHeight": 1485
+}
