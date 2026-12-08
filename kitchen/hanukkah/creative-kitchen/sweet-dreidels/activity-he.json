@@ -1,0 +1,104 @@
+{
+  "id": "sweet-dreidels",
+  "title": "סביבונים מתוקים",
+  "description": "מכינים סביבונים מקסימים וטעימים ממרשמלו, קצפיות וקישוטים צבעוניים.",
+  "hero": "assets/img/kitchen/sweet-dreidels/hero.webp",
+  "heroAlt": "ארבעה סביבונים מתוקים ממרשמלו על צלחת לבנה, כל אחד עם מקל בייגלה, קצפית צבעונית, קישוטים ואות משוקולד: נ, ג, ה, פ",
+  "heroWidth": 1400,
+  "heroHeight": 788,
+  "yield": "6 סביבונים",
+  "duration": "15–20 דקות, ועוד זמן להתייצבות",
+  "difficulty": "קל להכנה",
+  "type": "פעילות משפחתית ללא אפייה",
+  "ingredients": [
+    {
+      "name": "מרשמלו גדולים",
+      "amount": "6",
+      "image": "assets/img/kitchen/sweet-dreidels/marshmallows.webp",
+      "alt": "קערת זכוכית עם מרשמלו לבנים גדולים",
+      "width": 133,
+      "height": 106
+    },
+    {
+      "name": "מקלות בייגלה",
+      "amount": "6",
+      "image": "assets/img/kitchen/sweet-dreidels/pretzels.webp",
+      "alt": "כוס עם מקלות בייגלה",
+      "width": 110,
+      "height": 112
+    },
+    {
+      "name": "קצפיות קטנות (נשיקות מרנג)",
+      "amount": "6",
+      "image": "assets/img/kitchen/sweet-dreidels/meringues.webp",
+      "alt": "קערת זכוכית עם קצפיות קטנות בצבעים פסטליים",
+      "width": 133,
+      "height": 112
+    },
+    {
+      "name": "שוקולד להמסה",
+      "amount": "כ־50 גרם",
+      "image": "assets/img/kitchen/sweet-dreidels/chocolate.webp",
+      "alt": "קערה עם שוקולד מומס",
+      "width": 121,
+      "height": 101
+    },
+    {
+      "name": "סוכריות לקישוט",
+      "amount": "לפי בחירה",
+      "image": "assets/img/kitchen/sweet-dreidels/sprinkles.webp",
+      "alt": "קערה עם סוכריות צבעוניות לקישוט",
+      "width": 114,
+      "height": 97
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "text": "נועצים בעדינות מקל בייגלה במרכז כל מרשמלו.",
+      "image": "assets/img/kitchen/sweet-dreidels/step-1.webp",
+      "alt": "יד נועצת מקל בייגלה במרכז מרשמלו גדול",
+      "width": 221,
+      "height": 185
+    },
+    {
+      "number": 2,
+      "text": "מורחים מעט שוקולד מומס על הבסיס השטוח של הקצפית.",
+      "image": "assets/img/kitchen/sweet-dreidels/step-2.webp",
+      "alt": "יד מחזיקה קצפית ורודה שהבסיס השטוח שלה מצופה בשוקולד מומס, מעל קערת שוקולד",
+      "width": 215,
+      "height": 184
+    },
+    {
+      "number": 3,
+      "text": "מצמידים את הקצפית לתחתית המרשמלו. מניחים על הצד על נייר אפייה וממתינים עד שהשוקולד מתקשה.",
+      "image": "assets/img/kitchen/sweet-dreidels/step-3.webp",
+      "alt": "הקצפית הוורודה מוצמדת לתחתית המרשמלו שבו נעוץ מקל הבייגלה",
+      "width": 203,
+      "height": 185
+    },
+    {
+      "number": 4,
+      "text": "מקשטים בשוקולד ובסוכריות צבעוניות לפי הטעם.",
+      "image": "assets/img/kitchen/sweet-dreidels/step-4.webp",
+      "alt": "סביבון מרשמלו מקושט בשוקולד וסוכריות צבעוניות",
+      "width": 217,
+      "height": 185
+    },
+    {
+      "number": 5,
+      "text": "מציירים על הסביבונים את האותיות נ, ג, ה, פ בעזרת שוקולד מומס. מניחים להתייצבות עד שהשוקולד מתקשה.",
+      "image": "assets/img/kitchen/sweet-dreidels/step-5.webp",
+      "alt": "יד מציירת על הסביבון אות משוקולד מומס, בין כוכבי סוכר צבעוניים",
+      "width": 234,
+      "height": 185
+    }
+  ],
+  "tip": "אפשר לגוון עם קוקוס, עדשים קטנות, סוכריות כוכבים או כל קישוט שאוהבים. בוחרים קצפיות בקוטר דומה למרשמלו או מעט קטן ממנו.",
+  "safety": "המסת השוקולד תיעשה בידי מבוגר. ממתינים שהשוקולד לא יהיה חם למגע. הפעילות אינה מיועדת לפעוטות בשל סכנת חנק ממרשמלו וממתקים קטנים. יש לבדוק כשרות ואלרגנים באריזות; לגרסה פרווה יש לבחור את כל המצרכים בהתאם.",
+  "printPdf": "assets/print/kitchen/sweet-dreidels-a4.pdf",
+  "printPreview": "assets/print/kitchen/sweet-dreidels-a4.png",
+  "printPreviewAlt": "תצוגה מקדימה של כרטיס הפעילות להדפסה: סביבונים מתוקים, מצרכים ושלבי ההכנה, על דף A4 לרוחב",
+  "printPreviewWidth": 1584,
+  "printPreviewHeight": 1120
+}

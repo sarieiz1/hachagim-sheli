@@ -60,6 +60,11 @@ assets/js/treasures.js, assets/css/treasures.css   מרכז "אוצרות החג
 assets/js/hayadata-core.js  לוגיקה טהורה של "הידעת?" (חיפוש, סדר מאוזן, אימות נתונים, שמירה): node tests/hayadata.test.js
 assets/js/hayadata.js, assets/css/hayadata.css       ממשק "הידעת?" (כרטיסים, גילוי, חלון הרחבה), כללי לכל חג
 tests/hayadata.test.js, tests/hayadata.e2e.js        בדיקות הנתונים והלוגיקה, ובדיקות דפדפן (Playwright)
+kitchen/hanukkah/           מדור "חוויות במטבח" (עמוד ראשי; כרטיס אחד לכל תת-מדור קיים). creative-kitchen/ = תת-מדור "יוצרים במטבח" (כרטיס אחד לכל פעילות קיימת), ובתוכו sweet-dreidels/ = הפעילות "סביבונים מתוקים": index.html (עמוד דק) + activity-he.json (כל התוכן)
+assets/js/kitchen-activity.js, assets/css/kitchen.css   עמוד פעילות כללי (מצרכים, בטיחות, שלבים, טיפ, הדפסה) ועיצוב המדור; כלליים לכל חג
+assets/img/kitchen/         תמונות הכרטיסים (kitchen-experiences, creative-kitchen) ותיקייה לכל פעילות (hero, step-1..5, תמונות מצרכים)
+assets/print/kitchen/       כרטיס ההדפסה של הפעילות (A4 לרוחב, עמוד אחד): sweet-dreidels-a4.pdf + תצוגה מקדימה PNG
+tests/kitchen.e2e.js        בדיקת דפדפן למדור: node tests/kitchen.e2e.js [תיקיית צילומי מסך]
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
 
@@ -76,6 +81,19 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 **מקורות:** למשתמשים מוצג מראה מקום כטקסט בלבד, בלי קישורים חיצוניים. קובץ הנתונים הציבורי אינו כולל כתובות URL (`sources[]` כולל `id` ו-`label` בלבד). עותק התוכן המקורי עם הכתובות נשמר מחוץ לאתר, לצורכי אימות ותחזוקה.
 **שמירת גילויים:** `localStorage`, במפתח `hachagim-sheli:hayadata:<holidayId>:v1` (מזהים בלבד, נפרד לכל חג).
 **בדיקות:** `node tests/hayadata.test.js` ו-`node tests/hayadata.e2e.js [תיקיית צילומי מסך]`.
+
+## "חוויות במטבח"
+הניווט: עמוד הבית ← חוויות במטבח (`kitchen/<חג>/`) ← תת-מדור (`kitchen/<חג>/<תת-מדור>/`, כרגע `creative-kitchen/` = "יוצרים במטבח") ← פעילות (`.../<פעילות>/`). בעמוד הבית יש כרטיס כניסה אחד, ל"חוויות במטבח". מוצג רק מה שקיים: אין מדור מתכונים ריק ואין "בקרוב".
+
+**הוספת פעילות לתת-מדור קיים:**
+1. מעתיקים את `kitchen/hanukkah/creative-kitchen/sweet-dreidels/` לתיקייה חדשה ומחליפים את `activity-he.json`. כל הנתיבים בו (`hero`, `image`, `printPdf`, `printPreview`) יחסיים **לשורש האתר** (לא מתחילים ב-`/`). השדות `heroAlt`, `alt`, `width`, `height`, `printPreviewAlt` (טקסט חלופי ומידות התמונה) נדרשים לכל תמונה.
+2. התמונות ל-`assets/img/kitchen/<פעילות>/` וכרטיס ההדפסה ל-`assets/print/kitchen/`. אם העומק של העמוד משתנה, מעדכנים את `data-root` ב-`index.html` ואת נתיבי `../`.
+3. כרטיס חדש ב-`creative-kitchen/index.html` ופריט ב-`HG.menu` (`site-config.js`).
+4. `node tests/kitchen.e2e.js` (מתאימים את הקבועים בראש הקובץ).
+
+**הוספת תת-מדור או חג:** תיקייה חדשה לצד `creative-kitchen/` (או `kitchen/<חג חדש>/`), העתקה של `index.html` של תת-המדור, כרטיס בעמוד הראשי של המדור ופריט בתפריט. תוכן הפעילות נשאר ב-JSON; הניסוחים בו הם המקור, והעמוד אינו מכיל עותק שלהם.
+**סימונים:** סימון מצרכים ושלבים הוא למעקב בלבד: לא נשמר (נאפס ברענון), לא נשלח ולא מונע התקדמות. השלבים אף פעם לא מוסתרים.
+**הדפסה:** הכפתור פותח את ה-PDF המצורף כמות שהוא בלשונית חדשה (ומשם מדפיסים), ולצידו כפתור הורדה (שם קובץ לטיני). אין צילום מסך של העמוד.
 
 ## תפריט הניווט והוספת חג או מדור
 התפריט נבנה מ-`HG.menu` בראש `assets/js/site-config.js`, בלי שנה בשמות. חג חדש: אובייקט חדש ב-`HG.menu` עם `children` משלו. מדור או תת-מדור: פריט ב-`children` עם `href` יחסי לשורש האתר ו-`icon` מתוך `HG.icons`.

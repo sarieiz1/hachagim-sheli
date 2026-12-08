@@ -371,7 +371,7 @@ const settle = p => p.waitForTimeout(650);
   /* ===== 12. עמוד הבית, אוצרות החג, וניווט: חנוכה ← אוצרות החג ← הידעת? ===== */
   p = await open(browser, { url: B, noWait: true }); await p.waitForSelector('.cards');
   const cardsHome = await p.$$eval('.cards a.card', a => a.map(x => [x.getAttribute('href'), x.querySelector('.ribbon').textContent]));
-  ok(JSON.stringify(cardsHome) === JSON.stringify([['stories/', 'משחקים לחנוכה'], ['craft/', 'פינת היצירה'], ['treasures/hanukkah/', 'אוצרות החג']]), 'בעמוד הבית: שני הכרטיסים הקיימים + כרטיס אחד "אוצרות החג" (ואין כרטיס "הידעת?" עצמאי) ' + JSON.stringify(cardsHome));
+  ok(JSON.stringify(cardsHome) === JSON.stringify([['stories/', 'משחקים לחנוכה'], ['craft/', 'פינת היצירה'], ['treasures/hanukkah/', 'אוצרות החג'], ['kitchen/hanukkah/', 'חוויות במטבח']]), 'בעמוד הבית: הכרטיסים הקיימים + כרטיס אחד "אוצרות החג" (ואין כרטיס "הידעת?" עצמאי) + כרטיס "חוויות במטבח" ' + JSON.stringify(cardsHome));
   ok(await p.locator('a.card[href="treasures/hanukkah/"] .card-sub').textContent() === 'עולם של ידע, גילויים וסיפורים מרתקים', 'כותרת המשנה בכרטיס הכניסה');
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'עמוד הבית: אין גלילה אופקית');
   await p.screenshot({ path: path.join(S, 'hy_home_cards.png'), fullPage: true });
