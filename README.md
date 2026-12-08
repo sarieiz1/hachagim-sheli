@@ -60,10 +60,10 @@ assets/js/treasures.js, assets/css/treasures.css   מרכז "אוצרות החג
 assets/js/hayadata-core.js  לוגיקה טהורה של "הידעת?" (חיפוש, סדר מאוזן, אימות נתונים, שמירה): node tests/hayadata.test.js
 assets/js/hayadata.js, assets/css/hayadata.css       ממשק "הידעת?" (כרטיסים, גילוי, חלון הרחבה), כללי לכל חג
 tests/hayadata.test.js, tests/hayadata.e2e.js        בדיקות הנתונים והלוגיקה, ובדיקות דפדפן (Playwright)
-kitchen/hanukkah/           מדור "חוויות במטבח" (עמוד ראשי; כרטיס אחד לכל תת-מדור קיים). creative-kitchen/ = תת-מדור "יוצרים במטבח" (כרטיס אחד לכל פעילות קיימת), ובתוכו sweet-dreidels/ = הפעילות "סביבונים מתוקים": index.html (עמוד דק) + activity-he.json (כל התוכן)
+kitchen/hanukkah/           מדור "חוויות במטבח" (עמוד ראשי; כרטיס אחד לכל תת-מדור קיים). creative-kitchen/ = תת-מדור "יוצרים במטבח" (כרטיס אחד לכל פעילות קיימת), ובתוכו תיקייה לכל פעילות: sweet-dreidels/ ("סביבונים מתוקים") ו-vegetable-menorah/ ("חנוכיית ירקות"), כל אחת עם index.html (עמוד דק) ו-activity-he.json (כל התוכן)
 assets/js/kitchen-activity.js, assets/css/kitchen.css   עמוד פעילות כללי (מצרכים, בטיחות, שלבים, טיפ, הדפסה) ועיצוב המדור; כלליים לכל חג
-assets/img/kitchen/         תמונות הכרטיסים (kitchen-experiences, creative-kitchen) ותיקייה לכל פעילות (hero, step-1..5, תמונות מצרכים)
-assets/print/kitchen/       כרטיס ההדפסה של הפעילות (A4 לרוחב, עמוד אחד): sweet-dreidels-a4.pdf + תצוגה מקדימה PNG
+assets/img/kitchen/         תמונות הכרטיסים (kitchen-experiences, creative-kitchen) ותיקייה לכל פעילות (hero, step-1..5, תמונות מצרכים, og.jpg לשיתוף)
+assets/print/kitchen/       כרטיס ההדפסה של הפעילות (A4 לרוחב, עמוד אחד): <פעילות>-a4.pdf + תצוגה מקדימה PNG
 tests/kitchen.e2e.js        בדיקת דפדפן למדור: node tests/kitchen.e2e.js [תיקיית צילומי מסך]
 qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 ```
@@ -86,10 +86,11 @@ qr/hachagim-sheli-qr.png    קוד ה-QR (מפנה לכתובת הראשית)
 הניווט: עמוד הבית ← חוויות במטבח (`kitchen/<חג>/`) ← תת-מדור (`kitchen/<חג>/<תת-מדור>/`, כרגע `creative-kitchen/` = "יוצרים במטבח") ← פעילות (`.../<פעילות>/`). בעמוד הבית יש כרטיס כניסה אחד, ל"חוויות במטבח". מוצג רק מה שקיים: אין מדור מתכונים ריק ואין "בקרוב".
 
 **הוספת פעילות לתת-מדור קיים:**
-1. מעתיקים את `kitchen/hanukkah/creative-kitchen/sweet-dreidels/` לתיקייה חדשה ומחליפים את `activity-he.json`. כל הנתיבים בו (`hero`, `image`, `printPdf`, `printPreview`) יחסיים **לשורש האתר** (לא מתחילים ב-`/`). השדות `heroAlt`, `alt`, `width`, `height`, `printPreviewAlt` (טקסט חלופי ומידות התמונה) נדרשים לכל תמונה.
+1. מעתיקים אחת מתיקיות הפעילות (`sweet-dreidels/` או `vegetable-menorah/`) לתיקייה חדשה ומחליפים את `activity-he.json`. כל הנתיבים בו (`hero`, `image`, `printPdf`, `printPreview`) יחסיים **לשורש האתר** (לא מתחילים ב-`/`). השדות `heroAlt`, `alt`, `width`, `height`, `printPreviewAlt` (טקסט חלופי ומידות התמונה) נדרשים לכל תמונה. `printDownloadName` (אופציונלי, אותיות לטיניות) קובע את שם קובץ ה-PDF להורדה; בלעדיו נקבע שם ה-PDF בפועל. `safety` ריק = אין תיבת בטיחות בעמוד. הכותרת "מצרכים ל..." נבנית מ-`yield` ("6 סביבונים" ← "ל-6 סביבונים", "חנוכייה אחת" ← "לחנוכייה אחת").
 2. התמונות ל-`assets/img/kitchen/<פעילות>/` וכרטיס ההדפסה ל-`assets/print/kitchen/`. אם העומק של העמוד משתנה, מעדכנים את `data-root` ב-`index.html` ואת נתיבי `../`.
-3. כרטיס חדש ב-`creative-kitchen/index.html` ופריט ב-`HG.menu` (`site-config.js`).
-4. `node tests/kitchen.e2e.js` (מתאימים את הקבועים בראש הקובץ).
+3. תגיות שיתוף (OG) בראש `index.html`: `og:url`, `og:title`, `og:description`, `og:image` (וכפילותם ב-`twitter:`) ייחודיים לפעילות, בכתובות מוחלטות של GitHub Pages. תמונת השיתוף היא `assets/img/kitchen/<פעילות>/og.jpg` (1200×630): תמונת ה-hero בלי חיתוך ובלי עיוות, על רקע מטושטש של אותה תמונה. תמונת השיתוף הכללית של האתר אינה משתנה.
+4. כרטיס חדש ב-`creative-kitchen/index.html` (בפריסה `cards cards--pair`, לא `cards--solo`; עם יותר משני כרטיסים מתאימים את הפריסה לפי `site.css`) ופריט ב-`HG.menu` (`site-config.js`). לא מוסיפים תגיות "חדש" בכרטיסים. מעדכנים גם את תיאור ה-meta של `creative-kitchen/index.html`.
+5. `node tests/kitchen.e2e.js` (מוסיפים את הפעילות למערך `ACTS` ולקבועים בראש הקובץ) ו-`node tests/nav.e2e.js` (עדכון רשימת העמודים ומספר קישורי התפריט).
 
 **הוספת תת-מדור או חג:** תיקייה חדשה לצד `creative-kitchen/` (או `kitchen/<חג חדש>/`), העתקה של `index.html` של תת-המדור, כרטיס בעמוד הראשי של המדור ופריט בתפריט. תוכן הפעילות נשאר ב-JSON; הניסוחים בו הם המקור, והעמוד אינו מכיל עותק שלהם.
 **בטיחות:** השדה `safety` ב-JSON מוצג בתיבה קטנה לפני השלבים. כותבים בו הנחיה ענינית ותמציתית (משפט או שניים), בלי הסתייגויות מיותרות.

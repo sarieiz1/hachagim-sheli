@@ -1,0 +1,113 @@
+{
+  "id": "vegetable-menorah",
+  "title": "חנוכיית ירקות",
+  "description": "מרכיבים חנוכייה צבעונית וטעימה מירקות טריים, בלי אפייה ובלי טיגון.",
+  "hero": "assets/img/kitchen/vegetable-menorah/hero.webp",
+  "heroAlt": "חנוכייה ממלפפון, שמונה נרות גזר ושמש גבוה, להבות מפלפלים, קרקרים וחומוס",
+  "heroWidth": 1400,
+  "heroHeight": 1050,
+  "duration": "כ־10 דקות",
+  "difficulty": "קל להכנה",
+  "type": "פעילות משפחתית ללא אפייה",
+  "ingredients": [
+    {
+      "name": "מלפפון גדול",
+      "amount": "1",
+      "image": "assets/img/kitchen/vegetable-menorah/cucumber.webp",
+      "alt": "מלפפון ופרוסות מלפפון",
+      "width": 141,
+      "height": 99
+    },
+    {
+      "name": "מקלות גזר",
+      "amount": "9 (אחד ארוך יותר לשמש)",
+      "image": "assets/img/kitchen/vegetable-menorah/carrots.webp",
+      "alt": "כוס עם מקלות גזר",
+      "width": 109,
+      "height": 113
+    },
+    {
+      "name": "פלפל אדום ופלפל צהוב",
+      "amount": "לפי הצורך",
+      "image": "assets/img/kitchen/vegetable-menorah/peppers.webp",
+      "alt": "פלפל אדום ופלפל צהוב",
+      "width": 130,
+      "height": 107
+    },
+    {
+      "name": "קרקרים",
+      "amount": "2–3",
+      "image": "assets/img/kitchen/vegetable-menorah/crackers.webp",
+      "alt": "קרקרים מרובעים",
+      "width": 135,
+      "height": 94
+    },
+    {
+      "name": "חומוס",
+      "amount": "להגשה",
+      "image": "assets/img/kitchen/vegetable-menorah/hummus.webp",
+      "alt": "קערת חומוס",
+      "width": 139,
+      "height": 95
+    },
+    {
+      "name": "קיסמי עץ",
+      "amount": "לפי הצורך",
+      "image": "assets/img/kitchen/vegetable-menorah/toothpicks.webp",
+      "alt": "כוס עם קיסמי עץ",
+      "width": 400,
+      "height": 400
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "text": "חותכים את המלפפון לאורכו ומניחים חצי מלפפון כבסיס. אם הוא מתנדנד, מיישרים מעט את תחתיתו.",
+      "image": "assets/img/kitchen/vegetable-menorah/step-1.webp",
+      "alt": "שני חצאי מלפפון על קרש עץ",
+      "width": 780,
+      "height": 780
+    },
+    {
+      "number": 2,
+      "text": "מחברים לבסיס בעזרת קיסמים שמונה מקלות גזר בגובה אחיד: ארבעה בכל צד, ומשאירים מקום לשמש במרכז.",
+      "image": "assets/img/kitchen/vegetable-menorah/step-2.webp",
+      "alt": "שמונה מקלות גזר על חצי מלפפון",
+      "width": 780,
+      "height": 780
+    },
+    {
+      "number": 3,
+      "text": "מוסיפים במרכז בעזרת קיסם מקל גזר גבוה יותר לשמש.",
+      "image": "assets/img/kitchen/vegetable-menorah/step-3.webp",
+      "alt": "שמונה נרות גזר ושמש גבוה במרכז",
+      "width": 780,
+      "height": 780
+    },
+    {
+      "number": 4,
+      "text": "חותכים מהפלפלים להבות קטנות ומחברים בעזרת קיסמים להבה מעל כל נר.",
+      "image": "assets/img/kitchen/vegetable-menorah/step-4.webp",
+      "alt": "תקריב של הנחת להבה מפלפל מעל מקל גזר",
+      "width": 510,
+      "height": 710
+    },
+    {
+      "number": 5,
+      "text": "מוסיפים קרקרים לרגליים ומגישים עם חומוס בצד. מוציאים את כל הקיסמים לפני האכילה.",
+      "image": "assets/img/kitchen/vegetable-menorah/step-5.webp",
+      "alt": "חנוכיית ירקות מוכנה, עם תשעה נרות וקרקרים וקערת חומוס",
+      "width": 780,
+      "height": 780
+    }
+  ],
+  "tip": "אפשר להוסיף עגבניות שרי, זיתים או פלפלים בצבעים שונים לקישוט.",
+  "safety": "",
+  "printPdf": "assets/print/kitchen/vegetable-menorah-a4.pdf",
+  "printPreview": "assets/print/kitchen/vegetable-menorah-a4.png",
+  "printDownloadName": "hachagim-sheli-vegetable-menorah-a4.pdf",
+  "printPreviewAlt": "כרטיס הפעילות חנוכיית ירקות עם מצרכים ושלבי הכנה, להדפסה על A4 לרוחב",
+  "printPreviewWidth": 1536,
+  "printPreviewHeight": 1086,
+  "yield": "חנוכייה אחת"
+}

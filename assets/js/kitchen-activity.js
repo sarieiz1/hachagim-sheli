@@ -74,8 +74,8 @@
     // מצרכים
     var ings = (d.ingredients || []).filter(function (i) { return i && str(i.name); });
     if (ings.length) {
-      var si = section('kc-ingredients', 'מצרכים ל-' + (str(d.yield) || ''), 'kc-panel panel');
-      if (!str(d.yield)) si.heading.textContent = 'מצרכים';
+      var y = str(d.yield);
+      var si = section('kc-ingredients', y ? 'מצרכים ל' + (/^\d/.test(y) ? '-' : '') + y : 'מצרכים', 'kc-panel panel');   // "ל-6 סביבונים", "לחנוכייה אחת"
       var ul = el('ul', { class: 'kc-ings', role: 'list' });
       ings.forEach(function (i, idx) {
         var n = idx + 1, idN = 'kc-ing-' + n + '-n', idA = 'kc-ing-' + n + '-a';
@@ -139,12 +139,14 @@
     // הדפסה: ה-PDF המצורף כמות שהוא (לא צילום מסך של העמוד)
     if (str(d.printPdf)) {
       var pdf = u(d.printPdf);
+      // שם הקובץ להורדה: printDownloadName (אם הוגדר), ואחרת שם קובץ ה-PDF בפועל. לטיני בלבד (שמות בעברית נשברים בהורדה)
+      var dlName = str(d.printDownloadName) || decodeURIComponent(pdf.split('?')[0].split('/').pop());
       var sr = section('kc-print', 'הדפסת כרטיס הפעילות', 'kc-panel panel kc-print');
       sr.heading.textContent = 'כרטיס להדפסה';
       sr.node.appendChild(el('p', { class: 'kc-lead', text: 'כרטיס הפעילות מוכן להדפסה על דף A4 לרוחב, בעמוד אחד.' }));
       var acts = el('div', { class: 'kc-actions' }, [
         el('a', { class: 'btn btn--gold', href: pdf, target: '_blank', rel: 'noopener', type: 'application/pdf', 'aria-label': 'הדפסת כרטיס הפעילות (נפתח בלשונית חדשה)', 'data-kc-print': '', text: 'הדפסת כרטיס הפעילות' }),
-        el('a', { class: 'btn', href: pdf, download: 'hachagim-sheli-sweet-dreidels-a4.pdf', 'data-kc-download': '', text: 'הורדת הכרטיס (PDF)' })
+        el('a', { class: 'btn', href: pdf, download: dlName, 'data-kc-download': '', text: 'הורדת הכרטיס (PDF)' })
       ]);
       sr.node.appendChild(acts);
       sr.node.appendChild(el('p', { class: 'kc-hint', text: 'הכפתור הראשון פותח את הכרטיס בלשונית חדשה, ומשם מדפיסים. אם אי אפשר להדפיס מהמכשיר, אפשר להוריד את הקובץ ולהדפיס אותו מאוחר יותר.' }));
