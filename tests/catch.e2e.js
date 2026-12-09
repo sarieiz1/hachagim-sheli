@@ -88,7 +88,7 @@ async function layout(p, label) {
   await drop(p, 'shofar', false, 0.5); await p.waitForTimeout(700); s = await st(p);
   ok(s.lives === 2 && s.streak === 0 && s.score === 10, 'wrong item: -1 heart, streak reset, score kept');
   ok((await p.textContent('#banner')).includes('חג אחר') && (await p.getAttribute('#hud-lives', 'aria-label')) === '2 לבבות', 'wrong-item feedback in words; hearts label updated');
-  const hc = await p.evaluate(() => ({ on: getComputedStyle(document.querySelector('#hud-lives .on')).color, off: getComputedStyle(document.querySelector('#hud-lives .off')).color, fs: parseFloat(getComputedStyle(document.getElementById('hud-lives')).fontSize), h: document.getElementById('hud-lives').getBoundingClientRect().height, n: [document.querySelectorAll('#hud-lives .on').length, document.querySelectorAll('#hud-lives .off').length], bg: getComputedStyle(document.getElementById('field')).backgroundImage }));
+  const hc = await p.evaluate(() => ({ on: getComputedStyle(document.querySelector('#hud-lives .on')).color, off: getComputedStyle(document.querySelector('#hud-lives .off')).color, fs: Math.min(...[...document.querySelectorAll('#hud-lives .on, #hud-lives .off')].map(e => parseFloat(getComputedStyle(e).fontSize))), h: document.getElementById('hud-lives').getBoundingClientRect().height, n: [document.querySelectorAll('#hud-lives .on').length, document.querySelectorAll('#hud-lives .off').length], bg: getComputedStyle(document.getElementById('field')).backgroundImage }));
   ok(hc.n[0] === 2 && hc.n[1] === 1 && hc.on === 'rgb(211, 17, 47)' && hc.off === 'rgb(154, 154, 154)' && hc.fs >= 28 && hc.h < 60, `hearts: 2 active red, 1 lost grey outline, large (${hc.fs}px)`);
   ok(hc.bg.includes('assets/games/catch/hanukkah/background.webp'), 'background comes from the holiday config');
   for (let i = 0; i < 5; i++) { await drop(p, 'latkes', true, 0.5); await p.waitForTimeout(650); }
@@ -128,6 +128,7 @@ async function layout(p, label) {
   await drop(p, 'matzah', false, 0.5); await p.waitForTimeout(700); s = await st(p);
   ok(s.training && s.lives === 3 && s.streak === 0 && s.mode === 'playing', 'training: wrong item costs no heart; streak reset');
   ok((await p.textContent('#hud-lives')).includes('ללא') && (await p.textContent('#hud-level')) === 'אימון', 'training HUD shows words');
+  ok(await p.evaluate(() => { const b = document.getElementById('hud-lives'), r = b.getBoundingClientRect(), p = b.parentNode.getBoundingClientRect(); return b.scrollWidth <= b.clientWidth + 1 && r.left >= p.left - 1 && r.right <= p.right + 1; }), 'training: "ללא הגבלה" fits inside its HUD box');
   ok((await p.textContent('#btn-exit')).includes('סיום אימון') && await p.locator('#btn-exit').isVisible(), 'exit-training always visible');
   ok(s.score > 80, `practice score (${s.score}) is higher than the saved best`);
   await p.click('#btn-exit'); await p.waitForTimeout(150);
@@ -180,6 +181,11 @@ async function layout(p, label) {
     await p.ctx.close();
   }
 
+  for (const [w, h] of [[320, 640], [360, 740], [740, 360]]) {
+    const q = await open(br, w, h, true); await q.tap('#btn-practice'); await q.waitForTimeout(200);
+    const r = await q.evaluate(() => { const b = document.getElementById('hud-lives'), a = b.getBoundingClientRect(), c = b.parentNode.getBoundingClientRect(); return { fits: b.scrollWidth <= b.clientWidth + 1 && a.left >= c.left - 1 && a.right <= c.right + 1, noScroll: document.documentElement.scrollWidth <= innerWidth }; });
+    ok(r.fits && r.noScroll, `training ${w}px: "ללא הגבלה" fits, no horizontal overflow`); await q.ctx.close();
+  }
   // ---------- ניווט פנימה והחוצה, כרטיס ----------
   p = await open(br, 1280, 800);
   await p.goto(B + 'stories/'); await p.waitForLoadState('networkidle'); await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(600); p.errs.length = 0;

@@ -20,7 +20,7 @@
 .catch-hud .stat span{display:block;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
 .catch-hud .stat b{white-space:nowrap;display:block;font-family:var(--body);font-weight:800;font-size:1.45rem;color:var(--night)}
 .catch-hud .stat b.hearts{white-space:nowrap;font-size:2rem;line-height:1}
-.catch-hud .stat b.hearts .on{color:#d3112f}.catch-hud .stat b.hearts .off{color:#9a9a9a}.catch-hud .stat b.hearts span,.catch-hud .stat b.hearts span span{display:inline}.catch-hud .stat b.hearts span span{margin:0 2px}
+.catch-hud .stat b.hearts .on{color:#d3112f}.catch-hud .stat b.hearts .off{color:#9a9a9a}.catch-hud .stat b.hearts span,.catch-hud .stat b.hearts span span{display:inline;font-size:inherit}.catch-hud .stat b.hearts span span{margin:0 2px}
 .catch-game{scroll-margin-top:6px}
 .catch-hud .stat.hit{animation:catch-hit .4s}
 @keyframes catch-hit{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
@@ -55,4 +55,6 @@ body.catch-playing .page-title .ribbon{display:none}
 @media(max-height:500px) and (orientation:landscape){.catch-field{height:min(62svh,340px);min-height:170px}.catch-hud .stat{padding:1px 6px}.catch-hud .stat b.hearts{font-size:1.5rem}.catch-hud .stat{display:flex;align-items:center;justify-content:center;gap:8px}.catch-hud .stat b{font-size:1.2rem}}
 @media(max-width:420px){.catch-hud .stat b.hearts{font-size:1.8rem}}
 @media(max-width:640px){.catch-ctl{flex-direction:column;align-items:center}.catch-tools{justify-content:center}}
+.catch-hud .stat b.hearts.txt{font-size:1.05rem;line-height:1.4;white-space:normal}
+@media(max-width:360px){.catch-hud .stat b.hearts.txt{font-size:.9rem;line-height:1.25}}
 @media(prefers-reduced-motion:reduce){.catch-hud .stat.hit{animation:none}}

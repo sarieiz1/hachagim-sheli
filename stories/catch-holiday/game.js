@@ -85,6 +85,7 @@
     var s = game.state;
     hudScore.textContent = s.score;
     hudLevel.textContent = training ? 'אימון' : (s.level + 1) + ' מתוך ' + CFG.levels.length;
+    hudLives.classList.toggle('txt', training);
     if (training) { hudLives.textContent = 'ללא הגבלה'; hudLives.removeAttribute('aria-label'); }
     else {
       var h = ''; for (var i = 0; i < Core.START_LIVES; i++) h += '<span class="' + (i < s.lives ? 'on' : 'off') + '">' + (i < s.lives ? '♥' : '♡') + '</span>';
