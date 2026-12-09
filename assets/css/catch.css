@@ -1,0 +1,56 @@
+/* תופסים את החג */
+.catch [hidden]{display:none!important}
+.catch{padding-bottom:14px}
+.catch-setup{max-width:640px;margin:18px auto 0;text-align:center;padding:22px 20px}
+.catch-setup h2{font-size:1.45rem;color:var(--burgundy);margin-bottom:8px}
+.catch-setup p{margin:8px auto;max-width:34em;font-weight:500}
+.catch-sample{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:360px;margin:12px auto 4px;padding:0}
+.catch-sample li{display:flex;flex-direction:column;align-items:center;gap:2px}
+.catch-sample img{width:min(72px,100%);height:auto;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(80,40,0,.3))}
+.catch-sample span{font-size:.9rem;font-weight:700;color:var(--burgundy)}
+.catch-best{font-weight:700;color:var(--teal)}
+.catch-msg{min-height:1.4em;font-size:.95rem;color:var(--ink-soft)}
+.catch-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.catch-btns .btn{font-size:1.15rem;min-height:52px}
+.catch-hint{font-size:.92rem;color:var(--ink-soft)}
+
+.catch-game{max-width:760px;margin:10px auto 0}
+.catch-hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.catch-hud .stat{background:linear-gradient(180deg,#fffaf0,#fbefcd);border:3px solid var(--gold);border-radius:16px;padding:4px 6px;text-align:center;line-height:1.2;box-shadow:0 3px 8px rgba(74,44,12,.18)}
+.catch-hud .stat span{display:block;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+.catch-hud .stat b{white-space:nowrap;display:block;font-family:var(--body);font-weight:800;font-size:1.45rem;color:var(--night)}
+.catch-hud .stat b.hearts{color:var(--burgundy);letter-spacing:1px;white-space:nowrap;font-size:1.45rem}
+.catch-game{scroll-margin-top:6px}
+.catch-hud .stat.hit{animation:catch-hit .4s}
+@keyframes catch-hit{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+
+.catch-field{position:relative;width:100%;height:clamp(250px,calc(100svh - 400px),620px);border-radius:18px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 8px 20px rgba(40,20,0,.3);
+  background:#1d364c url("../games/catch/hanukkah/background.webp") center/cover no-repeat;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.catch-field:focus-visible{outline:4px solid var(--teal-l);outline-offset:3px}
+.catch-field canvas{display:block;width:100%;height:100%}
+.catch-banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;white-space:nowrap;
+  background:var(--gold-l);color:var(--burgundy-d);font-weight:800;padding:6px 16px;border-radius:999px;border:2px solid var(--gold-d)}
+.catch-banner.bad{background:#ffe1dc;border-color:var(--burgundy)}
+.catch-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(6,48,58,.78);overflow:auto}
+.catch-dialog{text-align:center;max-width:380px;width:100%;background:var(--parch-l);border:3px solid var(--gold);border-radius:20px;padding:16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);margin:auto}
+.catch-dialog h2{font-size:1.5rem;color:var(--burgundy);margin:0 0 6px}
+.catch-dialog p{margin:4px 0}
+.catch-dialog .catch-btns .btn{font-size:1rem;min-height:46px;padding:.5em 1.1em}
+
+.catch-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
+.catch-arrows{display:flex;gap:10px;direction:ltr} /* תנועה פיזית: שמאל תמיד שמאלה */
+.catch-arrows .arrow{width:72px;height:56px;border-radius:16px;border:3px solid var(--gold-d);background:linear-gradient(180deg,#fffaf0,#fbefcd);color:var(--burgundy);font-size:1.5rem;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 var(--gold-dd)}
+.catch-arrows .arrow:active{transform:translateY(2px);box-shadow:none}
+.catch-arrows .arrow:focus-visible{outline:3px solid var(--teal-l);outline-offset:2px}
+.catch-tools{display:flex;gap:8px;flex-wrap:wrap}
+.catch-tools .btn{min-height:46px;padding:.4em 1em;font-size:1rem}
+
+body.catch-playing .notice,body.catch-playing .catch-hint{display:none}
+body.catch-playing .page-title{padding:10px 0 0}
+body.catch-playing .page-title h1{font-size:clamp(1.5rem,6vw,2.2rem)}
+body.catch-playing .page-title .ribbon{display:none}
+@media(max-width:420px){.catch-hud .stat b{font-size:1.15rem}.catch-arrows .arrow{width:64px}.catch-tools .btn{padding:.4em .7em;font-size:.92rem}}
+@media(max-height:500px) and (orientation:landscape){.catch-field{height:min(62svh,340px);min-height:170px}.catch-hud .stat{padding:1px 6px}.catch-hud .stat{display:flex;align-items:center;justify-content:center;gap:8px}.catch-hud .stat b{font-size:1.2rem}}
+@media(max-width:420px){.catch-hud .stat b.hearts{font-size:1.45rem;line-height:1}}
+@media(prefers-reduced-motion:reduce){.catch-hud .stat.hit{animation:none}}

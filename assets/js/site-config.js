@@ -34,7 +34,8 @@
           { label: 'סדרו את סיפור החנוכה', icon: 'order', href: 'stories/story-order/' },
           { label: 'מגיני האור', icon: 'shield', href: 'stories/guardians-of-light/' },
           { label: 'תפזורת האוצרות', icon: 'search', href: 'stories/word-search/' },
-          { label: 'סופגנייה נגד סביבון', icon: 'grid', href: 'stories/tic-tac-toe/' }
+          { label: 'סופגנייה נגד סביבון', icon: 'grid', href: 'stories/tic-tac-toe/' },
+          { label: 'תופסים את חנוכה', icon: 'games', href: 'stories/catch-holiday/' }
         ] },
         { label: 'פינת היצירה', icon: 'craft', href: 'craft/', children: [
           { label: 'דפי צביעה', icon: 'brush', href: 'craft/coloring/' },

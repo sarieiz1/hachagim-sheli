@@ -19,6 +19,9 @@ stories/guardians-of-light/ משחק "מגיני האור – אתגר החשמ�
 assets/games/guardians/v4/  ששת הדמויות והסלע (WebP שקוף; בשימוש המשחק). v4/background.webp אינו בשימוש עוד
 assets/games/guardians/v5/  רקע הלוח: background-landscape.webp ו-background-portrait.webp (נבחר ב-CSS לפי יחס הלוח). קובצי ה-SVG המקוריים בתיקייה שמעליה נשמרו כגיבוי
 tests/guardians.e2e.js      בדיקות המשחק (Playwright): node tests/guardians.e2e.js
+stories/catch-holiday/      משחק "תופסים את חנוכה!" (core.js: לוגיקה ללא DOM, נבדקת ב-Node; game.js: Canvas, שליטה, צליל ושיא מקומי; config-hanukkah.js: הגדרות החג – פריטים נכונים/שגויים, שלבים וקצבים). לחג חדש: config-<חג>.js + עמוד עם data-holiday, בלי לגעת בליבה
+assets/games/catch/          basket.webp ו-items/ (12 איורי WebP שקופים משותפים לכל החגים) + <חג>/cover.webp (כרטיס כניסה) ו-<חג>/background.webp
+tests/catch.test.js, tests/catch.e2e.js   בדיקות הליבה (node tests/catch.test.js) ובדיקות הדפדפן במחשב ובטלפון (node tests/catch.e2e.js [תיקיית צילומים])
 stories/word-search/        משחק "תפזורת האוצרות של חנוכה" (core.js: מילים, הסברים ויצירת לוחות; game.js: ממשק)
 stories/tic-tac-toe/        משחק "סופגנייה נגד סביבון – שלושה בשורה" (core.js: לוגיקה ומחשב, ניתנת לבדיקה ב-Node; game.js: ממשק, אנימציות וצליל)
 assets/games/tictactoe/     נכסי המשחק (WebP בלבד: שער, דמויות, איורי ניצחון/תיקו, מסגרת הלוח, טקסטורת משבצת)

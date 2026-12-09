@@ -78,7 +78,7 @@ async function play(p, moves, wait) { for (const i of moves) { await cell(p, i).
     ok((await card.locator('.ribbon').textContent()) === 'סופגנייה נגד סביבון', 'card has the same visible title as the other cards');
     ok((await card.innerText()).includes('משחק איקס־עיגול בגרסת חנוכה, בשניים או מול המחשב.'), 'card description text');
     const artH = await p.locator('a.card .card-art').evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)));
-    ok(artH.length === 4 && new Set(artH).size === 1, 'cover image area has the same height as the other games\' cards ' + JSON.stringify(artH));
+    ok(artH.length === 5 && new Set(artH).size === 1, 'cover image area has the same height as the other games\' cards ' + JSON.stringify(artH));
     ok(await card.locator('.card-art img').evaluate(i => i.naturalWidth === 1200 && Math.abs(i.naturalWidth / i.naturalHeight - 16 / 9) < 0.01), 'card image is a native 16:9 file (no cropping needed)');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'stories section: no horizontal scroll at 390px');
     await card.scrollIntoViewIfNeeded(); await shot(p, '01-section-card-390');

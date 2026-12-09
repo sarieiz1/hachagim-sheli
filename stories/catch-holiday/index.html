@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>תופסים את חנוכה! – החגים שלי</title>
+<meta name="description" content="משחק תפיסה לחנוכה: הזיזו את הסל ותפסו רק את סמלי חנוכה. היזהרו מסמלים של חגים אחרים!">
+<meta name="theme-color" content="#06303a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="תופסים את חנוכה! – החגים שלי">
+<meta property="og:description" content="הזיזו את הסל ותפסו רק את סמלי חנוכה!">
+<meta property="og:image" content="https://sarieiz1.github.io/hachagim-sheli/assets/img/og.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/catch.css">
+<script data-goatcounter="https://sarieiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body data-holiday="hanukkah">
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header class="site-head site-head--compact">
+  <a class="brand" href="../../" aria-label="החגים שלי – לעמוד הראשי"><img src="../../assets/img/logo-640.webp" width="640" height="220" alt="החגים שלי"></a>
+</header>
+
+<main id="main" class="wrap catch">
+  <nav class="crumbs" aria-label="מיקום באתר"><a href="../../">חנוכה</a><span class="sep" aria-hidden="true">‹</span><a href="../">משחקים לחנוכה</a></nav>
+
+  <div class="page-title">
+    <h1>תופסים את חנוכה!</h1>
+    <p class="ribbon ribbon--teal" style="margin-top:12px">משחק תפיסה</p>
+  </div>
+
+  <!-- מסך פתיחה -->
+  <section id="setup" class="catch-setup panel" aria-labelledby="how-h">
+    <h2 id="how-h">איך משחקים?</h2>
+    <p>הזיזו את הסל ותפסו רק את סמלי חנוכה. תפיסה נכונה מזכה ב־10 נקודות, וחמש תפיסות נכונות ברצף מזכות בבונוס. היזהרו מסמלים של חגים אחרים: כל תפיסה כזו עולה בלב!</p>
+    <ul class="catch-sample" aria-label="דוגמאות לסמלי חנוכה לתפיסה">
+      <li><img id="sample-0" width="320" height="320" alt=""><span></span></li>
+      <li><img id="sample-1" width="320" height="320" alt=""><span></span></li>
+      <li><img id="sample-2" width="320" height="320" alt=""><span></span></li>
+    </ul>
+    <p class="catch-best" id="best-setup">שיא אישי: 0</p>
+    <p class="catch-msg" id="load-msg" role="status">טוענים את האיורים…</p>
+    <div class="catch-btns">
+      <button class="btn btn--gold" id="btn-start" type="button" disabled>התחלת משחק</button>
+      <button class="btn" id="btn-practice" type="button" disabled>מצב אימון</button>
+    </div>
+    <p class="catch-hint">בטלפון: גוררים את האצבע על המגרש. במחשב: עכבר או מקשי החצים.</p>
+  </section>
+
+  <!-- מסך המשחק -->
+  <section id="game" class="catch-game" hidden aria-label="המשחק">
+    <div class="catch-hud">
+      <div class="stat"><span>ניקוד</span><b id="hud-score">0</b></div>
+      <div class="stat"><span>שלב</span><b id="hud-level">1 מתוך 5</b></div>
+      <div class="stat"><span>לבבות</span><b id="hud-lives" class="hearts" aria-label="3 לבבות"><span aria-hidden="true">♥ ♥ ♥</span></b></div>
+    </div>
+
+    <div class="catch-field" id="field" tabindex="0" role="group" aria-label="מגרש המשחק. אפשר להזיז את הסל באצבע, בעכבר או במקשי החצים שמאלה וימינה">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div class="catch-banner" id="banner" hidden></div>
+      <div class="catch-overlay" id="overlay" hidden>
+        <div class="catch-dialog" role="dialog" aria-labelledby="ov-h" aria-describedby="ov-p">
+          <h2 id="ov-h"></h2>
+          <p id="ov-p"></p>
+          <p class="catch-best" id="ov-best"></p>
+          <div class="catch-btns">
+            <button class="btn btn--gold" id="ov-resume" type="button">המשך משחק</button>
+            <button class="btn btn--gold" id="ov-again" type="button">משחק חדש</button>
+            <button class="btn" id="ov-practice" type="button">מצב אימון</button>
+            <button class="btn" id="ov-end" type="button">סיום</button>
+            <a class="btn" id="ov-back" href="../">חזרה למשחקים</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="catch-ctl">
+      <div class="catch-arrows" role="group" aria-label="הזזת הסל">
+        <button class="arrow" id="btn-left" type="button" aria-label="הזזת הסל שמאלה"><span aria-hidden="true">◀</span></button>
+        <button class="arrow" id="btn-right" type="button" aria-label="הזזת הסל ימינה"><span aria-hidden="true">▶</span></button>
+      </div>
+      <div class="catch-tools">
+        <button class="btn" id="btn-pause" type="button">⏸ השהיה</button>
+        <button class="btn" id="btn-sound" type="button" aria-pressed="true">♪ צליל: פועל</button>
+        <button class="btn" id="btn-exit" type="button">סיום</button>
+      </div>
+    </div>
+    <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<div id="hg-connect"></div>
+<footer class="site-foot">
+  <p><a href="../">חזרה למדור המשחקים</a> · <a href="../../">לעמוד הראשי</a></p>
+  <p>חנוכה · האתר פתוח לכולם, ללא פרסומות, ללא הרשמה וללא איסוף פרטים אישיים.</p>
+</footer>
+<script src="../../assets/js/site-config.js" defer></script>
+<script src="../../assets/js/site-footer.js" defer></script>
+<script src="../../assets/js/site-nav.js" defer></script>
+<script src="config-hanukkah.js" defer></script>
+<script src="core.js" defer></script>
+<script src="game.js" defer></script>
+</body>
+</html>
