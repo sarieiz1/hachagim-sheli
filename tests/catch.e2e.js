@@ -24,6 +24,23 @@ const st = p => p.evaluate(() => { const s = window.CatchGame.state(); const c =
 const drop = (p, kind, good, x) => p.evaluate(([kind, good, x]) => { const g = window.CatchGame._test.game(); g.state.objects.length = 0; g.state.spawnIn = 99; g.setBasket(x); g.state.objects.push({ id: 5000 + Math.random(), kind, good, x, p: window.CatchGame._test.catchY() - 0.06, angle: 0, done: false }); }, [kind, good, x]);
 const clearSpawns = p => p.evaluate(() => { const g = window.CatchGame._test.game(); g.state.spawnIn = 99; g.state.objects.length = 0; });
 
+
+// שלב מתקדם: כמה פריטים נופלים במקביל; בודקים שאין חפיפה (בפיקסלים) ומצלמים
+async function crowd(p, label, shotName) {
+  const saved = await p.evaluate(() => { const t = window.CatchGame._test.game().state; return { score: t.score, streak: t.streak, lives: t.lives, elapsed: t.elapsed, level: t.level }; });
+  await p.evaluate(() => { const g = window.CatchGame._test.game(); g.state.elapsed = 85; g.state.level = 4; g.state.objects.length = 0; g.state.spawnIn = 0.1; g.setBasket(0.02); });
+  let maxN = 0, overlaps = 0, shotDone = false;
+  for (let i = 0; i < 90; i++) {
+    await p.waitForTimeout(100);
+    const r = await p.evaluate(() => { const g = window.CatchGame._test.game(), f = document.getElementById('field').getBoundingClientRect(); g.setBasket(0.02); g.state.lives = 3; g.state.elapsed = Math.min(g.state.elapsed, 98); const sz = Math.max(48, Math.min(80, Math.min(f.width, f.height) * 0.16)); const o = g.state.objects.filter(a => a.p > -0.05 && a.p < 1); let ov = 0; for (let a = 0; a < o.length; a++) for (let b = a + 1; b < o.length; b++) { const dx = Math.abs(o[a].x - o[b].x) * f.width, dy = Math.abs(o[a].p - o[b].p) * f.height; if (dx < sz * 0.8 && dy < sz * 0.8) ov++; } return { n: o.length, ov }; });
+    maxN = Math.max(maxN, r.n); overlaps += r.ov;
+    if (!shotDone && r.n >= 3) { shotDone = true; await shot(p, shotName); }
+  }
+  await p.evaluate((sv) => { const g = window.CatchGame._test.game(); Object.assign(g.state, sv); g.state.objects.length = 0; g.state.spawnIn = 99; }, saved);
+  ok(maxN >= 3, `${label}: several items fall at once (max ${maxN})`);
+  ok(overlaps === 0, `${label}: no significant overlap between falling items (${overlaps})`);
+}
+
 async function layout(p, label) {
   const g = await p.evaluate(() => { const r = document.getElementById('field').getBoundingClientRect(); return { w: r.width, h: r.height, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
   ok(g.sw <= g.iw, `${label}: no horizontal scroll (${g.sw} <= ${g.iw})`);
@@ -71,9 +88,14 @@ async function layout(p, label) {
   await drop(p, 'shofar', false, 0.5); await p.waitForTimeout(700); s = await st(p);
   ok(s.lives === 2 && s.streak === 0 && s.score === 10, 'wrong item: -1 heart, streak reset, score kept');
   ok((await p.textContent('#banner')).includes('חג אחר') && (await p.getAttribute('#hud-lives', 'aria-label')) === '2 לבבות', 'wrong-item feedback in words; hearts label updated');
+  const hc = await p.evaluate(() => ({ on: getComputedStyle(document.querySelector('#hud-lives .on')).color, off: getComputedStyle(document.querySelector('#hud-lives .off')).color, fs: parseFloat(getComputedStyle(document.getElementById('hud-lives')).fontSize), h: document.getElementById('hud-lives').getBoundingClientRect().height, n: [document.querySelectorAll('#hud-lives .on').length, document.querySelectorAll('#hud-lives .off').length], bg: getComputedStyle(document.getElementById('field')).backgroundImage }));
+  ok(hc.n[0] === 2 && hc.n[1] === 1 && hc.on === 'rgb(211, 17, 47)' && hc.off === 'rgb(154, 154, 154)' && hc.fs >= 28 && hc.h < 60, `hearts: 2 active red, 1 lost grey outline, large (${hc.fs}px)`);
+  ok(hc.bg.includes('assets/games/catch/hanukkah/background.webp'), 'background comes from the holiday config');
   for (let i = 0; i < 5; i++) { await drop(p, 'latkes', true, 0.5); await p.waitForTimeout(650); }
   s = await st(p); ok(s.score === 80, `5 in a row: bonus +20 (${s.score})`);
   await shot(p, 'catch-play-desktop');
+  await shot(p, 'catch-hearts-desktop', { clip: { x: 250, y: 200, width: 780, height: 80 } });
+  await crowd(p, 'desktop', 'catch-crowd-desktop');
   // השהיה
   await clearSpawns(p);
   await p.click('#btn-pause'); const e0 = (await st(p)).elapsed; await p.waitForTimeout(700); s = await st(p);
@@ -150,6 +172,8 @@ async function layout(p, label) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     const bl = await p.evaluate(() => window.CatchGame._test.game().state.basketX); ok(bl < 0.45, `${name}: touch on left arrow moves basket (x=${bl.toFixed(2)})`);
     await shot(p, `catch-play-${name}`);
+    await crowd(p, name, `catch-crowd-${name}`);
+    if (w < 640) { const ar = await p.evaluate(() => { const a = document.querySelector('.catch-arrows').getBoundingClientRect(), f = document.getElementById('field').getBoundingClientRect(); return { ac: a.x + a.width / 2, fc: f.x + f.width / 2, ay: a.y, fb: f.bottom }; }); ok(Math.abs(ar.ac - ar.fc) < 2 && ar.ay > ar.fb, `${name}: arrow buttons centred under the field`); }
     await drop(p, 'dreidel', true, 0.5); await p.waitForFunction(() => window.CatchGame.state().core.score >= 10, null, { timeout: 8000 }).catch(() => {}); s = await st(p); ok(s.score === 10, `${name}: catch works`);
     console.log('   state', JSON.stringify(await p.evaluate(() => window.CatchGame.state().keys)), JSON.stringify(await st(p)));
     ok(p.errs.length === 0, `${name}: no errors ${p.errs.join('|')}`);

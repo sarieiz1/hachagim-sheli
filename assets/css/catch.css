@@ -19,13 +19,14 @@
 .catch-hud .stat{background:linear-gradient(180deg,#fffaf0,#fbefcd);border:3px solid var(--gold);border-radius:16px;padding:4px 6px;text-align:center;line-height:1.2;box-shadow:0 3px 8px rgba(74,44,12,.18)}
 .catch-hud .stat span{display:block;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
 .catch-hud .stat b{white-space:nowrap;display:block;font-family:var(--body);font-weight:800;font-size:1.45rem;color:var(--night)}
-.catch-hud .stat b.hearts{color:var(--burgundy);letter-spacing:1px;white-space:nowrap;font-size:1.45rem}
+.catch-hud .stat b.hearts{white-space:nowrap;font-size:2rem;line-height:1}
+.catch-hud .stat b.hearts .on{color:#d3112f}.catch-hud .stat b.hearts .off{color:#9a9a9a}.catch-hud .stat b.hearts span,.catch-hud .stat b.hearts span span{display:inline}.catch-hud .stat b.hearts span span{margin:0 2px}
 .catch-game{scroll-margin-top:6px}
 .catch-hud .stat.hit{animation:catch-hit .4s}
 @keyframes catch-hit{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
 
 .catch-field{position:relative;width:100%;height:clamp(250px,calc(100svh - 400px),620px);border-radius:18px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 8px 20px rgba(40,20,0,.3);
-  background:#1d364c url("../games/catch/hanukkah/background.webp") center/cover no-repeat;
+  background:#1d364c center/cover no-repeat; /* תמונת הרקע מוגדרת בהגדרות החג (assets.background) */
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;isolation:isolate}
 .catch-field:focus-visible{outline:4px solid var(--teal-l);outline-offset:3px}
 .catch-field canvas{display:block;width:100%;height:100%}
@@ -51,6 +52,7 @@ body.catch-playing .page-title{padding:10px 0 0}
 body.catch-playing .page-title h1{font-size:clamp(1.5rem,6vw,2.2rem)}
 body.catch-playing .page-title .ribbon{display:none}
 @media(max-width:420px){.catch-hud .stat b{font-size:1.15rem}.catch-arrows .arrow{width:64px}.catch-tools .btn{padding:.4em .7em;font-size:.92rem}}
-@media(max-height:500px) and (orientation:landscape){.catch-field{height:min(62svh,340px);min-height:170px}.catch-hud .stat{padding:1px 6px}.catch-hud .stat{display:flex;align-items:center;justify-content:center;gap:8px}.catch-hud .stat b{font-size:1.2rem}}
-@media(max-width:420px){.catch-hud .stat b.hearts{font-size:1.45rem;line-height:1}}
+@media(max-height:500px) and (orientation:landscape){.catch-field{height:min(62svh,340px);min-height:170px}.catch-hud .stat{padding:1px 6px}.catch-hud .stat b.hearts{font-size:1.5rem}.catch-hud .stat{display:flex;align-items:center;justify-content:center;gap:8px}.catch-hud .stat b{font-size:1.2rem}}
+@media(max-width:420px){.catch-hud .stat b.hearts{font-size:1.8rem}}
+@media(max-width:640px){.catch-ctl{flex-direction:column;align-items:center}.catch-tools{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.catch-hud .stat.hit{animation:none}}

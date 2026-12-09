@@ -74,4 +74,19 @@ t('wrong-item share roughly matches the level (28% / 48%)', () => {
     assert(Math.abs(bad / tot - want) < 0.06, `level ${lv}: ${bad}/${tot}`);
   }
 });
+t('advanced level: no overlapping falling items on small/landscape fields; throughput stays healthy', () => {
+  for (const [W, H] of [[288, 250], [320, 300], [700, 190], [700, 420], [1200, 560]]) {
+    const sz = Math.max(48, Math.min(80, Math.min(W, H) * 0.16)), minSep = sz * 1.15 / W, itemP = sz * 1.15 / H;
+    let r = 7; const rng = () => { r = (r + 0x6D2B79F5) | 0; let x = Math.imul(r ^ (r >>> 15), 1 | r); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    const g = mk({ rng }); g.setGeometry({ catchY: 0.8, halfW: 0.15, minSep, itemP }); g.setBasket(2); g.state.level = 4;
+    const seen = new Set(); let worst = 0;
+    for (let i = 0; i < 60 * 90; i++) {
+      g.state.elapsed = 85; g.step(1 / 60);
+      const o = g.state.objects; o.forEach(a => seen.add(a.id));
+      for (let a = 0; a < o.length; a++) for (let b = a + 1; b < o.length; b++) if (Math.abs(o[a].p - o[b].p) < itemP && Math.abs(o[a].x - o[b].x) < minSep) worst++;
+    }
+    assert.strictEqual(worst, 0, `${W}x${H}: ${worst} overlapping frames`);
+    assert(seen.size >= 90 / 0.68 * 0.7, `${W}x${H}: only ${seen.size} items in 90s`);
+  }
+});
 console.log(`\n${n} tests passed`);

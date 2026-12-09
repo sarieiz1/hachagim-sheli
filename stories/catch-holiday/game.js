@@ -47,6 +47,7 @@
   function loadImg(name, src) {
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { imgs[name] = im; res(); }; im.onerror = function () { rej(new Error(src)); }; im.src = src; });
   }
+  if (CFG.assets.background) field.style.backgroundImage = 'url("' + CFG.assets.background + '")'; // רקע לפי החג
   var all = CFG.good.concat(CFG.bad), label = {};
   all.forEach(function (it) { label[it.id] = it.label; });
   CFG.sample.forEach(function (id, i) {
@@ -65,7 +66,7 @@
   }
   function applyGeometry() {
     var g = geometry();
-    if (game) game.setGeometry({ catchY: g.catchPx / H, halfW: g.halfPx / W, minSep: Math.max(0.19, g.s * 1.25 / W) });
+    if (game) game.setGeometry({ catchY: g.catchPx / H, halfW: g.halfPx / W, minSep: g.s * 1.15 / W, itemP: g.s * 1.15 / H });
     return g;
   }
   function resize() {
@@ -86,7 +87,7 @@
     hudLevel.textContent = training ? 'אימון' : (s.level + 1) + ' מתוך ' + CFG.levels.length;
     if (training) { hudLives.textContent = 'ללא הגבלה'; hudLives.removeAttribute('aria-label'); }
     else {
-      var h = ''; for (var i = 0; i < Core.START_LIVES; i++) h += (i < s.lives ? '♥' : '♡') + (i < Core.START_LIVES - 1 ? ' ' : '');
+      var h = ''; for (var i = 0; i < Core.START_LIVES; i++) h += '<span class="' + (i < s.lives ? 'on' : 'off') + '">' + (i < s.lives ? '♥' : '♡') + '</span>';
       hudLives.innerHTML = '<span aria-hidden="true">' + h + '</span>'; hudLives.setAttribute('aria-label', s.lives + ' לבבות');
     }
   }

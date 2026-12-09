@@ -13,7 +13,7 @@
     opts = opts || {};
     var rng = opts.rng || Math.random;
     var training = !!opts.training;
-    var geo = { catchY: 0.8, halfW: 0.15, minSep: 0.19 };
+    var geo = { catchY: 0.8, halfW: 0.15, minSep: 0.19, itemP: 0.2 };
     var s = {
       training: training, mode: 'playing', score: 0, lives: START_LIVES, streak: 0, bestStreak: 0, caught: 0, wrong: 0,
       level: 0, elapsed: 0, basketX: 0.5, objects: [], spawnIn: 0.55, nextId: 1, won: false
@@ -23,11 +23,18 @@
     function cfgNow() { return training ? config.training : levels[s.level]; }
     function pickFrom(list) { return list[Math.floor(rng() * list.length) % list.length]; }
 
+    /* אין חפיפה בין פריטים: פריט חדש נולד רק במקום שאין בו פריט קרוב גם אופקית (minSep) וגם אנכית (itemP = גובה פריט כחלק מהמגרש).
+       אם אין מקום פנוי, דוחים את ההופעה במעט במקום להעמיס. */
+    function free(x) {
+      return !s.objects.some(function (o) { return Math.abs(o.p + BAD_LEAD) < geo.itemP && Math.abs(o.x - x) < geo.minSep; });
+    }
     function spawn() {
-      var c = cfgNow(), good = rng() >= c.bad, x = 0.12 + rng() * 0.76;
-      // לא מעמיסים פריטים זה על גבי זה: מרחיקים אופקית מפריטים שנולדו לאחרונה
-      for (var i = 0; i < 8 && s.objects.some(function (o) { return o.p < 0.2 && Math.abs(o.x - x) < geo.minSep; }); i++) x = 0.12 + rng() * 0.76;
+      var c = cfgNow(), x = -1, i;
+      for (i = 0; i < 14; i++) { var cand = 0.12 + rng() * 0.76; if (free(cand)) { x = cand; break; } }
+      if (x < 0) { s.spawnIn = 0.06; return; }
+      var good = rng() >= c.bad;
       s.objects.push({ id: s.nextId++, kind: pickFrom(good ? config.good : config.bad).id, good: good, x: x, p: -BAD_LEAD, angle: (rng() - 0.5) * 0.3, done: false });
+      s.spawnIn = c.spawn * (0.86 + rng() * 0.28);
     }
 
     function resolve(o, ev) {
@@ -48,7 +55,7 @@
 
     return {
       state: s,
-      setGeometry: function (g) { geo.catchY = g.catchY; geo.halfW = g.halfW; if (g.minSep) geo.minSep = g.minSep; },
+      setGeometry: function (g) { geo.catchY = g.catchY; geo.halfW = g.halfW; if (g.minSep) geo.minSep = g.minSep; if (g.itemP) geo.itemP = g.itemP; },
       setBasket: function (x) { s.basketX = clamp(x, 0, 1); },
       /* מתקדם בדלתא של זמן פעיל בלבד (בהשהיה לא קוראים ל-step) ומחזיר רשימת אירועים */
       step: function (dt) {
@@ -63,7 +70,7 @@
         }
         var c = cfgNow();
         s.spawnIn -= dt;
-        if (s.spawnIn <= 0) { spawn(); s.spawnIn = c.spawn * (0.86 + rng() * 0.28); }
+        if (s.spawnIn <= 0) spawn();
         for (var i = s.objects.length - 1; i >= 0; i--) {
           var o = s.objects[i], prev = o.p;
           o.p += dt / c.fall;

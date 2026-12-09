@@ -6,7 +6,7 @@
     id: 'hanukkah',
     title: 'תופסים את חנוכה!',
     holiday: 'חנוכה',
-    assets: { items: '../../assets/games/catch/items/', basket: '../../assets/games/catch/basket.webp' },
+    assets: { items: '../../assets/games/catch/items/', basket: '../../assets/games/catch/basket.webp', background: '../../assets/games/catch/hanukkah/background.webp' } /* נתיבים יחסיים לעמוד המשחק */,
     good: [
       { id: 'hanukkiah', label: 'חנוכייה' }, { id: 'dreidel', label: 'סביבון' }, { id: 'sufganiya', label: 'סופגנייה' },
       { id: 'latkes', label: 'לביבות' }, { id: 'oil-jug', label: 'פך שמן' }, { id: 'gelt', label: 'דמי חנוכה' }
